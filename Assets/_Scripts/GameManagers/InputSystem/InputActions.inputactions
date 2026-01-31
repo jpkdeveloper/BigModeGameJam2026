@@ -94,7 +94,7 @@
                     "name": "",
                     "id": "f3df1314-b327-4844-a0f7-a007989da93b",
                     "path": "<Keyboard>/shift",
-                    "interactions": "Hold",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Trail",

@@ -43,7 +43,7 @@ public class InputManager : MonoBehaviour
 
     public bool GetTrailInput()
     {
-        return _inputActions.Player.Trail.triggered;
+        return _inputActions.Player.Trail.IsPressed();
     }
 
     public bool GetEscapeInput()

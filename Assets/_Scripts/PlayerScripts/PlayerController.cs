@@ -3,8 +3,16 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Components")]
     [SerializeField] private RbMovementController movementController;
     [SerializeField] private Transform cam;
+    [SerializeField] private GameObject trailObj;
+
+    [Header("Movement Attributes")]
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float trailMoveSpeed;
+    [SerializeField] private float moveAccel = 30;
+    [SerializeField] private float trailMoveAccel = 15;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +23,20 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (InputManager.Instance.GetTrailInput())
+        {
+            Debug.Log("Got input");
+            movementController.speed = trailMoveSpeed;
+            movementController.acceleration = trailMoveAccel;
+            if (!trailObj.activeSelf && movementController.IsGrounded()) trailObj.SetActive(true);
+        }
+        else
+        {
+            Debug.Log("No input");
+            movementController.speed = moveSpeed;
+            movementController.acceleration = moveAccel;
+            if (trailObj.activeSelf) trailObj.SetActive(false);
+        }
     }
 
     private void FixedUpdate()
