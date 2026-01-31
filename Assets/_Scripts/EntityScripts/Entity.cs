@@ -1,0 +1,67 @@
+using System.Collections;
+using UnityEngine;
+
+public class Entity : MonoBehaviour
+{
+    [SerializeField] private float size;
+    [SerializeField] private float minSize = 1;
+    [SerializeField] private float differenceToAbsorb = 0.2f;
+    [SerializeField] private float baseGrowthBonus = 0.2f;
+    [SerializeField] private Vector3 baseScale = Vector3.one;
+    [SerializeField] private bool updateObjectScale = false;
+    [SerializeField] private Collider col;
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private float destroyCountdown = 2;
+
+    private bool isAbsorbed = false;
+    private Transform absorber;
+
+    private void Update()
+    {
+        if (updateObjectScale) transform.localScale = baseScale * size;
+
+        if (isAbsorbed)
+        {
+            transform.position = Vector3.Lerp(transform.position, absorber.position, Time.deltaTime * 20);
+        }
+    }
+
+    public void Absorbed(Transform absorberTransform)
+    {
+        if (isAbsorbed) return;
+
+        col.enabled = false;
+        if (rb != null) rb.isKinematic = true;
+        isAbsorbed = true;
+
+        absorber = absorberTransform;
+        StartCoroutine(CountdownToDestroy());
+    }
+
+    public void Grow(float otherSize, float otherGrowthBonus)
+    {
+        float multiplier = Mathf.Max(otherSize / (size - differenceToAbsorb), 0.1f);
+        size += otherGrowthBonus * multiplier;
+    }
+    
+    public bool CanAbsorb(float otherSize)
+    {
+        return size - differenceToAbsorb >= otherSize;
+    }
+
+    public float getSize()
+    {
+        return size;
+    }
+
+    public float getGrowthBonus()
+    {
+        return baseGrowthBonus;
+    }
+
+    private IEnumerator CountdownToDestroy()
+    {
+        yield return new WaitForSeconds(destroyCountdown);
+        Destroy(gameObject);
+    }
+}

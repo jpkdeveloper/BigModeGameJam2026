@@ -5,8 +5,10 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Components")]
     [SerializeField] private RbMovementController movementController;
+    [SerializeField] private Entity slimeEntity;
     [SerializeField] private Transform cam;
     [SerializeField] private GameObject trailObj;
+    [SerializeField] private Transform slimeCenter;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -42,6 +44,19 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         Move();
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Entity otherEntity = collision.gameObject.GetComponent<Entity>();
+        if (otherEntity != null)
+        {
+            if (slimeEntity.CanAbsorb(otherEntity.getSize()))
+            {
+                otherEntity.Absorbed(slimeCenter);
+                slimeEntity.Grow(otherEntity.getSize(), otherEntity.getGrowthBonus());
+            }
+        }
     }
 
     private void Move()
