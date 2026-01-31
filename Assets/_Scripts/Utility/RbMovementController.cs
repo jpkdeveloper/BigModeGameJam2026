@@ -58,7 +58,7 @@ public class RbMovementController : MonoBehaviour
     /// </summary>
     /// <param name="dir">The direction to move the player.</param>
     /// <param name="speed">The speed to move the player.</param>
-    public void MoveWithRotation(Vector3 dir, Vector3 targetLocalEulerAngles, bool transformToLocal = true)
+    public void MoveWithRotation(Vector3 dir, Quaternion targetRot, bool transformToLocal = true)
     {
         Vector3 step;
         if (transformToLocal)
@@ -85,7 +85,7 @@ public class RbMovementController : MonoBehaviour
         Vector3 target = step.normalized * speed;
         Accelerate(target);
 
-        if (target.magnitude > 0.1f) LerpRotate(targetLocalEulerAngles);
+        if (target.magnitude > 0.1f) LerpRotate(targetRot);
     }
 
     /// <summary>
@@ -142,15 +142,13 @@ public class RbMovementController : MonoBehaviour
         return groundCheck.isGrounded;
     }
 
-    public void Rotate(Vector3 localEulerAngles)
+    public void Rotate(Quaternion rot)
     {
-        Quaternion rot = Quaternion.Euler(localEulerAngles);
         rb.MoveRotation(rot);
     }
 
-    public void LerpRotate(Vector3 localEulerAngles)
+    public void LerpRotate(Quaternion rot)
     {
-        Quaternion rot = Quaternion.Euler(localEulerAngles);
         rb.MoveRotation(Quaternion.Lerp(rb.rotation, rot, Time.deltaTime * rotationSpeed));
     }
 
