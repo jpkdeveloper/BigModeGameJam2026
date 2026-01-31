@@ -2,22 +2,14 @@ using UnityEngine;
 
 public class DestroyOnEnable : MonoBehaviour
 {
-    public float delay;
-
-    private float countdown = 0;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        countdown = delay;
-    }
+    public float delay = 4;
 
     // Update is called once per frame
     void Update()
     {
-        if (countdown > 0) countdown--;
+        if (delay > 0) delay-= Time.deltaTime;
 
-        if (countdown <= 0)
+        if (delay <= 0)
         {
             Destroy(gameObject);
         }

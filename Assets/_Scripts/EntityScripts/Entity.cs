@@ -36,7 +36,7 @@ public class Entity : MonoBehaviour
         isAbsorbed = true;
 
         absorber = absorberTransform;
-        StartCoroutine(CountdownToDestroy());
+        OnDeath(gameObject);
     }
 
     public void Grow(float otherSize, float otherGrowthBonus)
@@ -75,10 +75,15 @@ public class Entity : MonoBehaviour
         return size == minSize;
     }
 
-    private IEnumerator CountdownToDestroy()
+    public void OnDeath(GameObject objToDestroy)
+    {
+        StartCoroutine(CountdownToDestroy(objToDestroy));
+    }
+
+    private IEnumerator CountdownToDestroy(GameObject obj)
     {
         if (dissolveFX != null) dissolveFX.Dissolve = true;
         yield return new WaitForSeconds(destroyCountdown);
-        Destroy(gameObject);
+        Destroy(obj);
     }
 }

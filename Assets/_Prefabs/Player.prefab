@@ -210,10 +210,13 @@ MonoBehaviour:
   trailObj: {fileID: 1660745035744871136}
   slimeCenter: {fileID: 4302985960192166182}
   cam: {fileID: 0}
+  hitFX: {fileID: 52936732393054627, guid: e1ee7d34126abbb40b9f88b34233ae74, type: 3}
   moveSpeed: 5
   trailMoveSpeed: 10
   moveAccel: 30
   trailMoveAccel: 15
+  trailSizeDrainRate: 0.1
+  IsAlive: 1
 --- !u!114 &3944936274772643243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,13 +231,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   size: 1
   minSize: 1
-  differenceToAbsorb: 0.4
+  absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 1
   col: {fileID: 6644223549584659579}
   rb: {fileID: 5090353228103484689}
   destroyCountdown: 2
+  dissolveFX: {fileID: 0}
 --- !u!1 &1660745035744871136
 GameObject:
   m_ObjectHideFlags: 0

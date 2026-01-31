@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Other Components")]
     [SerializeField] private Transform cam;
+    [SerializeField] private GameObject hitFX;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -75,10 +76,14 @@ public class PlayerController : MonoBehaviour
     {
         if (!IsAlive) return;
 
+        GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position, Quaternion.identity);
+        hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.getSize();
+
         if (slimeEntity.isLastLife())
         {
             IsAlive = false;
             OnDeath?.Invoke();
+            rb.linearVelocity = Vector3.zero;
             Debug.Log("Died");
             return;
         }

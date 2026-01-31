@@ -2646,10 +2646,6 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 1042483675}
-    - target: {fileID: 1917223010568622582, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: trailSizeDrainRate
-      value: 0.1
-      objectReference: {fileID: 0}
     - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
