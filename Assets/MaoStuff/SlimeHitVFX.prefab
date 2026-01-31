@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7991372532254802913}
   - component: {fileID: 4363355470115612709}
   - component: {fileID: 5672834718987629731}
+  - component: {fileID: 7955533434208585900}
   m_Layer: 0
   m_Name: SlimeHitVFX
   m_TagString: Untagged
@@ -118,3 +119,16 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &7955533434208585900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52936732393054627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71bf1e3d3a87f5944b19f63f2704a15b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOnEnable
+  delay: 4

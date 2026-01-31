@@ -12,6 +12,7 @@ public class Entity : MonoBehaviour
     [SerializeField] private Collider col;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float destroyCountdown = 2;
+    [SerializeField] private DissolveProp dissolveFX;
 
     private bool isAbsorbed = false;
     private Transform absorber;
@@ -76,6 +77,7 @@ public class Entity : MonoBehaviour
 
     private IEnumerator CountdownToDestroy()
     {
+        if (dissolveFX != null) dissolveFX.Dissolve = true;
         yield return new WaitForSeconds(destroyCountdown);
         Destroy(gameObject);
     }
