@@ -1,3 +1,4 @@
+using System;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -19,6 +20,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveAccel = 30;
     [SerializeField] private float trailMoveAccel = 15;
 
+    public bool IsAlive = true;
+    public Action OnDeath;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,6 +32,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsAlive) return;
+
         if (InputManager.Instance.GetTrailInput())
         {
             movementController.speed = trailMoveSpeed;
@@ -44,6 +50,8 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (!IsAlive) return;
+
         Move();
     }
 
@@ -59,6 +67,22 @@ public class PlayerController : MonoBehaviour
                 return;
             }
         }
+    }
+
+    public void TakeDamage(float amount)
+    {
+        if (!IsAlive) return;
+
+        if (slimeEntity.isLastLife())
+        {
+            IsAlive = false;
+            OnDeath?.Invoke();
+            Debug.Log("Died");
+            return;
+        }
+
+        slimeEntity.TakeDamage(amount);
+        Debug.Log("Took " + amount + " damage");
     }
 
     private void Move()

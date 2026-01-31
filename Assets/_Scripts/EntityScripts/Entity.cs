@@ -59,6 +59,16 @@ public class Entity : MonoBehaviour
         return baseGrowthBonus;
     }
 
+    public void TakeDamage(float amount)
+    {
+        size = Mathf.Max(size - amount, minSize);
+    }
+
+    public bool isLastLife()
+    {
+        return size == minSize;
+    }
+
     private IEnumerator CountdownToDestroy()
     {
         yield return new WaitForSeconds(destroyCountdown);

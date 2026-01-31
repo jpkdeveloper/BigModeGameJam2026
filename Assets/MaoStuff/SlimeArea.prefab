@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5026941530298792472}
   - component: {fileID: 7151424447702202182}
   - component: {fileID: 1433622568401911196}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: SlimeArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
