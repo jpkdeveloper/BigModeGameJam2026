@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2907883547367450162}
   - component: {fileID: 5026941530298792472}
   - component: {fileID: 7151424447702202182}
+  - component: {fileID: 1433622568401911196}
   m_Layer: 0
   m_Name: SlimeArea
   m_TagString: Untagged
@@ -66,3 +67,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0dc5930647ad53248a409e25ae52bdcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeArea
+--- !u!114 &1433622568401911196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8905836655486930670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalProjector
+  m_Material: {fileID: 2100000, guid: b3fb2e5135d909d4f9c0cb9b50d9a415, type: 2}
+  m_DrawDistance: 1000
+  m_FadeScale: 1
+  m_StartAngleFade: 180
+  m_EndAngleFade: 180
+  m_UVScale: {x: 1, y: 1}
+  m_UVBias: {x: 0, y: 0}
+  m_RenderingLayerMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ScaleMode: 0
+  m_Offset: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 5}
+  m_FadeFactor: 1
+  version: 1
+  m_DecalLayerMask: 1
