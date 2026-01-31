@@ -9256,7 +9256,7 @@ MonoBehaviour:
   - {fileID: 8926484042661615274}
   - {fileID: 8926484042661615353}
   dataType: 0
-  capacity: 30
+  capacity: 50
   stripCapacity: 1
   particlePerStripCount: 32
   needsComputeBounds: 0
@@ -9316,7 +9316,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 1
+      m_SerializableObject: 1.5
     m_Space: -1
   m_Property:
     name: A
@@ -9447,7 +9447,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.5
+      m_SerializableObject: 1
     m_Space: -1
   m_Property:
     name: A
@@ -11194,7 +11194,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Gradient, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"colorKeys":[{"color":{"r":0.0,"g":3.03143310546875,"b":0.1997232884168625,"a":1.0},"time":0.0},{"color":{"r":0.0,"g":1.6055587530136109,"b":0.20109382271766663,"a":1.0},"time":0.29294270277023318},{"color":{"r":0.0,"g":1.8443028926849366,"b":0.30322161316871645,"a":1.0},"time":0.49764248728752139},{"color":{"r":0.0,"g":2.9445512294769289,"b":0.5914401412010193,"a":1.0},"time":0.6764782071113586},{"color":{"r":0.0,"g":2.4622888565063478,"b":0.7063233256340027,"a":1.0},"time":1.0}],"alphaKeys":[{"alpha":0.0,"time":0.0},{"alpha":0.0,"time":0.16823071241378785},{"alpha":1.0,"time":0.3188219964504242},{"alpha":1.0,"time":0.5141222476959229},{"alpha":1.0,"time":0.6835278868675232},{"alpha":0.0,"time":0.9164721369743347},{"alpha":0.0,"time":1.0}],"gradientMode":0}'
+      m_SerializableObject: '{"colorKeys":[{"color":{"r":0.0,"g":3.03143310546875,"b":0.1997232884168625,"a":1.0},"time":0.0},{"color":{"r":0.0,"g":1.6055587530136109,"b":0.20109382271766663,"a":1.0},"time":0.29294270277023318},{"color":{"r":0.0,"g":2.9445512294769289,"b":0.5914401412010193,"a":1.0},"time":0.5541161298751831},{"color":{"r":0.0,"g":2.4622888565063478,"b":0.7063233256340027,"a":1.0},"time":1.0}],"alphaKeys":[{"alpha":0.0,"time":0.0},{"alpha":0.0,"time":0.16823071241378785},{"alpha":1.0,"time":0.3188219964504242},{"alpha":1.0,"time":0.5705958604812622},{"alpha":0.0,"time":0.7117723226547241},{"alpha":0.0,"time":1.0}],"gradientMode":0}'
     m_Space: -1
   m_Property:
     name: Color
@@ -11292,7 +11292,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.AnimationCurve, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"frames":[{"time":0.001506805419921875,"value":0.59161376953125,"inTangent":2.0,"outTangent":2.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.49591541290283205,"value":1.0041046142578126,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":1.0011353492736817,"value":0.3545462489128113,"inTangent":-2.430950164794922,"outTangent":-2.430950164794922,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false}],"preWrapMode":8,"postWrapMode":8,"version":1}'
+      m_SerializableObject: '{"frames":[{"time":0.001506805419921875,"value":0.59161376953125,"inTangent":2.0,"outTangent":2.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":0.49591541290283205,"value":1.0041046142578126,"inTangent":0.0,"outTangent":0.0,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false},{"time":1.0010743141174317,"value":0.20203465223312379,"inTangent":-2.430950164794922,"outTangent":-2.430950164794922,"tangentMode":0,"leftTangentMode":0,"rightTangentMode":0,"broken":false}],"preWrapMode":8,"postWrapMode":8,"version":1}'
     m_Space: -1
   m_Property:
     name: Size
