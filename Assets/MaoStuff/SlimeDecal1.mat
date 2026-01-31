@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SlimeDecal
+  m_Name: SlimeDecal1
   m_Shader: {fileID: -6465566751694194690, guid: c9b55d12e43ad5743ba9a2f0733a1788, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -40,7 +40,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture2D:
-        m_Texture: {fileID: 10307, guid: 0000000000000000f000000000000000, type: 0}
+        m_Texture: {fileID: 2800000, guid: eab3a015e0e95304184f386837b997a1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -77,7 +77,7 @@ Material:
     - _GlitterColor: {r: 0, g: 1, b: 0.2099657, a: 1}
     - _GlitterTiling: {r: 2, g: 2, b: 0, a: 0}
     - _NormalSpeed: {r: 0.05, g: 0.05, b: 0, a: 0}
-    - _NormalTiling: {r: 0.025, g: 0.025, b: 0, a: 0}
+    - _NormalTiling: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1832433810493235729
