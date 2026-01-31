@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float trailMoveSpeed;
     [SerializeField] private float moveAccel = 30;
     [SerializeField] private float trailMoveAccel = 15;
+    [SerializeField] private float trailSizeDrainRate = 0.1f;
 
     public bool IsAlive = true;
     public Action OnDeath;
@@ -34,10 +35,11 @@ public class PlayerController : MonoBehaviour
     {
         if (!IsAlive) return;
 
-        if (InputManager.Instance.GetTrailInput())
+        if (InputManager.Instance.GetTrailInput() && slimeEntity.IsAboveMinSize())
         {
             movementController.speed = trailMoveSpeed;
             movementController.acceleration = trailMoveAccel;
+            slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
             if (!trailObj.activeSelf && movementController.IsGrounded()) trailObj.SetActive(true);
         }
         else

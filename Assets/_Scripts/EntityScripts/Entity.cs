@@ -59,6 +59,11 @@ public class Entity : MonoBehaviour
         return baseGrowthBonus;
     }
 
+    public bool IsAboveMinSize()
+    {
+        return size > minSize;
+    }
+
     public void TakeDamage(float amount)
     {
         size = Mathf.Max(size - amount, minSize);

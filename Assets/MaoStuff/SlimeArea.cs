@@ -10,15 +10,17 @@ public class SlimeArea : MonoBehaviour
 
     private AnimationCurve radiusCurve;
     private AnimationCurve opacityCurve;
+    private float sizeMultiplier = 1;
 
     private SphereCollider sphereCollider;
     private DecalProjector decal;
 
-    public void Initialize(float duration, AnimationCurve radiusCurve, AnimationCurve opacityCurve)
+    public void Initialize(float duration, AnimationCurve radiusCurve, AnimationCurve opacityCurve, float sizeMultiplier)
     {
         this.radiusCurve = radiusCurve;
         this.opacityCurve = opacityCurve;
         this.duration = duration;
+        this.sizeMultiplier = sizeMultiplier;
         startTime = Time.time;
 
         sphereCollider = GetComponent<SphereCollider>();
@@ -38,7 +40,7 @@ public class SlimeArea : MonoBehaviour
         }
 
         // Update radius
-        float radius = radiusCurve.Evaluate(t);
+        float radius = radiusCurve.Evaluate(t) * sizeMultiplier;
         sphereCollider.radius = Mathf.Max(radius - 0.2f, 0);
         decal.size = new Vector3(radius * 2f, radius * 2f, decal.size.z);
 

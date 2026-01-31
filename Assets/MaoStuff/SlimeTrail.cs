@@ -30,7 +30,7 @@ public class SlimeTrail : MonoBehaviour
             Quaternion.Euler(90, 0, 0)
         );
 
-        area.Initialize(slimeTrailDuration, slimeRadiusOverTime, slimeOpacityOverTime);
+        area.Initialize(slimeTrailDuration, slimeRadiusOverTime, slimeOpacityOverTime, gameObject.transform.root.localScale.x);
 
     }
 }
