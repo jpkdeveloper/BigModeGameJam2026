@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Components")]
+    [Header("Player Components")]
     [SerializeField] private RbMovementController movementController;
     [SerializeField] private Entity slimeEntity;
-    [SerializeField] private Transform cam;
+    [SerializeField] private Rigidbody rb;
     [SerializeField] private GameObject trailObj;
     [SerializeField] private Transform slimeCenter;
+
+    [Header("Other Components")]
+    [SerializeField] private Transform cam;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -46,15 +49,16 @@ public class PlayerController : MonoBehaviour
         Move();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        Entity otherEntity = collision.gameObject.GetComponent<Entity>();
+        Entity otherEntity = other.gameObject.GetComponent<Entity>();
         if (otherEntity != null)
         {
             if (slimeEntity.CanAbsorb(otherEntity.getSize()))
             {
                 otherEntity.Absorbed(slimeCenter);
                 slimeEntity.Grow(otherEntity.getSize(), otherEntity.getGrowthBonus());
+                return;
             }
         }
     }
