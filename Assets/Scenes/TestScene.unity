@@ -124,7 +124,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 486920306319018984, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
   m_PrefabInstance: {fileID: 4052159077555373901}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &515342157
+--- !u!114 &616941271
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -383,7 +383,7 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &1959671365
+--- !u!114 &1981978476
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -527,6 +527,10 @@ PrefabInstance:
       propertyPath: Target.TrackingTarget
       value: 
       objectReference: {fileID: 144286638}
+    - target: {fileID: 1041150741930646138, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: TrackerSettings.PositionDamping.x
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3447088100268801376, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_Name
       value: Cameras
@@ -534,11 +538,11 @@ PrefabInstance:
     - target: {fileID: 3758527633591668429, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_ControllerManager.Controllers.Array.data[0].Input.InputAction
       value: 
-      objectReference: {fileID: 515342157}
+      objectReference: {fileID: 616941271}
     - target: {fileID: 3758527633591668429, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_ControllerManager.Controllers.Array.data[1].Input.InputAction
       value: 
-      objectReference: {fileID: 1959671365}
+      objectReference: {fileID: 1981978476}
     - target: {fileID: 3766310800973013154, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.44727
@@ -578,6 +582,14 @@ PrefabInstance:
     - target: {fileID: 3766310800973013154, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285662132005738013, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: Damping.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4285662132005738013, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: Damping.y
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
