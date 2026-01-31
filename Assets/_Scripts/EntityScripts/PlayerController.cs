@@ -30,14 +30,12 @@ public class PlayerController : MonoBehaviour
     {
         if (InputManager.Instance.GetTrailInput())
         {
-            Debug.Log("Got input");
             movementController.speed = trailMoveSpeed;
             movementController.acceleration = trailMoveAccel;
             if (!trailObj.activeSelf && movementController.IsGrounded()) trailObj.SetActive(true);
         }
         else
         {
-            Debug.Log("No input");
             movementController.speed = moveSpeed;
             movementController.acceleration = moveAccel;
             if (trailObj.activeSelf) trailObj.SetActive(false);

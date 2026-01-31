@@ -39,11 +39,20 @@ public class SlimeArea : MonoBehaviour
 
         // Update radius
         float radius = radiusCurve.Evaluate(t);
-        sphereCollider.radius = radius;
+        sphereCollider.radius = Mathf.Max(radius - 0.2f, 0);
         decal.size = new Vector3(radius * 2f, radius * 2f, decal.size.z);
 
         float alpha = opacityCurve.Evaluate(t);
         decal.fadeFactor = alpha;
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        Creature creature = other.GetComponent<Creature>();
+        if (creature != null)
+        {
+            creature.Slip();
+        }
     }
 
     void OnDrawGizmos()
