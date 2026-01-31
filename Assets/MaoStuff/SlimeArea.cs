@@ -1,44 +1,55 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [RequireComponent(typeof(SphereCollider))]
+[RequireComponent(typeof(DecalProjector))]
 public class SlimeArea : MonoBehaviour
 {
     private float startTime;
     private float duration;
-    private SphereCollider sphereCollider;
 
-    public void Initialize(float radius, float duration)
+    private AnimationCurve radiusCurve;
+    private AnimationCurve opacityCurve;
+
+    private SphereCollider sphereCollider;
+    private DecalProjector decal;
+
+    public void Initialize(float duration, AnimationCurve radiusCurve, AnimationCurve opacityCurve)
     {
+        this.radiusCurve = radiusCurve;
+        this.opacityCurve = opacityCurve;
         this.duration = duration;
         startTime = Time.time;
 
         sphereCollider = GetComponent<SphereCollider>();
         sphereCollider.isTrigger = true;
-        sphereCollider.radius = radius;
+
+        decal = GetComponent<DecalProjector>();
     }
 
     void Update()
     {
-        if (Time.time - startTime >= duration)
+        float t = (Time.time - startTime) / duration;
+
+        if (t >= 1f)
         {
             Destroy(gameObject);
+            return;
         }
-    }
 
-    void OnTriggerEnter(Collider other)
-    {
-    }
+        // Update radius
+        float radius = radiusCurve.Evaluate(t);
+        sphereCollider.radius = radius;
+        decal.size = new Vector3(radius * 2f, radius * 2f, decal.size.z);
 
-    void OnTriggerExit(Collider other)
-    {
+        float alpha = opacityCurve.Evaluate(t);
+        decal.fadeFactor = alpha;
     }
 
     void OnDrawGizmos()
     {
-        if (sphereCollider == null)
-            sphereCollider = GetComponent<SphereCollider>();
-
+        var col = sphereCollider != null ? sphereCollider : GetComponent<SphereCollider>();
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + sphereCollider.center, sphereCollider.radius);
+        Gizmos.DrawWireSphere(transform.TransformPoint(col.center), col.radius);
     }
 }
