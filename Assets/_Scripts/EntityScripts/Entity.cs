@@ -3,10 +3,12 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-    [SerializeField] private float size;
-    [SerializeField] private float minSize = 1;
-    [SerializeField] private float absorbableSizeMultiplier = 0.7f;
-    [SerializeField] private float baseGrowthBonus = 0.2f;
+    [SerializeField] private string entityName;
+    public float size;
+    public float minSize = 1;
+    public float maxSize = 10;
+    public float absorbableSizeMultiplier = 0.7f;
+    public float baseGrowthBonus = 0.2f;
     [SerializeField] private Vector3 baseScale = Vector3.one;
     [SerializeField] private bool updateObjectScale = false;
     [SerializeField] private Collider col;
@@ -19,7 +21,7 @@ public class Entity : MonoBehaviour
 
     private void Update()
     {
-        if (updateObjectScale) transform.localScale = baseScale * size;
+        if (updateObjectScale) MatchObjectScaleToSize();
 
         if (isAbsorbed)
         {
@@ -36,7 +38,12 @@ public class Entity : MonoBehaviour
         isAbsorbed = true;
 
         absorber = absorberTransform;
-        OnDeath(gameObject);
+        StartCoroutine(CountdownToDestroy(gameObject));
+    }
+
+    public void MatchObjectScaleToSize()
+    {
+        transform.localScale = baseScale * size;
     }
 
     public void Grow(float otherSize, float otherGrowthBonus)
@@ -48,16 +55,6 @@ public class Entity : MonoBehaviour
     public bool CanAbsorb(float otherSize)
     {
         return size * absorbableSizeMultiplier >= otherSize;
-    }
-
-    public float getSize()
-    {
-        return size;
-    }
-
-    public float getGrowthBonus()
-    {
-        return baseGrowthBonus;
     }
 
     public bool IsAboveMinSize()
@@ -75,15 +72,11 @@ public class Entity : MonoBehaviour
         return size == minSize;
     }
 
-    public void OnDeath(GameObject objToDestroy)
-    {
-        StartCoroutine(CountdownToDestroy(objToDestroy));
-    }
-
     private IEnumerator CountdownToDestroy(GameObject obj)
     {
         if (dissolveFX != null) dissolveFX.Dissolve = true;
         yield return new WaitForSeconds(destroyCountdown);
+        EntitySpawner.Instance.EntityDestroyed(entityName);
         Destroy(obj);
     }
 }

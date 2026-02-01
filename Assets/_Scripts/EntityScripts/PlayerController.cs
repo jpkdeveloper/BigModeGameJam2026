@@ -63,10 +63,10 @@ public class PlayerController : MonoBehaviour
         Entity otherEntity = other.gameObject.GetComponent<Entity>();
         if (otherEntity != null)
         {
-            if (slimeEntity.CanAbsorb(otherEntity.getSize()))
+            if (slimeEntity.CanAbsorb(otherEntity.size))
             {
                 otherEntity.Absorbed(slimeCenter);
-                slimeEntity.Grow(otherEntity.getSize(), otherEntity.getGrowthBonus());
+                slimeEntity.Grow(otherEntity.size, otherEntity.baseGrowthBonus);
                 return;
             }
         }
@@ -77,7 +77,7 @@ public class PlayerController : MonoBehaviour
         if (!IsAlive) return;
 
         GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position, Quaternion.identity);
-        hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.getSize();
+        hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.size;
 
         if (slimeEntity.isLastLife())
         {
