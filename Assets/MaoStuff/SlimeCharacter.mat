@@ -21,11 +21,10 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SlimeCharacter
-  m_Shader: {fileID: -6465566751694194690, guid: c930241e75b69fc42a2e5acf15293303, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: fcaeab5b38459864e8d76cf19a8214d8, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
   - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
@@ -94,7 +93,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture2D:
-        m_Texture: {fileID: 2800000, guid: b981da6dc9347254fabeb4a7d3997bae, type: 3}
+        m_Texture: {fileID: 2800000, guid: fe2c8509c084bc246b786b1d44d11347, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -113,11 +112,11 @@ Material:
     m_Floats:
     - _AO: 1
     - _AddPrecomputedVelocity: 0
-    - _AlphaClip: 0.29
+    - _AlphaClip: 0.17
     - _AlphaToMask: 0
-    - _BaseAlpha: 0.84
+    - _BaseAlpha: 0.81
     - _Blend: 0
-    - _BlendModePreserveSpecular: 1
+    - _BlendModePreserveSpecular: 0
     - _BumpScale: 1
     - _CastShadows: 1
     - _ClearCoatMask: 0
@@ -129,6 +128,7 @@ Material:
     - _DstBlend: 10
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
+    - _Float: 1
     - _GlitterDampening: 10
     - _GlitterIntensity: 65.76
     - _GlitterSpeed: 0.01
@@ -138,8 +138,8 @@ Material:
     - _Metalic: 0.11
     - _Metallic: 0
     - _NormalAlpha: 0.57
-    - _NormalSpeed: 0.01
-    - _NormalStrength: 0.74
+    - _NormalSpeed: 0.025
+    - _NormalStrength: 1
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
@@ -148,7 +148,7 @@ Material:
     - _Smoothness: 0.79
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _SrcBlend: 1
+    - _SrcBlend: 5
     - _SrcBlendAlpha: 1
     - _Surface: 1
     - _WorkflowMode: 1
@@ -162,7 +162,8 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlitterColor: {r: 0.1566037, g: 1, b: 0.46776763, a: 1}
     - _GlitterTiling: {r: 5, g: 5, b: 0, a: 0}
-    - _NormalTiling: {r: 1, g: 1, b: 0, a: 0}
+    - _NormalTiling: {r: 2, g: 2, b: 2, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _Vector3: {r: 20, g: 20, b: 20, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
