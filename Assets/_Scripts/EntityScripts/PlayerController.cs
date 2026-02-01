@@ -78,6 +78,7 @@ public class PlayerController : MonoBehaviour
 
         GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position, Quaternion.identity);
         hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.size;
+        hitSplatterFX.GetComponent<SlimeHit>().Play(slimeEntity.size);
 
         if (slimeEntity.isLastLife())
         {

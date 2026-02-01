@@ -131,4 +131,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1175a9fbe03dc0848ac5d7015882bc9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeHit
-  vfx: {fileID: 4363355470115612709}

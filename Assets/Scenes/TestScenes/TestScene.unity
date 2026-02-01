@@ -152,8 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -302,8 +304,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -452,8 +456,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -763,8 +769,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -1133,8 +1141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 2
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.4
   baseScale: {x: 1, y: 1, z: 1}
@@ -1297,8 +1307,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -1354,8 +1366,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -1504,8 +1518,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -1752,8 +1768,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -1809,8 +1827,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 0.5
   minSize: 0.5
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
@@ -2072,8 +2092,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -2222,8 +2244,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -2372,8 +2396,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: 
   size: 1
   minSize: 1
+  maxSize: 10
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
