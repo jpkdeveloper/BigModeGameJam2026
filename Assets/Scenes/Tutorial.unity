@@ -605,6 +605,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 295954924142800515, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: slimeEntity
+      value: 
+      objectReference: {fileID: 64600939}
     - target: {fileID: 444726424240242348, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
@@ -671,6 +675,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1576585783219484326, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
   m_PrefabInstance: {fileID: 431971758}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &64600939 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3944936274772643243, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
+  m_PrefabInstance: {fileID: 431971758}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64600938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity
 --- !u!1 &139307537
 GameObject:
   m_ObjectHideFlags: 0
