@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
-    [SerializeField] private string entityName;
+    public string entityName;
     public float size;
     public float minSize = 1;
     public float maxSize = 10;
@@ -38,6 +38,7 @@ public class Entity : MonoBehaviour
         isAbsorbed = true;
 
         absorber = absorberTransform;
+        EntitySpawner.Instance.EntityDestroyed(entityName, size);
         StartCoroutine(CountdownToDestroy(gameObject));
     }
 
@@ -50,6 +51,7 @@ public class Entity : MonoBehaviour
     {
         float multiplier = Mathf.Max(otherSize / (size * absorbableSizeMultiplier), 0.1f);
         size += otherGrowthBonus * multiplier;
+        size = Mathf.Min(size, maxSize);
     }
     
     public bool CanAbsorb(float otherSize)
@@ -76,7 +78,6 @@ public class Entity : MonoBehaviour
     {
         if (dissolveFX != null) dissolveFX.Dissolve = true;
         yield return new WaitForSeconds(destroyCountdown);
-        EntitySpawner.Instance.EntityDestroyed(entityName);
         Destroy(obj);
     }
 }

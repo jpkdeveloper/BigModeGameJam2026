@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
 public class EntitySpawner : MonoBehaviour
@@ -23,7 +24,6 @@ public class EntitySpawner : MonoBehaviour
         if (_instance == null)
         {
             _instance = this;
-            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -37,21 +37,36 @@ public class EntitySpawner : MonoBehaviour
     [SerializeField] private List<int> maxSpawnCount;
     [SerializeField] private List<int> spawnChance;
 
-    private List<int> currentSpawnCount = new List<int>();
+    private List<List<float>> currentSpawns = new List<List<float>>();
     private List<int> spawnableEntityIndexesWithChances = new List<int>();
+
+    [SerializeField] private List<int> debugCount = new List<int>();
 
     private void Start()
     {
         UpdateSpawnListWithChances();
+        currentSpawns.AddRange(Enumerable.Repeat(new List<float>(){ }, maxSpawnCount.Count));
+
+        debugCount.AddRange(Enumerable.Repeat(0, maxSpawnCount.Count));
+    }
+
+    private void Update()
+    {
+        for (int i = 0; i < currentSpawns.Count; i++)
+        {
+            debugCount[i] = GetSpawnCountAtIndex(i);
+        }
     }
 
     public void RandomSpawn(int count, float playerSize)
     {
         for (int i = 0; i < count; i++)
         {
+            if (GetTotalEntitiesInScene() >= GetMaxEntitiesInScene()) return;
+
             // Pick which entity to spawn
             int idx = spawnableEntityIndexesWithChances[Random.Range(0, spawnableEntityIndexesWithChances.Count)];
-            while (currentSpawnCount[idx] >= maxSpawnCount[idx])
+            while (GetSpawnCountAtIndex(idx) >= maxSpawnCount[idx])
             {
                 idx = Random.Range(0, spawnableEntities.Count);
             }
@@ -61,7 +76,7 @@ public class EntitySpawner : MonoBehaviour
             Entity spawnedEntity = spawnedObj.GetComponent<Entity>();
 
             // Determine entity size
-            float targetSize = Random.Range(Mathf.Max(playerSize - 0.25f, 0), playerSize + 0.25f);
+            float targetSize = Random.Range(Mathf.Max(playerSize - 2f, 0.5f), playerSize + 0.25f);
             if (spawnedEntity.maxSize < targetSize)
             {
                 targetSize = spawnedEntity.maxSize;
@@ -85,27 +100,59 @@ public class EntitySpawner : MonoBehaviour
             spawnedObj.transform.position = spawnPoint;
 
             // Increment spawn counter
-            currentSpawnCount[idx] += 1;
+            currentSpawns[idx].Add(spawnedEntity.size);
         }
     }
 
-    public void EntityDestroyed(string entityName)
+    public void EntityDestroyed(string entityName, float entitySize)
     {
         for (int i = 0;i < spawnableEntities.Count; i++)
         {
-            if (spawnableEntities[i].name == entityName)
+            if (spawnableEntities[i].GetComponent<Entity>().entityName == entityName)
             {
-                currentSpawnCount[i] = Mathf.Max(0, currentSpawnCount[i] - 1);
-                break;
+                currentSpawns[i].Remove(entitySize);
+                return;
             }
         }
 
-        Debug.Log("EntityDestroyed called but no entited with name " + entityName + " found in spawn list.");
+        Debug.Log("EntityDestroyed called but no entity with name " + entityName + " found in spawn list.");
     }
 
     public int GetTotalEntitiesInScene()
     {
-        return currentSpawnCount.Sum();
+        int total = 0;
+        for (int i = 0; i < currentSpawns.Count; i++)
+        {
+            total += GetSpawnCountAtIndex(i);
+        }
+        return total;
+    }
+
+    public int GetMaxEntitiesInScene()
+    {
+        return maxSpawnCount.Sum();
+    }
+
+    public int GetSpawnCountAtIndex(int index)
+    {
+        return currentSpawns[index].Count;
+    }
+
+    public int GetNumSmallerSpawnedObjects(float size)
+    {
+        int total = 0;
+        for (int i = 0; i < currentSpawns.Count; i++)
+        {
+            foreach (float objSize in currentSpawns[i])
+            {
+                if (objSize < size)
+                {
+                    total += 1;
+                }
+            }
+        }
+
+        return total;
     }
 
     public void UpdateSpawnListWithChances()

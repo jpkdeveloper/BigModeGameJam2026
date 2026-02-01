@@ -233,7 +233,7 @@ MonoBehaviour:
   size: 1
   minSize: 1
   maxSize: 10
-  absorbableSizeMultiplier: 0.7
+  absorbableSizeMultiplier: 0.75
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 1
