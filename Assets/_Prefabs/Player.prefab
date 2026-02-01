@@ -48,7 +48,7 @@ MonoBehaviour:
   isGrounded: 1
   isOnSlope: 0
   isSlopeTooSteep: 0
-  slopeNormal: {x: 0, y: 1, z: 2.2204462e-17}
+  slopeNormal: {x: 0, y: 1, z: 2.2204459e-17}
   maxSlope: 50
   raycastLayers:
     serializedVersion: 2
@@ -234,7 +234,7 @@ MonoBehaviour:
   minSize: 1
   maxSize: 10
   absorbableSizeMultiplier: 0.75
-  baseGrowthBonus: 0.2
+  baseGrowthBonus: 0.1
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 1
   col: {fileID: 6644223549584659579}

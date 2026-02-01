@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 1041150741930646138}
   - component: {fileID: 4285662132005738013}
   - component: {fileID: 3758527633591668429}
+  - component: {fileID: 8941327191780495499}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -62,7 +63,7 @@ Transform:
   m_GameObject: {fileID: 5866431630403243343}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1521234, y: -0, z: -0, w: 0.98836154}
-  m_LocalPosition: {x: 3.44727, y: 2.503529, z: -1.6575847}
+  m_LocalPosition: {x: -22.89157, y: 2.503529, z: -6.6557846}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -255,6 +256,19 @@ MonoBehaviour:
         DecelTime: 0
   PlayerIndex: -1
   AutoEnableInputs: 1
+--- !u!114 &8941327191780495499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5866431630403243343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46a576acd351a454b952da923df94368, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpdateCinemachineSensitivity
+  controller: {fileID: 3758527633591668429}
 --- !u!1 &7410997703832453859
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,7 +298,7 @@ Transform:
   m_GameObject: {fileID: 7410997703832453859}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1521234, y: -0, z: -0, w: 0.98836154}
-  m_LocalPosition: {x: 3.44727, y: 2.503529, z: -1.6575847}
+  m_LocalPosition: {x: -22.89157, y: 2.503529, z: -6.6557846}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -7,8 +7,8 @@ public class Entity : MonoBehaviour
     public float size;
     public float minSize = 1;
     public float maxSize = 10;
-    public float absorbableSizeMultiplier = 0.7f;
-    public float baseGrowthBonus = 0.2f;
+    public float absorbableSizeMultiplier = 0.8f;
+    public float baseGrowthBonus = 0.1f;
     [SerializeField] private Vector3 baseScale = Vector3.one;
     [SerializeField] private bool updateObjectScale = false;
     [SerializeField] private Collider col;

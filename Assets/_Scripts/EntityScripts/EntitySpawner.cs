@@ -19,9 +19,18 @@ public class EntitySpawner : MonoBehaviour
         }
     }
 
-    private void Awake()
+    private void OnDisable()
     {
-        if (_instance == null)
+        _instance = null;
+    }
+
+    private void OnEnable()
+    {
+        if (_instance == this)
+        {
+            return;
+        }
+        else if (_instance == null)
         {
             _instance = this;
         }
@@ -88,7 +97,7 @@ public class EntitySpawner : MonoBehaviour
 
             // Set entity size
             spawnedEntity.size = targetSize;
-            spawnedEntity.baseGrowthBonus = Mathf.Max(0.2f, targetSize * 0.2f);
+            spawnedEntity.baseGrowthBonus = 0.1f;
             spawnedEntity.MatchObjectScaleToSize();
 
             // Determine entity spawn location
