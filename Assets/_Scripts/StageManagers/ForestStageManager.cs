@@ -3,6 +3,7 @@ using UnityEngine;
 public class ForestStageManager : MonoBehaviour
 {
     [SerializeField] private bool enableEntitySpawning = true;
+    [SerializeField] private int initialSpawnAmount = 20;
     [SerializeField] private float spawnCooldown = 5;
     [SerializeField] private float spawnIfLessThanNumConsumableEntitiesCount = 4;
     [SerializeField] private int burstSpawnCount = 5;
@@ -15,6 +16,9 @@ public class ForestStageManager : MonoBehaviour
     void Start()
     {
         playerEntity = player.GetComponent<Entity>();
+
+        // Initial spawning
+        EntitySpawner.Instance.RandomSpawn(initialSpawnAmount, playerEntity.size);
     }
 
     // Update is called once per frame
