@@ -108,15 +108,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.906521
+      value: -18.960922
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.413695
+      value: 4.386977
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.2412791
+      value: -3.63939
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -282,10 +282,10 @@ MonoBehaviour:
     RotationReactionUp: {x: 0, y: 0, z: 0}
   SharedParams: {fileID: 0}
   BoneChains:
-  - Root: {fileID: 0}
+  - Root: {fileID: 637233836186664330}
     Exclusion:
-    - {fileID: 0}
-    - {fileID: 0}
+    - {fileID: 2862716531535396404}
+    - {fileID: 7311921689188868503}
     EffectorReaction: 1
     LooseRoot: 0
     ParamsOverride: {fileID: 0}
@@ -447,7 +447,7 @@ MonoBehaviour:
       m_RotationOrder: 4
     MaxSquash: 1.1
     MaxStretch: 1.19
-  - Root: {fileID: 0}
+  - Root: {fileID: 3318147572631732516}
     Exclusion: []
     EffectorReaction: 1
     LooseRoot: 0
@@ -1420,6 +1420,11 @@ Transform:
 --- !u!4 &6053769583742750328 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
+  m_PrefabInstance: {fileID: 6019613001935514003}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7311921689188868503 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3958906140911454212, guid: b6525b399beea6c4a983fcfc6ba2f32d, type: 3}
   m_PrefabInstance: {fileID: 6019613001935514003}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8785973849730767510 stripped
