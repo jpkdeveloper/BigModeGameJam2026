@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public bool consumeSizeForTrail = true;
+
     [Header("Player Components")]
     [SerializeField] private RbMovementController movementController;
     [SerializeField] private Entity slimeEntity;
@@ -40,7 +42,7 @@ public class PlayerController : MonoBehaviour
         {
             movementController.speed = trailMoveSpeed;
             movementController.acceleration = trailMoveAccel;
-            slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
+            if (consumeSizeForTrail) slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
             if (!trailObj.activeSelf && movementController.IsGrounded()) trailObj.SetActive(true);
         }
         else

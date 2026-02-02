@@ -560,10 +560,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestStageManager
   enableEntitySpawning: 0
+  initialSpawnAmount: 20
   spawnCooldown: 5
   spawnIfLessThanNumConsumableEntitiesCount: 10
   burstSpawnCount: 5
   player: {fileID: 64600938}
+  adventurerSize: 5
 --- !u!114 &1071934067
 MonoBehaviour:
   m_ObjectHideFlags: 0

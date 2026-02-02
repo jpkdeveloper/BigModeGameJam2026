@@ -34,9 +34,9 @@ public class AudioManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
 
             masterBus = RuntimeManager.GetBus("bus:/");
-            musicBus = RuntimeManager.GetBus("bus:/Music");
+            musicBus = RuntimeManager.GetBus("bus:/Mus");
             sfxBus = RuntimeManager.GetBus("bus:/SFX");
-            ambBus = RuntimeManager.GetBus("bus:/Ambience");
+            ambBus = RuntimeManager.GetBus("bus:/Amb");
             allActiveSounds = new List<Dictionary<string, FMOD.Studio.EventInstance>>() { activeMusic, activeSFX, activeAmb };
         }
         else

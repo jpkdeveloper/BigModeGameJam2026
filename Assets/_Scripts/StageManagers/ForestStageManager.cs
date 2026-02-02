@@ -2,13 +2,19 @@ using UnityEngine;
 
 public class ForestStageManager : MonoBehaviour
 {
+    [Header("Spawn Attributes")]
     [SerializeField] private bool enableEntitySpawning = true;
     [SerializeField] private int initialSpawnAmount = 20;
     [SerializeField] private float spawnCooldown = 5;
     [SerializeField] private float spawnIfLessThanNumConsumableEntitiesCount = 4;
     [SerializeField] private int burstSpawnCount = 5;
+
+    [Header("Other")]
     [SerializeField] private GameObject player;
+    [SerializeField] private float adventurerSize;
+
     private Entity playerEntity;
+    private PlayerController playerController;
 
     private float spawnTimer = 0;
 
@@ -16,6 +22,7 @@ public class ForestStageManager : MonoBehaviour
     void Start()
     {
         playerEntity = player.GetComponent<Entity>();
+        playerController = player.GetComponent<PlayerController>();
 
         // Initial spawning
         EntitySpawner.Instance.RandomSpawn(initialSpawnAmount, playerEntity.size);
@@ -31,5 +38,12 @@ public class ForestStageManager : MonoBehaviour
             EntitySpawner.Instance.RandomSpawn(burstSpawnCount, playerEntity.size);
             spawnTimer = spawnCooldown;
         }
+
+        if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail) playerController.consumeSizeForTrail = false;
+    }
+
+    public bool CheckPlayerCanEatAdventurer()
+    {
+        return playerEntity.size * playerEntity.absorbableSizeMultiplier >= adventurerSize;
     }
 }
