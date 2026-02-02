@@ -16,12 +16,17 @@ public class Entity : MonoBehaviour
     [SerializeField] private float destroyCountdown = 2;
     [SerializeField] private DissolveProp dissolveFX;
 
+    [Header("Grow Boing Attributes")]
+    [SerializeField] private float boingDuration = 0.25f;
+    [SerializeField] private float boingSizeAddition = 0.2f;
+    private Coroutine growBoingCoroutine = null;
+
     private bool isAbsorbed = false;
     private Transform absorber;
 
     private void Update()
     {
-        if (updateObjectScale) MatchObjectScaleToSize();
+        if (updateObjectScale && growBoingCoroutine == null) MatchObjectScaleToSize();
 
         if (isAbsorbed)
         {
@@ -47,11 +52,22 @@ public class Entity : MonoBehaviour
         transform.localScale = baseScale * size;
     }
 
+    public void MatchObjectScaleToSize(float overrideSize)
+    {
+        transform.localScale = baseScale * overrideSize;
+    }
+
     public void Grow(float otherSize, float otherGrowthBonus)
     {
         float multiplier = Mathf.Max(otherSize / (size * absorbableSizeMultiplier), 0.1f);
         size += otherGrowthBonus * multiplier;
         size = Mathf.Min(size, maxSize);
+
+        if (growBoingCoroutine != null)
+        {
+            StopCoroutine(growBoingCoroutine);
+        }
+        growBoingCoroutine = StartCoroutine(GrowBoing());
     }
     
     public bool CanAbsorb(float otherSize)
@@ -79,5 +95,28 @@ public class Entity : MonoBehaviour
         if (dissolveFX != null) dissolveFX.Dissolve = true;
         yield return new WaitForSeconds(destroyCountdown);
         Destroy(obj);
+    }
+
+    private IEnumerator GrowBoing()
+    {
+        float boingSize = size + boingSizeAddition;
+
+        float timer = 0;
+        while (timer < boingDuration)
+        {
+            MatchObjectScaleToSize(Mathf.Lerp(size, boingSize, timer / boingDuration));
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        timer = 0;
+        while (timer < boingDuration)
+        {
+            MatchObjectScaleToSize(Mathf.Lerp(boingSize, size, timer / boingDuration));
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        growBoingCoroutine = null;
     }
 }

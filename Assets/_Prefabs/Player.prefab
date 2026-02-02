@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 672590954723622157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalPosition: {x: 0, y: 0.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67,8 +67,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OscillateBackAndForth
   isLocal: 1
-  targetPos1: {x: -0.25, y: 0.6, z: 0}
-  targetPos2: {x: 0.25, y: 0.6, z: 0}
+  targetPos1: {x: -0.25, y: 0.55, z: 0}
+  targetPos2: {x: 0.25, y: 0.55, z: 0}
   lerpTime: 1
   pauseTime: 0.5
 --- !u!1 &841618813627025886
@@ -315,6 +315,8 @@ MonoBehaviour:
   rb: {fileID: 5090353228103484689}
   destroyCountdown: 2
   dissolveFX: {fileID: 0}
+  boingDuration: 0.15
+  boingSizeAddition: 0.2
 --- !u!1 &1660745035744871136
 GameObject:
   m_ObjectHideFlags: 0
