@@ -112,9 +112,9 @@ Material:
     m_Floats:
     - _AO: 1
     - _AddPrecomputedVelocity: 0
-    - _AlphaClip: 0.17
+    - _AlphaClip: 0.323
     - _AlphaToMask: 0
-    - _BaseAlpha: 0.81
+    - _BaseAlpha: 0.845
     - _Blend: 0
     - _BlendModePreserveSpecular: 0
     - _BumpScale: 1
@@ -128,24 +128,24 @@ Material:
     - _DstBlend: 10
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
-    - _Float: 1
-    - _GlitterDampening: 10
-    - _GlitterIntensity: 65.76
-    - _GlitterSpeed: 0.01
+    - _Float: 0.06
+    - _GlitterDampening: 9
+    - _GlitterIntensity: 5
+    - _GlitterSpeed: 0.05
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Metalic: 0.11
+    - _Metalic: 0.061
     - _Metallic: 0
     - _NormalAlpha: 0.57
-    - _NormalSpeed: 0.025
-    - _NormalStrength: 1
+    - _NormalSpeed: 1
+    - _NormalStrength: 0.42
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Smoothness: 0.79
+    - _Smoothness: 0.727
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 5
@@ -158,11 +158,11 @@ Material:
     - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.26106966, g: 3.9533489, b: 0.4157204, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GlitterColor: {r: 0.1566037, g: 1, b: 0.46776763, a: 1}
+    - _GlitterColor: {r: 0.07745809, g: 0.9547169, b: 0.25979674, a: 1}
     - _GlitterTiling: {r: 5, g: 5, b: 0, a: 0}
-    - _NormalTiling: {r: 2, g: 2, b: 2, a: 0}
+    - _NormalTiling: {r: 1, g: 1, b: 1, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Vector3: {r: 20, g: 20, b: 20, a: 0}
   m_BuildTextureStacks: []

@@ -152,7 +152,7 @@ Material:
     - _QueueOffset: -2
     - _ReceiveShadows: 1
     - _ShadowBrightness: 0.063
-    - _Smoothness: 0.601
+    - _Smoothness: 0.86
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 5
@@ -164,8 +164,8 @@ Material:
     - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 0, g: 1, b: 0.36209917, a: 0.58431375}
-    - _Color: {r: 0, g: 1, b: 0.36209914, a: 0.58431375}
+    - _BaseColor: {r: 0, g: 1, b: 0.36209914, a: 0.80784315}
+    - _Color: {r: 0, g: 1, b: 0.3620991, a: 0.80784315}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlitterColor: {r: 0.1566037, g: 1, b: 0.46776763, a: 1}
     - _GlitterTiling: {r: 5, g: 5, b: 0, a: 0}

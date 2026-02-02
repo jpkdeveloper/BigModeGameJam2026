@@ -1361,21 +1361,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5281698750979391287, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 2860783090321400194, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: BoneChains.Array.data[0].Root
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2860783090321400194, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: BoneChains.Array.data[1].Root
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2860783090321400194, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: 'BoneChains.Array.data[0].Exclusion.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2860783090321400194, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: 'BoneChains.Array.data[0].Exclusion.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897746538805827280, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: BoneChains.Array.data[0].Root
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897746538805827280, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: BoneChains.Array.data[1].Root
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897746538805827280, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: 'BoneChains.Array.data[0].Exclusion.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5897746538805827280, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: 'BoneChains.Array.data[0].Exclusion.Array.data[1]'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6053769583742750328, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.356
+      value: -0.156
       objectReference: {fileID: 0}
     - target: {fileID: 6053769583742750328, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.205
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6053769583742750328, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.166
+      value: -0.109
       objectReference: {fileID: 0}
     - target: {fileID: 6053769583742750328, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1405,25 +1433,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6692138031688934230, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: f52afa76703f4474f9a2e95c62183f12, type: 2}
     - target: {fileID: 6865913485834671298, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_Name
       value: Updated_Slime_Prefab
       objectReference: {fileID: 0}
-    - target: {fileID: 7268655460436379628, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-      propertyPath: m_Name
-      value: Model
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3615352961113363628, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2023491428}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
 --- !u!4 &1528669385 stripped
 Transform:
@@ -1645,247 +1662,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2023491426 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3615352961113363628, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-  m_PrefabInstance: {fileID: 1354013621}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &2023491427 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2932857168369999590, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
-  m_PrefabInstance: {fileID: 1354013621}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2023491428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2023491426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2880a4508a3ffde40b68c339503404a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BoingKit::BoingKit.BoingBones
-  UpdateMode: 2
-  TwoDDistanceCheck: 0
-  TwoDPositionInfluence: 0
-  TwoDRotationInfluence: 0
-  EnablePositionEffect: 1
-  EnableRotationEffect: 1
-  EnableScaleEffect: 0
-  GlobalReactionUpVector: 0
-  TranslationLockSpace: 0
-  LockTranslationX: 0
-  LockTranslationY: 0
-  LockTranslationZ: 0
-  RotationLockSpace: 0
-  LockRotationX: 0
-  LockRotationY: 0
-  LockRotationZ: 0
-  Params:
-    InstanceID: -1
-    Bits:
-      m_bits: 0
-    TwoDPlane: 1
-    PositionParameterMode: 1
-    RotationParameterMode: 1
-    ScaleParameterMode: 1
-    PositionExponentialHalfLife: 0.02
-    PositionOscillationHalfLife: 0.1
-    PositionOscillationFrequency: 5
-    PositionOscillationDampingRatio: 0.5
-    MoveReactionMultiplier: 1
-    LinearImpulseMultiplier: 1
-    RotationExponentialHalfLife: 0.02
-    RotationOscillationHalfLife: 0.1
-    RotationOscillationFrequency: 5
-    RotationOscillationDampingRatio: 0.5
-    RotationReactionMultiplier: 1
-    AngularImpulseMultiplier: 1
-    ScaleExponentialHalfLife: 0.02
-    ScaleOscillationHalfLife: 0.1
-    ScaleOscillationFrequency: 5
-    ScaleOscillationDampingRatio: 0.5
-    RotationReactionUp: {x: 0, y: 0, z: 0}
-  SharedParams: {fileID: 0}
-  BoneChains:
-  - Root: {fileID: 2023491427}
-    Exclusion:
-    - {fileID: 2023491427}
-    EffectorReaction: 1
-    LooseRoot: 0
-    ParamsOverride: {fileID: 0}
-    AnimationBlendCurveType: 4
-    AnimationBlendCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: -1
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -1
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    LengthStiffnessCurveType: 0
-    LengthStiffnessCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    PoseStiffnessCurveType: 0
-    PoseStiffnessCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    MaxBendAngleCap: 180
-    BendAngleCapCurveType: 0
-    BendAngleCapCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    MaxCollisionRadius: 0.1
-    CollisionRadiusCurveType: 0
-    CollisionRadiusCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    EnableBoingKitCollision: 0
-    EnableUnityCollision: 0
-    EnableInterChainCollision: 0
-    Gravity: {x: 0, y: 0, z: 0}
-    SquashAndStretchCurveType: 2
-    SquashAndStretchCustomCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    MaxSquash: 1.1
-    MaxStretch: 2
-  TwistPropagation: 1
-  MaxCollisionResolutionSpeed: 3
-  BoingColliders: []
-  UnityColliders: []
-  DebugDrawRawBones: 0
-  DebugDrawTargetBones: 0
-  DebugDrawBoingBones: 0
-  DebugDrawFinalBones: 0
-  DebugDrawColliders: 0
-  DebugDrawChainBounds: 0
-  DebugDrawBoneNames: 0
-  DebugDrawLengthFromRoot: 0
 --- !u!1001 &1562823191326878174
 PrefabInstance:
   m_ObjectHideFlags: 0
