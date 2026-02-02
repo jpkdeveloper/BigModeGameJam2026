@@ -1,3 +1,4 @@
+using BoingKit;
 using System;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -12,6 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private GameObject trailObj;
     [SerializeField] private Transform slimeCenter;
+    [SerializeField] private BoingEffector constantBoing;
 
     [Header("Other Components")]
     [SerializeField] private Transform cam;
@@ -51,6 +53,8 @@ public class PlayerController : MonoBehaviour
             movementController.acceleration = moveAccel;
             if (trailObj.activeSelf) trailObj.SetActive(false);
         }
+
+        UpdateConstantBoingEffectorRadiusWithSize();
     }
 
     private void FixedUpdate()
@@ -114,5 +118,10 @@ public class PlayerController : MonoBehaviour
         {
             movementController.Move(direction, false);
         }
+    }
+
+    private void UpdateConstantBoingEffectorRadiusWithSize()
+    {
+        constantBoing.Radius = 0.25f * slimeEntity.size;
     }
 }
