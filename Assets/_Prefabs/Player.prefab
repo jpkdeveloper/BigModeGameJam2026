@@ -1,5 +1,76 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &672590954723622157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6913797398881521187}
+  - component: {fileID: 6630985462094903805}
+  - component: {fileID: 8663329017488355749}
+  m_Layer: 0
+  m_Name: ConstantBoing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6913797398881521187
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672590954723622157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.55, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8617233121740051470}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6630985462094903805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672590954723622157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574bea172f914264aa51ad3bc4c8e6de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BoingKit::BoingKit.BoingEffector
+  Radius: 0.25
+  FullEffectRadiusRatio: 0
+  MaxImpulseSpeed: 1
+  ContinuousMotion: 0
+  MoveDistance: 0.1
+  LinearImpulse: 0.5
+  RotationAngle: 0
+  AngularImpulse: 0
+  DrawAffectedReactorFieldGizmos: 1
+--- !u!114 &8663329017488355749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672590954723622157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68fbc81244f7f4941a20a849ccf600aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OscillateBackAndForth
+  isLocal: 1
+  targetPos1: {x: -0.25, y: 0.55, z: 0}
+  targetPos2: {x: 0.25, y: 0.55, z: 0}
+  lerpTime: 1
+  pauseTime: 0.5
 --- !u!1 &841618813627025886
 GameObject:
   m_ObjectHideFlags: 0
@@ -48,7 +119,7 @@ MonoBehaviour:
   isGrounded: 1
   isOnSlope: 0
   isSlopeTooSteep: 0
-  slopeNormal: {x: 0, y: 1, z: 2.2204459e-17}
+  slopeNormal: {x: 0, y: 1, z: 0}
   maxSlope: 50
   raycastLayers:
     serializedVersion: 2
@@ -70,7 +141,7 @@ GameObject:
   - component: {fileID: 3944936274772643243}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -93,6 +164,7 @@ Transform:
   - {fileID: 3801182797856520117}
   - {fileID: 486920306319018984}
   - {fileID: 6849063820941139394}
+  - {fileID: 6913797398881521187}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &6644223549584659579
@@ -204,11 +276,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ce1337c350b27941a7bf9de9da8fa9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  consumeSizeForTrail: 1
   movementController: {fileID: 3189063930356453006}
   slimeEntity: {fileID: 3944936274772643243}
   rb: {fileID: 5090353228103484689}
   trailObj: {fileID: 1660745035744871136}
   slimeCenter: {fileID: 4302985960192166182}
+  constantBoing: {fileID: 6630985462094903805}
   cam: {fileID: 0}
   hitFX: {fileID: 52936732393054627, guid: e1ee7d34126abbb40b9f88b34233ae74, type: 3}
   moveSpeed: 5
@@ -241,6 +315,8 @@ MonoBehaviour:
   rb: {fileID: 5090353228103484689}
   destroyCountdown: 2
   dissolveFX: {fileID: 0}
+  boingDuration: 0.15
+  boingSizeAddition: 0.2
 --- !u!1 &1660745035744871136
 GameObject:
   m_ObjectHideFlags: 0
@@ -498,11 +574,17 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6797045069481547168, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: EnablePositionEffect
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6865913485834671298, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_Name
       value: Updated_Slime_Prefab
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5897746538805827280, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+    - {fileID: 2860783090321400194, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
