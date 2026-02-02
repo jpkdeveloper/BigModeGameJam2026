@@ -116,7 +116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundCheck
   distanceThreshold: 0.15
-  isGrounded: 0
+  isGrounded: 1
   isOnSlope: 0
   isSlopeTooSteep: 0
   slopeNormal: {x: 0, y: 1, z: 0}
@@ -141,7 +141,7 @@ GameObject:
   - component: {fileID: 3944936274772643243}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

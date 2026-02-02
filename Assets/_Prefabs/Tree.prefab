@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 542857060571296877}
   - component: {fileID: 4142729455954457492}
   - component: {fileID: 4057312827611414633}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,7 +116,7 @@ GameObject:
   - component: {fileID: 5518382255835794796}
   - component: {fileID: 5047695923426716414}
   - component: {fileID: 6568136269885089770}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -184,3 +184,5 @@ MonoBehaviour:
   rb: {fileID: 0}
   destroyCountdown: 2
   dissolveFX: {fileID: 4057312827611414633}
+  boingDuration: 0.25
+  boingSizeAddition: 0.2
