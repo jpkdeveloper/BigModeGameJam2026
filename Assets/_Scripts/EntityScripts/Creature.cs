@@ -1,8 +1,10 @@
-using JetBrains.Annotations;
+using System;
 using UnityEngine;
 
 public class Creature : MonoBehaviour
 {
+    public Action OnSlip;
+
     [SerializeField] private float knockOutDuration = 10;
 
     private float knockOutTimer = 0;
@@ -36,6 +38,8 @@ public class Creature : MonoBehaviour
         // TODO: trigger slip + knock out animation
         isKnockedOut = true;
         knockOutTimer = knockOutDuration;
+
+        OnSlip?.Invoke();
         Debug.Log("Knocked Out");
     }
 
@@ -47,5 +51,10 @@ public class Creature : MonoBehaviour
         //TODO: trigger recovery animation
 
         Debug.Log("Recovered");
+    }
+
+    public bool IsKnockedOut()
+    {
+        return isKnockedOut;
     }
 }
