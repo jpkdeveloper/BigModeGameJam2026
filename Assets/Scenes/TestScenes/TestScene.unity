@@ -581,22 +581,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
   dissolveDuration: 2
---- !u!114 &128221533 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5968109926098630734, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-  m_PrefabInstance: {fileID: 8455320404819610641}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c4ebacc106121543a87bc4721ee8b9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Creature
---- !u!54 &128221538 stripped
-Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 6434527744792552118, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-  m_PrefabInstance: {fileID: 8455320404819610641}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &144286638 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 486920306319018984, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
@@ -2678,24 +2662,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4399289603656407571, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-      propertyPath: rb
-      value: 
-      objectReference: {fileID: 128221538}
-    - target: {fileID: 4399289603656407571, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 4052159077555373902}
-    - target: {fileID: 4399289603656407571, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-      propertyPath: creature
-      value: 
-      objectReference: {fileID: 128221533}
     - target: {fileID: 5356173902183335541, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: m_Name
       value: TempCreature
-      objectReference: {fileID: 0}
-    - target: {fileID: 5968109926098630734, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-      propertyPath: knockOutDuration
-      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7344044465131770671, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2707,7 +2679,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7344044465131770671, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -16.24
+      value: 16.09
       objectReference: {fileID: 0}
     - target: {fileID: 7344044465131770671, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: m_LocalRotation.w
