@@ -29,7 +29,7 @@ public class TutorialManager : MonoBehaviour
 
         if (enableEntitySpawning && spawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size * playerEntity.absorbableSizeMultiplier) < spawnIfLessThanNumConsumableEntitiesCount)
         {
-            EntitySpawner.Instance.RandomSpawn(burstSpawnCount, playerEntity.size);
+            EntitySpawner.Instance.RandomSpawn("prop",burstSpawnCount, playerEntity.size);
             spawnTimer = spawnCooldown;
         }
     }

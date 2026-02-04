@@ -4,6 +4,7 @@ using UnityEngine;
 public class Entity : MonoBehaviour
 {
     public string entityName;
+    public string spawner;
     public float size;
     public float minSize = 1;
     public float maxSize = 10;
@@ -43,7 +44,7 @@ public class Entity : MonoBehaviour
         isAbsorbed = true;
 
         absorber = absorberTransform;
-        EntitySpawner.Instance.EntityDestroyed(entityName, size);
+        EntitySpawner.Instance.EntityDestroyed(spawner, entityName, size);
         StartCoroutine(CountdownToDestroy(gameObject));
     }
 

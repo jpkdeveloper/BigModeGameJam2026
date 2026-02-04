@@ -183,6 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -760,6 +761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -942,6 +944,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -1124,6 +1127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -2261,6 +2265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -2443,6 +2448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -2737,6 +2743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -2973,6 +2980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -3194,6 +3202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -3376,6 +3385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -3503,8 +3513,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1000214604}
-  - component: {fileID: 1000214603}
   - component: {fileID: 1000214605}
+  - component: {fileID: 1000214603}
+  - component: {fileID: 1000214606}
   m_Layer: 0
   m_Name: NonPersistentGameManagers
   m_TagString: Untagged
@@ -3524,13 +3535,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e49b3f9c22dd075429b20586f6d6983f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntitySpawner
-  spawnableAreas:
-  - {fileID: 1182952012}
-  spawnableEntities:
-  - {fileID: 7755449976615102406, guid: b7464f3cae8377a4ea023b6d26c3689a, type: 3}
-  maxSpawnCount: 14000000
-  spawnChance: 01000000
-  debugCount: 
+  spawners:
+  - {fileID: 1000214606}
 --- !u!4 &1000214604
 Transform:
   m_ObjectHideFlags: 0
@@ -3563,6 +3569,24 @@ MonoBehaviour:
   burstSpawnCount: 3
   player: {fileID: 64600938}
   enemyTrigger: {fileID: 1848310261}
+--- !u!114 &1000214606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000214602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076e75094eaa80b48a413af621be8ebb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PropSpawner
+  spawnableAreas:
+  - {fileID: 1182952012}
+  spawnableEntities:
+  - {fileID: 7755449976615102406, guid: b7464f3cae8377a4ea023b6d26c3689a, type: 3}
+  maxSpawnCount: 14000000
+  spawnChance: 01000000
 --- !u!1 &1059665385
 GameObject:
   m_ObjectHideFlags: 0
@@ -3627,6 +3651,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -4032,6 +4057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -4214,6 +4240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -4620,6 +4647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -4836,6 +4864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10
@@ -5125,6 +5154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -5307,6 +5337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -5692,6 +5723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -6055,6 +6087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -6316,6 +6349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -6498,6 +6532,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -6680,6 +6715,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.75
   minSize: 0.5
   maxSize: 10
@@ -6862,6 +6898,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 0.5
   minSize: 0.5
   maxSize: 10

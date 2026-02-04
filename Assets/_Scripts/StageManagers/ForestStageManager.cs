@@ -8,6 +8,7 @@ public class ForestStageManager : MonoBehaviour
     [SerializeField] private float spawnCooldown = 5;
     [SerializeField] private float spawnIfLessThanNumConsumableEntitiesCount = 4;
     [SerializeField] private int burstSpawnCount = 5;
+    [SerializeField] private int environmentSpawnAmount = 30;
 
     [Header("Other")]
     [SerializeField] private GameObject player;
@@ -25,7 +26,8 @@ public class ForestStageManager : MonoBehaviour
         playerController = player.GetComponent<PlayerController>();
 
         // Initial spawning
-        EntitySpawner.Instance.RandomSpawn(initialSpawnAmount, playerEntity.size);
+        EntitySpawner.Instance.RandomSpawn("prop", initialSpawnAmount, playerEntity.size);
+        EntitySpawner.Instance.RandomSpawn("environment", environmentSpawnAmount, playerEntity.size);
     }
 
     // Update is called once per frame
@@ -35,7 +37,7 @@ public class ForestStageManager : MonoBehaviour
 
         if (enableEntitySpawning && spawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size * playerEntity.absorbableSizeMultiplier) < spawnIfLessThanNumConsumableEntitiesCount)
         {
-            EntitySpawner.Instance.RandomSpawn(burstSpawnCount, playerEntity.size);
+            EntitySpawner.Instance.RandomSpawn("prop", burstSpawnCount, playerEntity.size);
             spawnTimer = spawnCooldown;
         }
 
