@@ -17,11 +17,11 @@ public class UpdateCinemachineSensitivity : MonoBehaviour
         {
             c.Enabled = InputManager.Instance.IsPlayerActionMapEnabled();
 
-            if (c.Name.Contains("Pan"))
+            if (c.Name.Contains("Orbit X"))
             {
                 c.Input.Gain = GameSettings.sensX;
             }
-            else if (c.Name.Contains("Tilt"))
+            else if (c.Name.Contains("Orbit Y"))
             {
                 c.Input.Gain = -GameSettings.sensY;
             }

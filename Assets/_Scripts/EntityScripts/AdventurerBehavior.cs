@@ -36,8 +36,6 @@ public class AdventurerBehavior : MonoBehaviour
         Vector3 dir = player.transform.position - transform.position;
         dir.y = 0;
         rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
-
-        Debug.Log("Creature speed is " + rb.linearVelocity.magnitude);
     }
 
     public void SetRagdollState(bool isRagdoll)
