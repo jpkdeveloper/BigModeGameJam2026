@@ -975,10 +975,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TempCreature
       objectReference: {fileID: 0}
-    - target: {fileID: 5356173902183335541, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7344044465131770671, guid: 73281a7b979948549b85aa1e623d3737, type: 3}
       propertyPath: m_LocalPosition.x
       value: -20.78599
