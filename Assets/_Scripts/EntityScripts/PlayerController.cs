@@ -6,6 +6,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public bool consumeSizeForTrail = true;
+    public bool canDie = true;
 
     [Header("Player Components")]
     [SerializeField] private RbMovementController movementController;
@@ -86,7 +87,7 @@ public class PlayerController : MonoBehaviour
         hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.size;
         hitSplatterFX.GetComponent<SlimeHit>().Play(slimeEntity.size);
 
-        if (slimeEntity.isLastLife())
+        if (slimeEntity.isLastLife() && canDie)
         {
             IsAlive = false;
             OnDeath?.Invoke();
