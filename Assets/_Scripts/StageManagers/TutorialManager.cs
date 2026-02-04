@@ -23,7 +23,7 @@ public class TutorialManager : MonoBehaviour
 
         enemyTrigger.OnTrigger += StartEnemyMove;
 
-        EntitySpawner.Instance.RandomSpawn("prop", initalSpawnCount, playerEntity.size * playerEntity.absorbableSizeMultiplier);
+        EntitySpawner.Instance.RandomSpawn("prop", initalSpawnCount, 0.6f);
 
         // Limit player max size for tutorial
         playerEntity.maxSize = 3;
@@ -38,7 +38,7 @@ public class TutorialManager : MonoBehaviour
 
         if (spawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size * playerEntity.absorbableSizeMultiplier) < spawnIfLessThanNumConsumableEntitiesCount)
         {
-            EntitySpawner.Instance.RandomSpawn("prop",burstSpawnCount, playerEntity.size);
+            EntitySpawner.Instance.RandomSpawn("prop",burstSpawnCount, 0.6f);
             spawnTimer = spawnCooldown;
         }
     }
