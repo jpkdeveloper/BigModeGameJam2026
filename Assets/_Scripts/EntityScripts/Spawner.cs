@@ -24,8 +24,6 @@ public class Spawner : MonoBehaviour
     {
         if (spawnableEntityIndexesWithChances.Count == 0) UpdateSpawnListWithChances();
 
-        float i = Random.Range(0, spawnableEntityIndexesWithChances.Count);
-        Debug.Log("DEBUG: i is " + i + " | chances is " + spawnableEntityIndexesWithChances.Count);
         int idx = spawnableEntityIndexesWithChances[Random.Range(0, spawnableEntityIndexesWithChances.Count)];
         string entityName = spawnableEntities[idx].name;
         while (currentSpawns.GetValueOrDefault(entityName, new List<float>()).Count >= maxSpawnCount[idx])
@@ -99,7 +97,14 @@ public class Spawner : MonoBehaviour
             spawnedObj.transform.rotation = Quaternion.Euler(0, randomYAngle, 0);
 
             // Increment spawn counter
-            currentSpawns.GetValueOrDefault(spawnedEntity.name, new List<float>()).Add(spawnedEntity.size);
+            if (currentSpawns.ContainsKey(spawnedEntity.entityName))
+            {
+                currentSpawns[spawnedEntity.entityName].Add(spawnedEntity.size);
+            }
+            else
+            {
+                currentSpawns[spawnedEntity.entityName] = new List<float>() { spawnedEntity.size };
+            }
         }
     }
 
@@ -108,9 +113,10 @@ public class Spawner : MonoBehaviour
         if (currentSpawns.ContainsKey(entityName) && currentSpawns[entityName].Contains(entitySize))
         {
             currentSpawns[entityName].Remove(entitySize);
+            return;
         }
 
-        Debug.Log(spawnerType + "Spawner EntityDestroyed called but no entity with name " + entityName + " found in spawn list.");
+        Debug.Log("DEBUG: After: " + currentSpawns[entityName].Count);
     }
 
     public virtual int GetTotalEntitiesInScene()
