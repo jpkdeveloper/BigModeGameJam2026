@@ -99,14 +99,6 @@ public class AdventurerBehavior : MonoBehaviour
                 rb.isKinematic = !isRagdoll;
             }
 
-            foreach (Collider col in child.GetComponentsInChildren<Collider>())
-            {
-                if (rb.tag == "Weapon") continue;
-
-                col.enabled = isRagdoll;
-            }
-
-            GetComponent<Collider>().enabled = !isRagdoll;
             rb.isKinematic = isRagdoll;
         }
 

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7737143617236067993}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Hand.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1028682513051403949}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -76,7 +76,7 @@ GameObject:
   - component: {fileID: 7261236978751262403}
   - component: {fileID: 5504652516386837671}
   - component: {fileID: 4035218870810815044}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 308039550955455912}
   - component: {fileID: 8765009234281166235}
   - component: {fileID: 1237212087819827102}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thigh.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +335,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6192735511347337543}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -367,7 +367,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4001706914394863794}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -544,7 +544,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3727860344376352455}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Head_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,7 +629,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5669682413114612136}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Body_Armature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -665,7 +665,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5874272695916574487}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Toe.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -697,7 +697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7904603186080393407}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Spine3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -731,7 +731,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7834963197916358675}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -763,7 +763,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1847659981756176922}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -795,7 +795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3573295590371592852}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -827,7 +827,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 196361845002281832}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Pole.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1004,7 +1004,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5775640953754644889}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Shoulder.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1036,7 +1036,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7099196205786433946}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Foot.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1068,7 +1068,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7128531251225204828}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb2.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1103,7 +1103,7 @@ GameObject:
   - component: {fileID: 6607949852127928625}
   - component: {fileID: 4209497875030395308}
   - component: {fileID: 2603205389664915509}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Spiral_Curve.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1204,7 +1204,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4763351821684367378}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1240,7 +1240,7 @@ GameObject:
   - component: {fileID: 4726352690875824603}
   - component: {fileID: 7547167540375308866}
   - component: {fileID: 5333922547913936246}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1368,7 +1368,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2928589492437829086}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Toe.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1548,7 +1548,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3053424791288693227}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Pole.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1724,7 +1724,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7747489714347380651}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Shoulder.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1756,7 +1756,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1924565924574682096}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1790,7 +1790,7 @@ GameObject:
   - component: {fileID: 8174338901008680503}
   - component: {fileID: 2801754730069516935}
   - component: {fileID: 5780357012025619996}
-  m_Layer: 15
+  m_Layer: 17
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1875,7 +1875,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2804142954938063387}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Target.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1907,7 +1907,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 799572176132462440}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger3.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1945,7 +1945,7 @@ GameObject:
   - component: {fileID: 4953519268158852851}
   - component: {fileID: 1678899235971533364}
   - component: {fileID: 1970686292027235402}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Adventurer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2135,7 +2135,7 @@ GameObject:
   - component: {fileID: 2846742766109865500}
   - component: {fileID: 8229023431682960294}
   - component: {fileID: 1708271029044735823}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: ForeArm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2266,7 +2266,7 @@ GameObject:
   - component: {fileID: 6098670995795333010}
   - component: {fileID: 4281068754280752444}
   - component: {fileID: 6281059168030932000}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Calf.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2394,7 +2394,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3594965508615370264}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2426,7 +2426,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4456787844409195595}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Target.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2460,7 +2460,7 @@ GameObject:
   - component: {fileID: 1355324684144210051}
   - component: {fileID: 4164436830045587386}
   - component: {fileID: 8244503007037461227}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: UpperArm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2588,7 +2588,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 141715397378776500}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2620,7 +2620,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7809186464743324118}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Toe.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2651,7 +2651,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2639778941098488487}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger3.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2685,7 +2685,7 @@ GameObject:
   - component: {fileID: 4731021641124739781}
   - component: {fileID: 7017620668361858267}
   - component: {fileID: 7794233926769848286}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Spiral_Curve.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2786,7 +2786,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5599603554013212140}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Target.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2820,7 +2820,7 @@ GameObject:
   - component: {fileID: 5374097423922456784}
   - component: {fileID: 7847078073604410257}
   - component: {fileID: 4792026528010807764}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: UpperArm.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2948,7 +2948,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2488599754824511100}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Pole.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2979,7 +2979,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9085439360508352876}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Hand.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3013,7 +3013,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2858148793303699240}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Pole.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3190,7 +3190,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 712083698232130531}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger1.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3225,7 +3225,7 @@ GameObject:
   - component: {fileID: 9021463236508548788}
   - component: {fileID: 5617961181227016749}
   - component: {fileID: 3479785782650394072}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Calf.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3357,7 +3357,7 @@ GameObject:
   - component: {fileID: 6845757512931253513}
   - component: {fileID: 8092123842605698707}
   - component: {fileID: 3581557199309853883}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Tie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3693,7 +3693,7 @@ GameObject:
   - component: {fileID: 3549893596836485229}
   - component: {fileID: 9104220795555882277}
   - component: {fileID: 5189254579918226620}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: CapeDrape
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4584,7 +4584,7 @@ GameObject:
   - component: {fileID: 4748738491946685691}
   - component: {fileID: 5031346648502024444}
   - component: {fileID: 7747068946836688046}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: ForeArm.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4844,7 +4844,7 @@ GameObject:
   - component: {fileID: 3744912119986448504}
   - component: {fileID: 5463091299530413028}
   - component: {fileID: 7767570950341872310}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thigh.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4972,7 +4972,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2935832069019852681}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Target.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5004,7 +5004,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4735609001175542901}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb2.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5036,7 +5036,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1145934227790231935}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Toe.L_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5067,7 +5067,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 464429737345811297}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Foot.R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5099,7 +5099,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 471300336641730254}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger1.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5131,7 +5131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2246837911271513624}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Finger3.L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5163,7 +5163,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4306814082821454788}
-  m_Layer: 0
+  m_Layer: 17
   m_Name: Thumb3.R_end
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5196,6 +5196,10 @@ PrefabInstance:
     - target: {fileID: 4635246768653039461, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_Name
       value: DazeVFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 4635246768653039461, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
+      propertyPath: m_Layer
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 4635246768653039461, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_IsActive
