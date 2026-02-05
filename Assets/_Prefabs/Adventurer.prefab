@@ -1237,7 +1237,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 133400284882610819}
-  - component: {fileID: 4726352690875824603}
+  - component: {fileID: 5833165114580162206}
   - component: {fileID: 7547167540375308866}
   - component: {fileID: 5333922547913936246}
   m_Layer: 17
@@ -1265,8 +1265,8 @@ Transform:
   - {fileID: 1599905589556548971}
   m_Father: {fileID: 4763351821684367378}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &4726352690875824603
-SphereCollider:
+--- !u!136 &5833165114580162206
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1283,8 +1283,10 @@ SphereCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
+  serializedVersion: 2
   m_Radius: 0.0035
+  m_Height: 0
+  m_Direction: 1
   m_Center: {x: 0, y: 0.003, z: -0.0005}
 --- !u!54 &7547167540375308866
 Rigidbody:
@@ -3359,7 +3361,7 @@ GameObject:
   - component: {fileID: 6845757512931253513}
   - component: {fileID: 8092123842605698707}
   - component: {fileID: 3581557199309853883}
-  m_Layer: 17
+  m_Layer: 0
   m_Name: Tie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3659,6 +3661,7 @@ Cloth:
     collisionSphereDistance: 3.4028235e+38
   m_CapsuleColliders:
   - {fileID: 7261236978751262403}
+  - {fileID: 5833165114580162206}
   m_SphereColliders: []
   m_SelfCollisionDistance: 0
   m_SelfCollisionStiffness: 0.2
@@ -3695,7 +3698,7 @@ GameObject:
   - component: {fileID: 3549893596836485229}
   - component: {fileID: 9104220795555882277}
   - component: {fileID: 5189254579918226620}
-  m_Layer: 17
+  m_Layer: 0
   m_Name: CapeDrape
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5201,7 +5204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4635246768653039461, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_Layer
-      value: 17
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4635246768653039461, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_IsActive
