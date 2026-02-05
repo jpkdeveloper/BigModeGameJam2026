@@ -129,23 +129,23 @@ Material:
     - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
     - _Float: 0.4
-    - _GlitterDampening: 9
+    - _GlitterDampening: 13
     - _GlitterIntensity: 5
-    - _GlitterSpeed: 0.05
+    - _GlitterSpeed: 0.02
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _Metalic: 0.078
     - _Metallic: 0
     - _NormalAlpha: 0.57
-    - _NormalSpeed: 0.1
-    - _NormalStrength: 0.218
+    - _NormalSpeed: 0.2
+    - _NormalStrength: 0.236
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Smoothness: 0.749
+    - _Smoothness: 0.902
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 5
@@ -160,7 +160,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 0.11363719, g: 1.7207953, b: 0.18095285, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _GlitterColor: {r: 0.07745809, g: 0.9547169, b: 0.25979674, a: 1}
+    - _GlitterColor: {r: 0, g: 1, b: 0.5367346, a: 1}
     - _GlitterTiling: {r: 5, g: 5, b: 0, a: 0}
     - _NormalTiling: {r: 0.01, g: 0.01, b: 0.01, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
