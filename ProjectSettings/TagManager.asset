@@ -31,10 +31,10 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - Prop
   - 
   - PlayerMesh
-  - PlayerOutline
+  - PlayerOutlines
   - 
   - 
   m_SortingLayers:

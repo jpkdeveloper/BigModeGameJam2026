@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
   m_Name: FullScreenOutlines
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.FullScreenPassRendererFeature
-  m_Active: 0
-  injectionPoint: 450
+  m_Active: 1
+  injectionPoint: 550
   fetchColorBuffer: 1
   requirements: -1
-  passMaterial: {fileID: 2100000, guid: a8f96fd998c9f68449de079d4e54219d, type: 2}
+  passMaterial: {fileID: 2100000, guid: 8d66204ec991cd94daa9f0a2ca25f233, type: 2}
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1
@@ -41,26 +41,6 @@ MonoBehaviour:
       surfaceData: 2
     screenSpaceSettings:
       normalBlend: 2
---- !u!114 &-4240573435098451894
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
-  m_Name: FullScreenPassRendererFeature
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.FullScreenPassRendererFeature
-  m_Active: 0
-  injectionPoint: 600
-  fetchColorBuffer: 1
-  requirements: 0
-  passMaterial: {fileID: 2100000, guid: 78a08787ca30045abb69f6f7dd878e09, type: 2}
-  passIndex: 0
-  bindDepthStencilAttachment: 0
-  m_Version: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,12 +67,11 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
-  - {fileID: -7058156640309559892}
   - {fileID: -6855885970627056024}
+  - {fileID: -7058156640309559892}
   - {fileID: 812006655734864006}
   - {fileID: 5347404856423855541}
-  - {fileID: -4240573435098451894}
-  m_RendererFeatureMap: ad6b866f10d7b46cacbd486dee630c9e68ae30a40800dba08658544ec0d3440bb5b5579962cc354a4ab0ffa4ed7426c5
+  m_RendererFeatureMap: ad6b866f10d7b46c68ae30a40800dba0acbd486dee630c9e8658544ec0d3440bb5b5579962cc354a
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -102,10 +81,10 @@ MonoBehaviour:
     m_Bits: 4294967295
   m_OpaqueLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 335544447
   m_TransparentLayerMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 63
   m_DefaultStencilState:
     overrideStencilState: 0
     stencilReference: 1

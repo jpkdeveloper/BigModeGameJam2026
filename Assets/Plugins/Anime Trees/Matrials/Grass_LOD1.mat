@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Grass_LOD1
-  m_Shader: {fileID: -6465566751694194690, guid: ad7d0f42bb11b0846ae796e91f4750cd, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 995a404b7c6a6704fa6c43ed8acc47ff, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -47,6 +47,7 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _Noise: 2
+    - _OutlineThickness: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 1
