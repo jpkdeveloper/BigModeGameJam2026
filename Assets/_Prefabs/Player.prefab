@@ -287,7 +287,7 @@ MonoBehaviour:
   cam: {fileID: 0}
   hitFX: {fileID: 52936732393054627, guid: e1ee7d34126abbb40b9f88b34233ae74, type: 3}
   moveSpeed: 5
-  trailMoveSpeed: 10
+  trailMoveSpeed: 15
   moveAccel: 30
   trailMoveAccel: 15
   trailSizeDrainRate: 0.1
@@ -316,7 +316,8 @@ MonoBehaviour:
   col: {fileID: 6644223549584659579}
   rb: {fileID: 5090353228103484689}
   destroyCountdown: 2
-  dissolveFX: {fileID: 0}
+  dissolveFX:
+  - {fileID: 0}
   boingDuration: 0.15
   boingSizeAddition: 0.2
 --- !u!1 &1660745035744871136

@@ -8,11 +8,14 @@ public class AdventurerBehavior : MonoBehaviour
     public bool enableChase = true;
 
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Collider col;
     [SerializeField] private RbMovementController rbMovementController;
     [SerializeField] private Creature creature;
     [SerializeField] private Entity adventurerEntity;
     [SerializeField] private Animator anim;
     [SerializeField] private AnimatorEvents animEvents;
+    
+    private Entity playerEntity;
 
     [Header("Slipping Attributes")]
     [SerializeField] private float recoverDuration = 1.15f;
@@ -23,15 +26,18 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Material startleFace;
     [SerializeField] private List<GameObject> dazeEyes;
 
-    [Header("Atacking Attributes")]
+    [Header("Other Behavior Attributes")]
     [SerializeField] private float attackRange;
     [SerializeField] private float attackCooldown = 2;
     [SerializeField] private float ChangeDirectionCooldown = 5;
+    [SerializeField] private float startleRange = 5;
 
     private bool isDead = false;
     private bool inRagDollState = false;
     private bool isRecovered = true;
     private bool isFleeing = false;
+    private bool shouldFlee = false;
+    private bool isStartled = false;
     private bool isAttacking = false;
     private float attackTimer = 0;
 
@@ -41,6 +47,8 @@ public class AdventurerBehavior : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerEntity = target.GetComponent<Entity>();
+
         anim.keepAnimatorStateOnDisable = true;
 
         creature.OnSlip += () => { 
@@ -63,6 +71,7 @@ public class AdventurerBehavior : MonoBehaviour
         };
 
         animEvents.DoneAttackAction += DoneAttack;
+        animEvents.DoneStartledAction += DoneStartled;
 
         adventurerEntity.OnAbsorbed += Dead;
 
@@ -74,6 +83,8 @@ public class AdventurerBehavior : MonoBehaviour
         if (attackTimer > 0) attackTimer -= Time.deltaTime;
 
         randomMovementDirTimer += Time.deltaTime;
+
+        if (playerEntity != null && playerEntity.size * playerEntity.absorbableSizeMultiplier >= adventurerEntity.size) shouldFlee = true;
     }
 
     void FixedUpdate()
@@ -99,14 +110,6 @@ public class AdventurerBehavior : MonoBehaviour
                 rb.isKinematic = !isRagdoll;
             }
 
-            foreach (Collider col in child.GetComponentsInChildren<Collider>())
-            {
-                if (rb.tag == "Weapon") continue;
-
-                col.enabled = isRagdoll;
-            }
-
-            GetComponent<Collider>().enabled = !isRagdoll;
             rb.isKinematic = isRagdoll;
         }
 
@@ -117,15 +120,15 @@ public class AdventurerBehavior : MonoBehaviour
     {
         if (!enableChase || !isRecovered) return;
 
-        float targetDist = target.GetComponent<Entity>().size + attackRange;
+        float targetDist = target.GetComponent<Entity>().size + col.bounds.extents.z + attackRange;
 
         Vector3 dir = target.transform.position - transform.position;
         dir.y = 0;
 
-        if (isAttacking)
+        if (isAttacking || isStartled)
         {
             // Only rotate if currently attacking and allow rotation
-            if (animEvents.canRotateDuringAttack)
+            if (animEvents.canRotateDuringAnim)
             {
                 rbMovementController.Rotate(Quaternion.LookRotation(dir));
             }
@@ -134,34 +137,46 @@ public class AdventurerBehavior : MonoBehaviour
             Vector3 targetVel = new Vector3(animEvents.animDeltaPosition.x * 100, rb.linearVelocity.y, animEvents.animDeltaPosition.z * 100);
             rbMovementController.Accelerate(targetVel);
         }
-        else if (Vector3.Distance(transform.position, target.position) >= targetDist && attackTimer <= 0)
-        {
-            // If not close enough and able to attack, chase player
-            rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
-        }
-        else
-        {
-            // If in range, try to attack player. Otherwise, run in random direction.
-            if (attackTimer <= 0)
+        else {
+            float fleeDist = target.GetComponent<Entity>().size + startleRange;
+            Vector3 myPos = transform.position;
+            myPos.y = 0;
+            Vector3 targetPos = target.position;
+            targetPos.y = 0;
+            if (!isFleeing && shouldFlee && Vector3.Distance(myPos, targetPos) < fleeDist)
             {
+                // If not already fleeing/startled, and should be fleeing, and close enough, start startle
+                Startled();
+            }
+            else if (!isFleeing && Vector3.Distance(myPos, targetPos) < targetDist && attackTimer <= 0)
+            {
+                // If can attack and close enough, attack
                 Attack();
                 attackTimer = attackCooldown;
             }
-            else
-            {
-                if (randomMovementDir == Vector3.zero || randomMovementDirTimer > ChangeDirectionCooldown)
+            else {
+                if (isFleeing || attackTimer > 0)
                 {
-                    float angle = Random.Range(-90, 90);
-                    Quaternion angleRotation = Quaternion.AngleAxis(angle, Vector3.up);
-                    Vector3 randomDir = angleRotation * -dir;
+                    // If is fleeing or cannot attack, run in random direction
+                    if (randomMovementDir == Vector3.zero || randomMovementDirTimer > ChangeDirectionCooldown)
+                    {
+                        float angle = Random.Range(-90, 90);
+                        Quaternion angleRotation = Quaternion.AngleAxis(angle, Vector3.up);
+                        Vector3 randomDir = angleRotation * -dir;
 
-                    randomMovementDir = angleRotation * -dir;
-                    randomMovementDirTimer = 0;
+                        randomMovementDir = angleRotation * -dir;
+                        randomMovementDirTimer = 0;
+                    }
+                    rbMovementController.MoveWithRotation(randomMovementDir.normalized, Quaternion.LookRotation(randomMovementDir), false);
                 }
-                rbMovementController.MoveWithRotation(randomMovementDir.normalized, Quaternion.LookRotation(randomMovementDir), false);
+                else
+                {
+                    // Otherwise, chase player
+                    rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
+
+                }
             }
         }
-
     }
 
     private void Attack()
@@ -170,12 +185,25 @@ public class AdventurerBehavior : MonoBehaviour
 
         isAttacking = true;
         anim.SetTrigger("Attack");
-        rb.linearVelocity = Vector3.zero;
     }
 
     private void DoneAttack()
     {
         isAttacking = false;
+    }
+
+    private void Startled()
+    {
+        if (isStartled) return;
+
+        isStartled = true;
+        anim.SetTrigger("Startled");
+    }
+
+    private void DoneStartled()
+    {
+        isStartled = false;
+        isFleeing = true;
     }
 
     private IEnumerator StartRagdollAfterDelay(float delay)
@@ -198,7 +226,7 @@ public class AdventurerBehavior : MonoBehaviour
     {
         // Set face to normal or startle
         var mats = body.materials;
-        mats[0] = isFleeing ? startleFace : normalFace;
+        mats[0] = isFleeing || isStartled ? startleFace : normalFace;
         body.materials = mats;
 
         foreach (GameObject obj in dazeEyes)
@@ -219,6 +247,7 @@ public class AdventurerBehavior : MonoBehaviour
         DisableAllColliders();
 
         DoneAttack();
+        DoneStartled();
     }
 
     private void DisableAllColliders()
