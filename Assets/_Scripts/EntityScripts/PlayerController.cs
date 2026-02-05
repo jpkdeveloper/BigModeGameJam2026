@@ -79,11 +79,13 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount, Vector3 damagerPos)
     {
         if (!IsAlive) return;
 
-        GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position, Quaternion.identity);
+        Vector3 damagerDir = damagerPos - transform.position;
+
+        GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position + damagerDir.normalized * slimeEntity.size, Quaternion.identity);
         hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.size;
         hitSplatterFX.GetComponent<SlimeHit>().Play(slimeEntity.size);
 

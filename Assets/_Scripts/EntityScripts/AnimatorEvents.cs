@@ -4,6 +4,8 @@ using UnityEngine;
 public class AnimatorEvents : MonoBehaviour
 {
     public Action DoneAttackAction;
+    public Action EnableWeaponAction;
+    public Action DisableWeaponAction;
 
     public bool canRotateDuringAttack = false;
     public Vector3 animDeltaPosition = Vector3.zero;
@@ -32,5 +34,15 @@ public class AnimatorEvents : MonoBehaviour
     public void DisableAttackRotate()
     {
         canRotateDuringAttack = false;
+    }
+
+    public void EnableWeaponCollider()
+    {
+        EnableWeaponAction?.Invoke();
+    }
+
+    public void DisableWeaponCollider()
+    {
+        DisableWeaponAction?.Invoke();
     }
 }

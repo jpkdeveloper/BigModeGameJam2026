@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 3189063930356453006}
   - component: {fileID: 1917223010568622582}
   - component: {fileID: 3944936274772643243}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -277,6 +277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   consumeSizeForTrail: 1
+  canDie: 1
   movementController: {fileID: 3189063930356453006}
   slimeEntity: {fileID: 3944936274772643243}
   rb: {fileID: 5090353228103484689}
@@ -304,6 +305,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: 
+  spawner: 
   size: 1
   minSize: 1
   maxSize: 10

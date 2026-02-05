@@ -1066,11 +1066,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!95 &185208958 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 1469554782487994348, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-  m_PrefabInstance: {fileID: 2186600365279397423}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &195403090
 GameObject:
   m_ObjectHideFlags: 0
@@ -2245,22 +2240,6 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 33651529}
-    - target: {fileID: 3944936274772643243, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: m_LocalPosition.x
       value: -32.9
@@ -10836,11 +10815,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -626550272588872419, guid: e22ffa38d50944f4db2e894c177c419d, type: 3}
---- !u!54 &1812801613 stripped
-Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 5524165307209174039, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-  m_PrefabInstance: {fileID: 2186600365279397423}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1823069146
 GameObject:
   m_ObjectHideFlags: 0
@@ -13037,45 +13011,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1469554782487994348, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_AnimatePhysics
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1469554782487994348, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: target
       value: 
       objectReference: {fileID: 431971760}
-    - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: attackRange
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: slipDuration
-      value: 0.4
-      objectReference: {fileID: 0}
     - target: {fileID: 3660619112524695503, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_Name
       value: Adventurer
-      objectReference: {fileID: 0}
-    - target: {fileID: 4953519268158852851, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: speed
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5366832879336070635, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: rb
-      value: 
-      objectReference: {fileID: 1812801613}
-    - target: {fileID: 5366832879336070635, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: anim
-      value: 
-      objectReference: {fileID: 185208958}
-    - target: {fileID: 5366832879336070635, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_LocalPosition.x

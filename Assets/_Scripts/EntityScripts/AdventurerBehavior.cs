@@ -91,6 +91,8 @@ public class AdventurerBehavior : MonoBehaviour
 
             foreach (Collider col in child.GetComponentsInChildren<Collider>())
             {
+                if (rb.tag == "Weapon") continue;
+
                 col.enabled = isRagdoll;
             }
 
