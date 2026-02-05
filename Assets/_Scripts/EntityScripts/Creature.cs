@@ -8,6 +8,7 @@ public class Creature : MonoBehaviour
     public Action OnRecover;
 
     [SerializeField] private float knockOutDuration = 10;
+    [SerializeField] private GameObject dazeFx;
 
     private float knockOutTimer = 0;
 
@@ -31,6 +32,12 @@ public class Creature : MonoBehaviour
         {
             Recover();
         }
+
+        if (dazeFx.activeSelf)
+        {
+            dazeFx.transform.up = Vector3.down;
+            dazeFx.transform.position = dazeFx.transform.parent.position + Vector3.up;
+        }
     }
 
     public void Slip()
@@ -40,6 +47,7 @@ public class Creature : MonoBehaviour
         // TODO: trigger slip + knock out animation
         isKnockedOut = true;
         knockOutTimer = knockOutDuration;
+        dazeFx.SetActive(true);
 
         OnSlip?.Invoke();
         Debug.Log("Knocked Out");
@@ -51,6 +59,7 @@ public class Creature : MonoBehaviour
 
         OnRecover?.Invoke();
         isKnockedOut = false;
+        dazeFx?.SetActive(false);
 
         Debug.Log("Recovered");
     }

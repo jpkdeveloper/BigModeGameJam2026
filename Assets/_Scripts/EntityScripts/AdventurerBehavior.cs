@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AdventurerBehavior : MonoBehaviour
@@ -11,11 +12,18 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Creature creature;
     [SerializeField] private Animator anim;
 
+    [Header("Slipping Attributes")]
     [SerializeField] private float recoverDuration = 1.15f;
     [SerializeField] private float slipDuration = 0.3f;
+    [SerializeField] private SkinnedMeshRenderer body;
+    [SerializeField] private Material normalFace;
+    [SerializeField] private Material dazedFace;
+    [SerializeField] private Material startleFace;
+    [SerializeField] private List<GameObject> dazeEyes;
 
     private bool inRagDollState = false;
     private bool isRecovered = true;
+    private bool isFleeing = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -82,10 +90,30 @@ public class AdventurerBehavior : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         SetRagdollState(true);
+
+        // Set face to daze
+        var mats = body.materials;
+        mats[0] = dazedFace;
+        body.materials = mats;
+
+        foreach (GameObject obj in dazeEyes)
+        {
+            obj.SetActive(true);
+        }
     }
 
     private IEnumerator StartRecovery()
     {
+        // Set face to normal or startle
+        var mats = body.materials;
+        mats[0] = isFleeing ? startleFace : normalFace;
+        body.materials = mats;
+
+        foreach (GameObject obj in dazeEyes)
+        {
+            obj.SetActive(false);
+        }
+
         yield return new WaitForSeconds(recoverDuration);
         isRecovered = true;
     }
