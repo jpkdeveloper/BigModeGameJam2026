@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class AdventurerBehavior : MonoBehaviour
 {
-    public Transform player;
+    public Transform target;
     public bool enableChase = true;
 
     [SerializeField] private Rigidbody rb;
     [SerializeField] private RbMovementController rbMovementController;
     [SerializeField] private Creature creature;
     [SerializeField] private Animator anim;
+    [SerializeField] private AnimatorEvents animEvents;
 
     [Header("Slipping Attributes")]
     [SerializeField] private float recoverDuration = 1.15f;
@@ -21,9 +22,19 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Material startleFace;
     [SerializeField] private List<GameObject> dazeEyes;
 
+    [Header("Atacking Attributes")]
+    [SerializeField] private float attackRange;
+    [SerializeField] private float attackCooldown = 2;
+    [SerializeField] private float ChangeDirectionCooldown = 5;
+
     private bool inRagDollState = false;
     private bool isRecovered = true;
     private bool isFleeing = false;
+    private bool isAttacking = false;
+    private float attackTimer = 0;
+
+    private Vector3 randomMovementDir = Vector3.zero;
+    private float randomMovementDirTimer = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +45,7 @@ public class AdventurerBehavior : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             anim.SetTrigger("Slipped");
             isRecovered = false;
+            DoneAttack();
             StartCoroutine(StartRagdollAfterDelay(slipDuration));
         };
 
@@ -44,22 +56,25 @@ public class AdventurerBehavior : MonoBehaviour
             StartCoroutine(StartRecovery());
         };
 
+        animEvents.DoneAttackAction += DoneAttack;
+
         SetRagdollState(inRagDollState);
+    }
+
+    private void Update()
+    {
+        if (attackTimer > 0) attackTimer -= Time.deltaTime;
+
+        randomMovementDirTimer += Time.deltaTime;
     }
 
     void FixedUpdate()
     {
-        if (!isRecovered) return;
-
         anim.SetFloat("Speed", rb.linearVelocity.magnitude / rbMovementController.speed);
 
-        if (enableChase)
-        {
-            Vector3 dir = player.transform.position - transform.position;
-            dir.y = 0;
-            rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
-        }
+        ChaseTarget();
     }
+
 
     public void SetRagdollState(bool isRagdoll)
     {
@@ -84,6 +99,71 @@ public class AdventurerBehavior : MonoBehaviour
         }
 
         inRagDollState = isRagdoll;
+    }
+
+    private void ChaseTarget()
+    {
+        if (!enableChase || !isRecovered) return;
+
+        float targetDist = target.GetComponent<Entity>().size + attackRange;
+
+        Vector3 dir = target.transform.position - transform.position;
+        dir.y = 0;
+
+        if (isAttacking)
+        {
+            // Only rotate if currently attacking and allow rotation
+            if (animEvents.canRotateDuringAttack)
+            {
+                rbMovementController.Rotate(Quaternion.LookRotation(dir));
+            }
+
+            // Simulate attack root motion
+            Vector3 targetVel = new Vector3(animEvents.animDeltaPosition.x * 100, rb.linearVelocity.y, animEvents.animDeltaPosition.z * 100);
+            rbMovementController.Accelerate(targetVel);
+        }
+        else if (Vector3.Distance(transform.position, target.position) >= targetDist && attackTimer <= 0)
+        {
+            // If not close enough and able to attack, chase player
+            rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
+        }
+        else
+        {
+            // If in range, try to attack player. Otherwise, run in random direction.
+            if (attackTimer <= 0)
+            {
+                Attack();
+                attackTimer = attackCooldown;
+            }
+            else
+            {
+                if (randomMovementDir == Vector3.zero || randomMovementDirTimer > ChangeDirectionCooldown)
+                {
+                    float angle = Random.Range(-90, 90);
+                    Quaternion angleRotation = Quaternion.AngleAxis(angle, Vector3.up);
+                    Vector3 randomDir = angleRotation * -dir;
+
+                    randomMovementDir = angleRotation * -dir;
+                    randomMovementDirTimer = 0;
+                }
+                rbMovementController.MoveWithRotation(randomMovementDir.normalized, Quaternion.LookRotation(randomMovementDir), false);
+            }
+        }
+
+    }
+
+    private void Attack()
+    {
+        if (isAttacking) return;
+
+        isAttacking = true;
+        anim.SetTrigger("Attack");
+        rb.linearVelocity = Vector3.zero;
+    }
+
+    private void DoneAttack()
+    {
+        isAttacking = false;
     }
 
     private IEnumerator StartRagdollAfterDelay(float delay)

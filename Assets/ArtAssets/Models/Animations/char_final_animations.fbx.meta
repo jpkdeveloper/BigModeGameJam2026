@@ -15,7 +15,7 @@ ModelImporter:
     resampleCurves: 1
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
-    motionNodeName: <Root Transform>
+    motionNodeName: 
     animationImportErrors: 
     animationImportWarnings: "\nClip 'Body_Armature|Startle' has import animation
       warnings that might lower retargeting quality:\nNote: Activate translation
@@ -35,11 +35,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Body_Armature|Startle (1)
-      takeName: Body_Armature|Startle
+      name: Body_Armature|Melee_Attack (1)
+      takeName: Body_Armature|Melee_Attack
       internalID: -6482851671936396833
       firstFrame: 0
-      lastFrame: 30
+      lastFrame: 43
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

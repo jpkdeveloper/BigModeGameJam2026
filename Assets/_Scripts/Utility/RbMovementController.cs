@@ -24,9 +24,9 @@ public class RbMovementController : MonoBehaviour
     /// Moves the player in a given direction at a given speed.
     /// </summary>
     /// <param name="dir">The direction to move the player.</param>
-    /// <param name="speed">The speed to move the player.</param>
     public void Move(Vector3 dir, bool transformToLocal = true)
     {
+        float currSpeed = speed;
         Vector3 step;
         if (transformToLocal)
         {
@@ -42,14 +42,14 @@ public class RbMovementController : MonoBehaviour
             if (groundCheck.isSlopeTooSteep)
             {
                 step = Vector3.ProjectOnPlane(Vector3.down, groundCheck.slopeNormal);
-                speed = slideDownSpeed;
+                currSpeed = slideDownSpeed;
             }
             else
             {
                 step = Vector3.ProjectOnPlane(step, groundCheck.slopeNormal);
             }
         }
-        Vector3 target = step.normalized * speed;
+        Vector3 target = step.normalized * currSpeed;
         Accelerate(target);
     }
 
@@ -92,7 +92,7 @@ public class RbMovementController : MonoBehaviour
     /// Accelerate the player to the given velocity.
     /// </summary>
     /// <param name="targetVelocity">The target velocity to move the player.</param>
-    private void Accelerate(Vector3 targetVelocity)
+    public void Accelerate(Vector3 targetVelocity)
     {
         Vector3 deltaV = targetVelocity - rb.linearVelocity;
         Vector3 accel = deltaV / Time.fixedDeltaTime;
