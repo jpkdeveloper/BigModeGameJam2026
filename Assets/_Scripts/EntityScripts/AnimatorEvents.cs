@@ -4,10 +4,11 @@ using UnityEngine;
 public class AnimatorEvents : MonoBehaviour
 {
     public Action DoneAttackAction;
+    public Action DoneStartledAction;
     public Action EnableWeaponAction;
     public Action DisableWeaponAction;
 
-    public bool canRotateDuringAttack = false;
+    public bool canRotateDuringAnim = false;
     public Vector3 animDeltaPosition = Vector3.zero;
     public Quaternion animDeltaRotation = Quaternion.identity;
 
@@ -26,14 +27,19 @@ public class AnimatorEvents : MonoBehaviour
         DoneAttackAction?.Invoke();
     }
 
+    public void DoneStartled()
+    {
+        DoneStartledAction?.Invoke();
+    }
+
     public void EnableAttackRotate()
     {
-        canRotateDuringAttack = true;
+        canRotateDuringAnim = true;
     }
 
     public void DisableAttackRotate()
     {
-        canRotateDuringAttack = false;
+        canRotateDuringAnim = false;
     }
 
     public void EnableWeaponCollider()
