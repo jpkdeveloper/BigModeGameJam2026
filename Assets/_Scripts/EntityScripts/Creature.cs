@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class Creature : MonoBehaviour
 {
     public Action OnSlip;
+    public Action OnRecover;
 
     [SerializeField] private float knockOutDuration = 10;
 
@@ -47,8 +49,8 @@ public class Creature : MonoBehaviour
     {
         if (!isKnockedOut) return;
 
+        OnRecover?.Invoke();
         isKnockedOut = false;
-        //TODO: trigger recovery animation
 
         Debug.Log("Recovered");
     }

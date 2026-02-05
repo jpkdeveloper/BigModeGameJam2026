@@ -11,16 +11,29 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Creature creature;
     [SerializeField] private Animator anim;
 
-    private bool inRagDollState = true;
+    [SerializeField] private float recoverDuration = 1.15f;
+    [SerializeField] private float slipDuration = 0.3f;
+
+    private bool inRagDollState = false;
+    private bool isRecovered = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        anim.keepAnimatorStateOnDisable = true;
+
         creature.OnSlip += () => { 
             rb.linearVelocity = Vector3.zero;
-            anim.SetBool("Slipped", true);
-            //rb.AddForce(Vector3.up * rb.mass * 5, ForceMode.Impulse);
-            StartCoroutine(StartRagdollAfterDelay(0.40f));
+            anim.SetTrigger("Slipped");
+            isRecovered = false;
+            StartCoroutine(StartRagdollAfterDelay(slipDuration));
+        };
+
+        creature.OnRecover += () =>
+        {
+            SetRagdollState(false);
+            anim.Play("Recover");
+            StartCoroutine(StartRecovery());
         };
 
         SetRagdollState(inRagDollState);
@@ -28,10 +41,9 @@ public class AdventurerBehavior : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (creature.IsKnockedOut()) return;
+        if (!isRecovered) return;
 
-        if (anim.GetBool("Slipped")) anim.SetBool("Slipped", false);
-        if (inRagDollState) SetRagdollState(false);
+        anim.SetFloat("Speed", rb.linearVelocity.magnitude / rbMovementController.speed);
 
         if (enableChase)
         {
@@ -70,5 +82,11 @@ public class AdventurerBehavior : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         SetRagdollState(true);
+    }
+
+    private IEnumerator StartRecovery()
+    {
+        yield return new WaitForSeconds(recoverDuration);
+        isRecovered = true;
     }
 }
