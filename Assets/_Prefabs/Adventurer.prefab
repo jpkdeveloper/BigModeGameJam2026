@@ -459,7 +459,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 17322c80db803cc4f849108335d1676e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -534,7 +534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &580782543120285244
 GameObject:
   m_ObjectHideFlags: 0
@@ -994,7 +994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &1985229508554417941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1538,7 +1538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &2796286262730316480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1628,7 +1628,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -4315012808503072121, guid: 6c318ceac0d4e954b8e5786014aed588, type: 3}
+  - {fileID: 2100000, guid: 8a8257c7c1617644fabd8b1006d7e246, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1714,7 +1714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &2950114446016708452
 GameObject:
   m_ObjectHideFlags: 0
@@ -3180,7 +3180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &6345608484793572826
 GameObject:
   m_ObjectHideFlags: 0
@@ -3679,7 +3679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &6656468982215355777
 GameObject:
   m_ObjectHideFlags: 0
@@ -4571,7 +4571,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
   Dissolve: 0
-  dissolveDuration: 1
+  dissolveDuration: 2
 --- !u!1 &6762421498294085776
 GameObject:
   m_ObjectHideFlags: 0

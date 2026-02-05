@@ -215,6 +215,7 @@ public class AdventurerBehavior : MonoBehaviour
         Debug.Log("Adventurer dead");
         isDead = true;
         rb.isKinematic = true;
+        anim.enabled = false;
         DisableAllColliders();
 
         DoneAttack();
