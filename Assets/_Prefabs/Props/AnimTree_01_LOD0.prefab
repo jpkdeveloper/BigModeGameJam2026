@@ -11,8 +11,11 @@ GameObject:
   - component: {fileID: 2162043440003252083}
   - component: {fileID: 3293035693702246490}
   - component: {fileID: 3864785956404407161}
+  - component: {fileID: 5053941415271281480}
+  - component: {fileID: 1538988605645980571}
+  - component: {fileID: 1360880228780170390}
   m_Layer: 0
-  m_Name: Tree_01
+  m_Name: AnimTree_01_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 257
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6bd006fb2d0902444a00f8fa96b9a360, type: 2}
+  - {fileID: 2100000, guid: 3973f965f9aa5cf4d91d505958d138fb, type: 2}
   - {fileID: 2100000, guid: 80fd0863c5ca7a24bb4b81b7e5178303, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -91,3 +94,67 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &5053941415271281480
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870299846742797275}
+  m_Material: {fileID: 13400000, guid: 572706ea67653a14babfd31f76a87e60, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.02
+  m_Height: 0.85
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &1538988605645980571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870299846742797275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: temp item
+  spawner: environment
+  size: 15.699062
+  minSize: 15
+  maxSize: 18
+  absorbableSizeMultiplier: 0.7
+  baseGrowthBonus: 0.1
+  baseScale: {x: 1, y: 1, z: 1}
+  updateObjectScale: 0
+  col: {fileID: 5053941415271281480}
+  rb: {fileID: 0}
+  destroyCountdown: 2
+  dissolveFX: {fileID: 1360880228780170390}
+  boingDuration: 0.25
+  boingSizeAddition: 0.2
+--- !u!114 &1360880228780170390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870299846742797275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1

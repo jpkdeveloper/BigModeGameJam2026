@@ -214,7 +214,7 @@ Material:
     - _AlphaSrcBlend: 1
     - _AlphaToMask: 1
     - _Anisotropy: 0
-    - _AplhaClip: 0.5
+    - _AplhaClip: 0.363
     - _Blend: 0
     - _BlendMode: 0
     - _BlendModePreserveSpecular: 1
@@ -238,8 +238,9 @@ Material:
     - _DisplacementLockObjectScale: 1
     - _DisplacementLockTilingScale: 1
     - _DisplacementMode: 0
-    - _DissolveAmount: 0
-    - _DissolveEdgeSize: 0.1
+    - _DissolveAmount: 0.01
+    - _DissolveEdgeSize: 0.025
+    - _DissolveScale: 30
     - _DoubleSidedEnable: 0
     - _DoubleSidedGIMode: 0
     - _DoubleSidedNormalMode: 1
@@ -276,8 +277,8 @@ Material:
     - _MetallicRemapMax: 1
     - _MetallicRemapMin: 0
     - _Mode: 1
-    - _Noise: 2
-    - _NoiseMultiplier: 1
+    - _Noise: 1.5
+    - _NoiseMultiplier: 0.9
     - _NormalMapSpace: 0
     - _NormalScale: 1
     - _ObjectSpaceUVMapping: 0
@@ -338,7 +339,7 @@ Material:
     - _UseEmissiveIntensity: 0
     - _UseShadowThreshold: 0
     - _WindSpeed: 1
-    - _WindStrength: 0.2
+    - _WindStrength: 0.81
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZTest: 4

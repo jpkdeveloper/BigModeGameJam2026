@@ -10,7 +10,7 @@ public class DissolveProp : MonoBehaviour
     [SerializeField] private float dissolveDuration = 1f;
 
     private Renderer rend;
-    private Material instanceMaterial;
+    private Material[] instanceMaterials;
 
     private float dissolveAmount;
     private bool initialized;
@@ -18,20 +18,10 @@ public class DissolveProp : MonoBehaviour
     private static readonly int DissolveID =
         Shader.PropertyToID("_DissolveAmount");
 
-    private static readonly string shaderID = "Shader Graphs/PropLit";
-
     void Awake()
     {
         rend = GetComponent<Renderer>();
         Dissolve = false;
-
-        if (rend.sharedMaterial == null || rend.sharedMaterial.shader.name != shaderID)
-        {
-            Debug.LogError($"{gameObject.name}: is not using expected shader '{shaderID}'", this);
-
-            enabled = false;
-            return;
-        }
     }
 
     void Update()
@@ -40,26 +30,47 @@ public class DissolveProp : MonoBehaviour
             return;
 
         if (!initialized)
-        {
-            instanceMaterial = new Material(rend.sharedMaterial);
-            rend.material = instanceMaterial;
-
-            dissolveAmount = 0f;
-            instanceMaterial.SetFloat(DissolveID, dissolveAmount);
-
-            initialized = true;
-        }
+            InitializeMaterials();
 
         dissolveAmount += Time.deltaTime / dissolveDuration;
-        instanceMaterial.SetFloat(DissolveID, dissolveAmount);
+        dissolveAmount = Mathf.Clamp01(dissolveAmount);
+
+        for (int i = 0; i < instanceMaterials.Length; i++)
+        {
+            instanceMaterials[i].SetFloat(DissolveID, dissolveAmount);
+        }
 
         if (dissolveAmount >= 1f)
             Destroy(gameObject);
     }
 
+    void InitializeMaterials()
+    {
+        var sharedMats = rend.sharedMaterials;
+        instanceMaterials = new Material[sharedMats.Length];
+
+        for (int i = 0; i < sharedMats.Length; i++)
+        {
+            var matInstance = new Material(sharedMats[i]);
+            matInstance.SetFloat(DissolveID, 0f);
+            instanceMaterials[i] = matInstance;
+        }
+
+        rend.materials = instanceMaterials;
+
+        dissolveAmount = 0f;
+        initialized = true;
+    }
+
     void OnDestroy()
     {
-        if (instanceMaterial != null)
-            Destroy(instanceMaterial);
+        if (instanceMaterials == null)
+            return;
+
+        for (int i = 0; i < instanceMaterials.Length; i++)
+        {
+            if (instanceMaterials[i] != null)
+                Destroy(instanceMaterials[i]);
+        }
     }
 }
