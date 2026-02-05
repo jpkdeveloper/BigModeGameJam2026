@@ -1,17 +1,17 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class AdventurerBehavior : MonoBehaviour
 {
     public Transform player;
+    public bool enableChase = true;
 
     [SerializeField] private Rigidbody rb;
     [SerializeField] private RbMovementController rbMovementController;
     [SerializeField] private Creature creature;
     [SerializeField] private Animator anim;
 
-    private bool inRagDollState = false;
+    private bool inRagDollState = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,8 +19,8 @@ public class AdventurerBehavior : MonoBehaviour
         creature.OnSlip += () => { 
             rb.linearVelocity = Vector3.zero;
             anim.SetBool("Slipped", true);
-            rb.AddForce(Vector3.up * rb.mass * 5, ForceMode.Impulse);
-            StartCoroutine(StartRagdollAfterDelay(0.27f));
+            //rb.AddForce(Vector3.up * rb.mass * 5, ForceMode.Impulse);
+            StartCoroutine(StartRagdollAfterDelay(0.40f));
         };
 
         SetRagdollState(inRagDollState);
@@ -33,9 +33,12 @@ public class AdventurerBehavior : MonoBehaviour
         if (anim.GetBool("Slipped")) anim.SetBool("Slipped", false);
         if (inRagDollState) SetRagdollState(false);
 
-        Vector3 dir = player.transform.position - transform.position;
-        dir.y = 0;
-        rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
+        if (enableChase)
+        {
+            Vector3 dir = player.transform.position - transform.position;
+            dir.y = 0;
+            rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
+        }
     }
 
     public void SetRagdollState(bool isRagdoll)
