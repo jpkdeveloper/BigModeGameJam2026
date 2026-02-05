@@ -2240,10 +2240,6 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 33651529}
-    - target: {fileID: 3944936274772643243, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
-      propertyPath: size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: m_LocalPosition.x
       value: -32.9

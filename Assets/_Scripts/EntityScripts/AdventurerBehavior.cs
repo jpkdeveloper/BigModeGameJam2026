@@ -8,6 +8,7 @@ public class AdventurerBehavior : MonoBehaviour
     public bool enableChase = true;
 
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Collider col;
     [SerializeField] private RbMovementController rbMovementController;
     [SerializeField] private Creature creature;
     [SerializeField] private Entity adventurerEntity;
@@ -119,7 +120,7 @@ public class AdventurerBehavior : MonoBehaviour
     {
         if (!enableChase || !isRecovered) return;
 
-        float targetDist = target.GetComponent<Entity>().size + attackRange;
+        float targetDist = target.GetComponent<Entity>().size + col.bounds.extents.z + attackRange;
 
         Vector3 dir = target.transform.position - transform.position;
         dir.y = 0;
@@ -138,12 +139,16 @@ public class AdventurerBehavior : MonoBehaviour
         }
         else {
             float fleeDist = target.GetComponent<Entity>().size + startleRange;
-            if (!isFleeing && shouldFlee && Vector3.Distance(transform.position, target.position) < fleeDist)
+            Vector3 myPos = transform.position;
+            myPos.y = 0;
+            Vector3 targetPos = target.position;
+            targetPos.y = 0;
+            if (!isFleeing && shouldFlee && Vector3.Distance(myPos, targetPos) < fleeDist)
             {
                 // If not already fleeing/startled, and should be fleeing, and close enough, start startle
                 Startled();
             }
-            else if (!isFleeing && Vector3.Distance(transform.position, target.position) < targetDist && attackTimer <= 0)
+            else if (!isFleeing && Vector3.Distance(myPos, targetPos) < targetDist && attackTimer <= 0)
             {
                 // If can attack and close enough, attack
                 Attack();

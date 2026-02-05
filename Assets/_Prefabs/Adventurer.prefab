@@ -502,8 +502,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.002, y: 0.025, z: 0.002}
-  m_Center: {x: 0.00000001549779, y: 0.000000017695129, z: -0.0000000011932575}
+  m_Size: {x: 0.0059930827, y: 0.016867276, z: 0.0049673496}
+  m_Center: {x: 0.000018331513, y: -0.0040663457, z: 0.000018315444}
 --- !u!114 &6796640664692394367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2045,7 +2045,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d993b69e801e8bd4bbcc38599006a1a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RbMovementController
-  speed: 7
+  speed: 10
   acceleration: 30
   airAcceleration: 5
   slideDownSpeed: 7
@@ -2072,6 +2072,7 @@ MonoBehaviour:
   target: {fileID: 0}
   enableChase: 1
   rb: {fileID: 5524165307209174039}
+  col: {fileID: 7759980783727733742}
   rbMovementController: {fileID: 4953519268158852851}
   creature: {fileID: 5515412924697252145}
   adventurerEntity: {fileID: 1970686292027235402}
@@ -2086,7 +2087,7 @@ MonoBehaviour:
   dazeEyes:
   - {fileID: 2051947951315826983}
   - {fileID: 5298343796581103668}
-  attackRange: 2
+  attackRange: 1
   attackCooldown: 3
   ChangeDirectionCooldown: 8
   startleRange: 8
@@ -5224,7 +5225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4844838284265909060, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.0040714554
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4844838284265909060, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5264,7 +5265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8877550113176161059, guid: ed32b2f0584bf734f85ee1a3d4ce4893, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
