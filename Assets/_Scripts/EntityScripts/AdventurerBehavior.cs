@@ -10,6 +10,7 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private RbMovementController rbMovementController;
     [SerializeField] private Creature creature;
+    [SerializeField] private Entity adventurerEntity;
     [SerializeField] private Animator anim;
     [SerializeField] private AnimatorEvents animEvents;
 
@@ -27,6 +28,7 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private float attackCooldown = 2;
     [SerializeField] private float ChangeDirectionCooldown = 5;
 
+    private bool isDead = false;
     private bool inRagDollState = false;
     private bool isRecovered = true;
     private bool isFleeing = false;
@@ -42,6 +44,8 @@ public class AdventurerBehavior : MonoBehaviour
         anim.keepAnimatorStateOnDisable = true;
 
         creature.OnSlip += () => { 
+            if (isDead) return;
+
             rb.linearVelocity = Vector3.zero;
             anim.SetTrigger("Slipped");
             isRecovered = false;
@@ -51,12 +55,16 @@ public class AdventurerBehavior : MonoBehaviour
 
         creature.OnRecover += () =>
         {
+            if (isDead) return;
+
             SetRagdollState(false);
             anim.Play("Recover");
             StartCoroutine(StartRecovery());
         };
 
         animEvents.DoneAttackAction += DoneAttack;
+
+        adventurerEntity.OnAbsorbed += Dead;
 
         SetRagdollState(inRagDollState);
     }
@@ -70,6 +78,8 @@ public class AdventurerBehavior : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isDead) return;
+
         anim.SetFloat("Speed", rb.linearVelocity.magnitude / rbMovementController.speed);
 
         ChaseTarget();
@@ -198,5 +208,23 @@ public class AdventurerBehavior : MonoBehaviour
 
         yield return new WaitForSeconds(recoverDuration);
         isRecovered = true;
+    }
+
+    private void Dead()
+    {
+        Debug.Log("Adventurer dead");
+        isDead = true;
+        rb.isKinematic = true;
+        DisableAllColliders();
+
+        DoneAttack();
+    }
+
+    private void DisableAllColliders()
+    {
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            col.enabled = false;
+        }
     }
 }

@@ -1,8 +1,12 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
 {
+    public Action OnAbsorbed;
+
     public string entityName;
     public string spawner;
     public float size;
@@ -15,7 +19,7 @@ public class Entity : MonoBehaviour
     [SerializeField] private Collider col;
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float destroyCountdown = 2;
-    [SerializeField] private DissolveProp dissolveFX;
+    [SerializeField] private List<DissolveProp> dissolveFX;
 
     [Header("Grow Boing Attributes")]
     [SerializeField] private float boingDuration = 0.25f;
@@ -38,6 +42,8 @@ public class Entity : MonoBehaviour
     public void Absorbed(Transform absorberTransform)
     {
         if (isAbsorbed) return;
+
+        OnAbsorbed?.Invoke();
 
         col.enabled = false;
         if (rb != null) rb.isKinematic = true;
@@ -93,7 +99,10 @@ public class Entity : MonoBehaviour
 
     private IEnumerator CountdownToDestroy(GameObject obj)
     {
-        if (dissolveFX != null) dissolveFX.Dissolve = true;
+        foreach (DissolveProp dissolve in dissolveFX)
+        {
+            dissolve.Dissolve = true;
+        }
         yield return new WaitForSeconds(destroyCountdown);
         Destroy(obj);
     }

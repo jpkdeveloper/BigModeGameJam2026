@@ -5,8 +5,6 @@ using UnityEngine;
 
 public class EnvironmentSpawner : Spawner
 {
-    public override string spawnerType { get; set; } = "environment";
-
     [SerializeField] private LayerMask groundLayer;
 
     public override (bool, Vector3) PickSpawnLocation()

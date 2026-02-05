@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    public virtual string spawnerType { get; set; } = "base";
+    public string spawnerType = "base";
 
     [SerializeField] protected List<Collider> spawnableAreas;
     [SerializeField] protected List<GameObject> spawnableEntities;

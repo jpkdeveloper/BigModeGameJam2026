@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public class Creature : MonoBehaviour
@@ -7,7 +6,7 @@ public class Creature : MonoBehaviour
     public Action OnSlip;
     public Action OnRecover;
 
-    [SerializeField] private float knockOutDuration = 10;
+    [SerializeField] private Vector2 knockOutDuration = new Vector2(5, 20);
     [SerializeField] private GameObject dazeFx;
 
     private float knockOutTimer = 0;
@@ -46,7 +45,7 @@ public class Creature : MonoBehaviour
 
         // TODO: trigger slip + knock out animation
         isKnockedOut = true;
-        knockOutTimer = knockOutDuration;
+        knockOutTimer = UnityEngine.Random.Range(knockOutDuration.x, knockOutDuration.y);
         dazeFx.SetActive(true);
 
         OnSlip?.Invoke();

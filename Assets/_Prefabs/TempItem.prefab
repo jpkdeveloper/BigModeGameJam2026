@@ -155,9 +155,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: temp item
+  spawner: 
   size: 1
   minSize: 0.5
-  maxSize: 10
+  maxSize: 2
   absorbableSizeMultiplier: 0.7
   baseGrowthBonus: 0.3
   baseScale: {x: 1, y: 1, z: 1}
@@ -165,7 +166,10 @@ MonoBehaviour:
   col: {fileID: 7181615895882580567}
   rb: {fileID: 6788813485237223271}
   destroyCountdown: 2
-  dissolveFX: {fileID: 4120276655608373388}
+  dissolveFX:
+  - {fileID: 4120276655608373388}
+  boingDuration: 0.25
+  boingSizeAddition: 0.2
 --- !u!114 &4120276655608373388
 MonoBehaviour:
   m_ObjectHideFlags: 0

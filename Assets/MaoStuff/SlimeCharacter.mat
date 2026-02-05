@@ -114,7 +114,7 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0.293
     - _AlphaToMask: 0
-    - _BaseAlpha: 0.648
+    - _BaseAlpha: 0.5
     - _Blend: 0
     - _BlendModePreserveSpecular: 0
     - _BumpScale: 1

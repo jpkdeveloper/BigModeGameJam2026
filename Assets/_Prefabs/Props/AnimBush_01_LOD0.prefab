@@ -142,7 +142,8 @@ MonoBehaviour:
   col: {fileID: 0}
   rb: {fileID: 0}
   destroyCountdown: 2
-  dissolveFX: {fileID: 0}
+  dissolveFX:
+  - {fileID: 21970594815499139}
   boingDuration: 0.25
   boingSizeAddition: 0.2
 --- !u!114 &21970594815499139

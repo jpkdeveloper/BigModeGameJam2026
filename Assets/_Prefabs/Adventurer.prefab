@@ -402,6 +402,7 @@ GameObject:
   - component: {fileID: 7003498968951881059}
   - component: {fileID: 94418275380474794}
   - component: {fileID: 6796640664692394367}
+  - component: {fileID: 8426964619244719548}
   m_Layer: 15
   m_Name: Cylinder
   m_TagString: Weapon
@@ -520,6 +521,20 @@ MonoBehaviour:
   boingEffector: {fileID: 6829142733908267955}
   animEvents: {fileID: 5366832879336070635}
   creature: {fileID: 5515412924697252145}
+--- !u!114 &8426964619244719548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566022985862977171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &580782543120285244
 GameObject:
   m_ObjectHideFlags: 0
@@ -845,6 +860,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3722148526544797946}
   - component: {fileID: 1494848094569278949}
+  - component: {fileID: 581085686383873865}
   m_Layer: 0
   m_Name: Belt.001
   m_TagString: Untagged
@@ -965,6 +981,20 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.00004753447, y: 0.002674424, z: -0.00027218077}
     m_Extent: {x: 0.0034850615, y: 0.0013093348, z: 0.0028745458}
   m_DirtyAABB: 0
+--- !u!114 &581085686383873865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970139324455468210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &1985229508554417941
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,6 +1401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7938378462649507459}
   - component: {fileID: 8415544439005955956}
+  - component: {fileID: 952477529379270003}
   m_Layer: 0
   m_Name: Body_Base.001
   m_TagString: Untagged
@@ -1494,6 +1525,20 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.000046864152, y: -0.0013235798, z: -0.0013944171}
     m_Extent: {x: 0.0152061945, y: 0.0207448, z: 0.006889157}
   m_DirtyAABB: 0
+--- !u!114 &952477529379270003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2385340979330871955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &2796286262730316480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1535,6 +1580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 215776591947051023}
   - component: {fileID: 5931740416316986202}
+  - component: {fileID: 8179876498932397024}
   m_Layer: 0
   m_Name: Hair_Extrudes
   m_TagString: Untagged
@@ -1655,6 +1701,20 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0003689105, y: 0.018791303, z: 0.0028315792}
     m_Extent: {x: 0.0036820066, y: 0.0030261334, z: 0.004988609}
   m_DirtyAABB: 0
+--- !u!114 &8179876498932397024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897614132714609679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &2950114446016708452
 GameObject:
   m_ObjectHideFlags: 0
@@ -1884,6 +1944,7 @@ GameObject:
   - component: {fileID: 5515412924697252145}
   - component: {fileID: 4953519268158852851}
   - component: {fileID: 1678899235971533364}
+  - component: {fileID: 1970686292027235402}
   m_Layer: 0
   m_Name: Adventurer
   m_TagString: Untagged
@@ -1970,7 +2031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c4ebacc106121543a87bc4721ee8b9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Creature
-  knockOutDuration: 5
+  knockOutDuration: {x: 5, y: 20}
   dazeFx: {fileID: 4068415817187071539}
 --- !u!114 &4953519268158852851
 MonoBehaviour:
@@ -2013,6 +2074,7 @@ MonoBehaviour:
   rb: {fileID: 5524165307209174039}
   rbMovementController: {fileID: 4953519268158852851}
   creature: {fileID: 5515412924697252145}
+  adventurerEntity: {fileID: 1970686292027235402}
   anim: {fileID: 1469554782487994348}
   animEvents: {fileID: 5366832879336070635}
   recoverDuration: 1.15
@@ -2027,6 +2089,40 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 3
   ChangeDirectionCooldown: 8
+--- !u!114 &1970686292027235402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3660619112524695503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fd85ad46ce86034aad58bc2c1469ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Entity
+  entityName: adventurer
+  spawner: 
+  size: 5
+  minSize: 5
+  maxSize: 6
+  absorbableSizeMultiplier: 0.8
+  baseGrowthBonus: 0.2
+  baseScale: {x: 1, y: 1, z: 1}
+  updateObjectScale: 0
+  col: {fileID: 7759980783727733742}
+  rb: {fileID: 5524165307209174039}
+  destroyCountdown: 2
+  dissolveFX:
+  - {fileID: 581085686383873865}
+  - {fileID: 3581557199309853883}
+  - {fileID: 8426964619244719548}
+  - {fileID: 5189254579918226620}
+  - {fileID: 952477529379270003}
+  - {fileID: 7825464127790982818}
+  - {fileID: 8179876498932397024}
+  boingDuration: 0.25
+  boingSizeAddition: 0.2
 --- !u!1 &3689458181108677983
 GameObject:
   m_ObjectHideFlags: 0
@@ -2950,6 +3046,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6513029183847259350}
   - component: {fileID: 4477997348357002017}
+  - component: {fileID: 7825464127790982818}
   m_Layer: 0
   m_Name: Collar_Solidified.001
   m_TagString: Untagged
@@ -3070,6 +3167,20 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0000468645, y: 0.0085980855, z: 0.00062520383}
     m_Extent: {x: 0.0033713505, y: 0.003374085, z: 0.0032797433}
   m_DirtyAABB: 0
+--- !u!114 &7825464127790982818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6209716686365701612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &6345608484793572826
 GameObject:
   m_ObjectHideFlags: 0
@@ -3245,6 +3356,7 @@ GameObject:
   - component: {fileID: 7432036360521303164}
   - component: {fileID: 6845757512931253513}
   - component: {fileID: 8092123842605698707}
+  - component: {fileID: 3581557199309853883}
   m_Layer: 0
   m_Name: Tie
   m_TagString: Untagged
@@ -3554,6 +3666,20 @@ Cloth:
   - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
   - {x: 0.5, y: 0.5, z: 0}
   m_VirtualParticleIndices: 
+--- !u!114 &3581557199309853883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6648677122700098306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &6656468982215355777
 GameObject:
   m_ObjectHideFlags: 0
@@ -3566,6 +3692,7 @@ GameObject:
   - component: {fileID: 2421350933702789711}
   - component: {fileID: 3549893596836485229}
   - component: {fileID: 9104220795555882277}
+  - component: {fileID: 5189254579918226620}
   m_Layer: 0
   m_Name: CapeDrape
   m_TagString: Untagged
@@ -4431,6 +4558,20 @@ Cloth:
   - {x: 0.6666667, y: 0.16666667, z: 0.16666667}
   - {x: 0.5, y: 0.5, z: 0}
   m_VirtualParticleIndices: 
+--- !u!114 &5189254579918226620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6656468982215355777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 1
 --- !u!1 &6762421498294085776
 GameObject:
   m_ObjectHideFlags: 0

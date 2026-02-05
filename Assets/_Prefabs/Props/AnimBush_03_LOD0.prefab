@@ -140,10 +140,11 @@ MonoBehaviour:
   baseGrowthBonus: 0.1
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 0
-  col: {fileID: 0}
+  col: {fileID: 2070313539955349600}
   rb: {fileID: 0}
   destroyCountdown: 2
-  dissolveFX: {fileID: 0}
+  dissolveFX:
+  - {fileID: 4249927970762908319}
   boingDuration: 0.25
   boingSizeAddition: 0.2
 --- !u!114 &4249927970762908319
