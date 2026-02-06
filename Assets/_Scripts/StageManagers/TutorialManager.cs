@@ -41,6 +41,8 @@ public class TutorialManager : MonoBehaviour
         playerEntity.maxSize = 3;
         // Disable player death for tutorial
         playerController.canDie = false;
+        // Disable adventurer first
+        enemy.enableBehavior = false;
 
         // Enable player controls and fade from black screen
         InputManager.Instance.EnablePlayerActionMap();
