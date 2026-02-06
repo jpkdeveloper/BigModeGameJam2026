@@ -28,6 +28,11 @@ public class ForestStageManager : MonoBehaviour
         // Initial spawning
         EntitySpawner.Instance.RandomSpawn("prop", initialSpawnAmount, playerEntity.size);
         EntitySpawner.Instance.RandomSpawn("environment", environmentSpawnAmount, playerEntity.size);
+
+        // Enable player controls and fade from black screen
+        InputManager.Instance.EnablePlayerActionMap();
+
+        UIHelpers.Instance.EndBlackScreen(5, false);
     }
 
     // Update is called once per frame
