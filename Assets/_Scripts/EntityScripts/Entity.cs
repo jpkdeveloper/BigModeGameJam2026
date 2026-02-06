@@ -14,6 +14,8 @@ public class Entity : MonoBehaviour
     public float maxSize = 10;
     public float absorbableSizeDifference = 0.25f;
     public float baseGrowthBonus = 0.1f;
+    public float sizeToScaleMultiplier = 1;
+    [SerializeField] private Transform objectPivot;
     [SerializeField] private Vector3 baseScale = Vector3.one;
     [SerializeField] private bool updateObjectScale = false;
     [SerializeField] private Collider col;
@@ -35,7 +37,13 @@ public class Entity : MonoBehaviour
 
         if (isAbsorbed)
         {
-            transform.position = Vector3.Lerp(transform.position, absorber.position, Time.deltaTime * 20);
+            Vector3 targetPos = absorber.position;
+            if (objectPivot != null)
+            {
+                Vector3 offset = transform.position - objectPivot.position;
+                targetPos += offset;
+            }
+            transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * 20);
         }
     }
 
@@ -56,7 +64,7 @@ public class Entity : MonoBehaviour
 
     public void MatchObjectScaleToSize()
     {
-        transform.localScale = baseScale * size;
+        transform.localScale = baseScale * size * sizeToScaleMultiplier;
     }
 
     public void MatchObjectScaleToSize(float overrideSize)
