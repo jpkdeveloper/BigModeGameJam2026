@@ -1103,7 +1103,7 @@ GameObject:
   - component: {fileID: 6607949852127928625}
   - component: {fileID: 4209497875030395308}
   - component: {fileID: 2603205389664915509}
-  m_Layer: 17
+  m_Layer: 0
   m_Name: Spiral_Curve.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2692,7 +2692,7 @@ GameObject:
   - component: {fileID: 4731021641124739781}
   - component: {fileID: 7017620668361858267}
   - component: {fileID: 7794233926769848286}
-  m_Layer: 17
+  m_Layer: 0
   m_Name: Spiral_Curve.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
