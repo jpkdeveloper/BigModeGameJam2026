@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
 {
     public bool consumeSizeForTrail = true;
     public bool canDie = true;
+    public bool canTakeDamage = true;
     public bool ateAdventurer = false;
 
     [Header("Player Components")]
@@ -87,7 +88,7 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage(float amount, Vector3 damagerPos)
     {
-        if (!IsAlive) return;
+        if (!IsAlive || !canTakeDamage) return;
 
         Vector3 damagerDir = damagerPos - transform.position;
 

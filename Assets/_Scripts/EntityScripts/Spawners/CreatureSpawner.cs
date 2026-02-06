@@ -30,8 +30,6 @@ public class CreatureSpawner : Spawner
                 Vector3 potentialSpawn = spawnPoint;
                 potentialSpawn.y = 0;
 
-                Debug.Log("playerPos: " + playerPos + " | spawnpos: " + potentialSpawn + " | dist: " + Vector3.Distance(playerPos, potentialSpawn));
-
                 if (Vector3.Distance(playerPos, potentialSpawn) >= minSpawnDistanceFromPlayer) foundSpawn = true;
             }
 

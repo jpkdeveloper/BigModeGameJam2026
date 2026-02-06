@@ -75,7 +75,11 @@ public class ForestStageManager : MonoBehaviour
             hostileSpawnTimer = hostileSpawnCooldown;
         }
 
-        if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail) playerController.consumeSizeForTrail = false;
+        if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail)
+        {
+            playerController.consumeSizeForTrail = false;
+            playerController.canTakeDamage = false;
+        }
 
         if (!hasEatenAdventurerBefore && playerController.ateAdventurer)
         {

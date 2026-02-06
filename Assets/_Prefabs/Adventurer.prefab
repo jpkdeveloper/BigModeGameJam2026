@@ -2080,6 +2080,9 @@ MonoBehaviour:
   adventurerEntity: {fileID: 1970686292027235402}
   anim: {fileID: 1469554782487994348}
   animEvents: {fileID: 5366832879336070635}
+  largeEnvLayer:
+    serializedVersion: 2
+    m_Bits: 64
   recoverDuration: 1.15
   slipDuration: 0.4
   body: {fileID: 8415544439005955956}
@@ -2110,7 +2113,7 @@ MonoBehaviour:
   size: 5
   minSize: 5
   maxSize: 5
-  absorbableSizeMultiplier: 0.8
+  absorbableSizeDifference: 0.25
   baseGrowthBonus: 0.2
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 0
