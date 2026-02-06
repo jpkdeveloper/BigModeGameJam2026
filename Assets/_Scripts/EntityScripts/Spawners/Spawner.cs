@@ -101,6 +101,13 @@ public class Spawner : MonoBehaviour
             float randomYAngle = Random.Range(0, 360f);
             spawnedObj.transform.rotation = Quaternion.Euler(0, randomYAngle, 0);
 
+            Rigidbody spawnedRb = spawnedObj.GetComponent<Rigidbody>();
+            if (spawnedRb != null)
+            {
+                spawnedRb.position = spawnPoint;
+                spawnedRb.rotation = Quaternion.Euler(0, randomYAngle, 0);
+            }
+
             SetAdditionalValuesToSpawn(spawnedObj);
 
             // Increment spawn counter
