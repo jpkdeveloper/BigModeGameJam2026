@@ -46,7 +46,7 @@ public class Spawner : MonoBehaviour
 
     public virtual float DetermineSpawnedEntitySize(Entity spawnedEntity, float playerSize)
     {
-        float targetSize = Random.Range(Mathf.Max(playerSize - 2f, 0.5f), playerSize + 0.25f);
+        float targetSize = Random.Range(Mathf.Max(playerSize - 2f, 0.5f), playerSize);
         if (spawnedEntity.maxSize < targetSize)
         {
             targetSize = spawnedEntity.maxSize;

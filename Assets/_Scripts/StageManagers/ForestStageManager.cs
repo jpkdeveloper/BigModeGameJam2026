@@ -17,6 +17,8 @@ public class ForestStageManager : MonoBehaviour
     [SerializeField] private float hostileSpawnCooldown = 5;
     [SerializeField] private int hostileSpawnAmount = 2;
 
+    [SerializeField] private int numEnvLeftForNextStage = 20;
+
     [Header("Other")]
     [SerializeField] private GameObject player;
     [SerializeField] private float adventurerSize;
@@ -24,6 +26,8 @@ public class ForestStageManager : MonoBehaviour
     [Header("Cutscenes")]
     [SerializeField] private PlayableDirector guildBoardPlayable;
     [SerializeField] private GameObject guildBoard;
+    [SerializeField] private GameObject poster2;
+    [SerializeField] private GameObject poster3;
 
     private Entity playerEntity;
     private PlayerController playerController;
@@ -32,6 +36,7 @@ public class ForestStageManager : MonoBehaviour
     private float hostileSpawnTimer = 25;
 
     private bool hasEatenAdventurerBefore = false;
+    private bool stageOver = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -52,10 +57,12 @@ public class ForestStageManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (stageOver) return;
+
         if (propSpawnTimer > 0) propSpawnTimer -= Time.deltaTime;
         if (hostileSpawnTimer > 0) hostileSpawnTimer -= Time.deltaTime;
 
-        if (enableEntitySpawning && propSpawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size * playerEntity.absorbableSizeMultiplier) < spawnIfLessThanNumConsumableEntitiesCount)
+        if (enableEntitySpawning && propSpawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size - playerEntity.absorbableSizeDifference) < spawnIfLessThanNumConsumableEntitiesCount)
         {
             EntitySpawner.Instance.RandomSpawn("prop", burstSpawnCount, playerEntity.size);
             propSpawnTimer = propSpawnCooldown;
@@ -75,11 +82,17 @@ public class ForestStageManager : MonoBehaviour
             StartCoroutine(StartMidStage());
             hasEatenAdventurerBefore = true;
         }
+
+        if (!stageOver && EntitySpawner.Instance.GetTotalEntitiesInScene("environment") < numEnvLeftForNextStage)
+        {
+            StartCoroutine(StartNextStage());
+            stageOver = true;
+        }
     }
 
     public bool CheckPlayerCanEatAdventurer()
     {
-        return playerEntity.size * playerEntity.absorbableSizeMultiplier >= adventurerSize;
+        return playerEntity.size - playerEntity.absorbableSizeDifference >= adventurerSize;
     }
 
     private IEnumerator StartMidStage()
@@ -91,6 +104,8 @@ public class ForestStageManager : MonoBehaviour
         yield return new WaitForSeconds(3);
 
         guildBoard.SetActive(true);
+        poster2.SetActive(true);
+        poster3.SetActive(false);
 
         yield return UIHelpers.Instance.EndBlackScreen(5);
         guildBoardPlayable.Play();
@@ -109,5 +124,34 @@ public class ForestStageManager : MonoBehaviour
         hostileSpawnCooldown = 5;
         hostileSpawnAmount = 2;
         hostileSpawnTimer = 0;
+    }
+
+    private IEnumerator StartNextStage()
+    {
+        yield return UIHelpers.Instance.StartBlackScreen(5);
+
+        InputManager.Instance.DisablePlayerActionMap();
+
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(true);
+        poster2.SetActive(false);
+        poster3.SetActive(true);
+
+        yield return UIHelpers.Instance.EndBlackScreen(5);
+        guildBoardPlayable.Play();
+
+        yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
+        yield return UIHelpers.Instance.StartBlackScreen(4);
+
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(false);
+        InputManager.Instance.EnablePlayerActionMap();
+        UIHelpers.Instance.EndBlackScreen(5);
+
+        yield return new WaitForSeconds(2);
+
+        // TODO: go back to main menu
     }
 }
