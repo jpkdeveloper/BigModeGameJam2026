@@ -1,16 +1,26 @@
 using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
+using UnityEngine.Timeline;
 using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] private Button startButton;
+    [SerializeField] private Button settingsButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private List<TextMeshProUGUI> textsToFade;
+    [SerializeField] private List<Color> colorsToFade;
+    [SerializeField] private List<GameObject> panelsToHideInBeginning;
 
     [SerializeField] private PlayableDirector pd;
     [SerializeField] private GameObject cutscene;
+
+    [SerializeField] private TimelineAsset openingLoop;
+    [SerializeField] private TimelineAsset openingCutscene;
 
     private bool startedGame = false;
 
@@ -20,7 +30,9 @@ public class MainMenuManager : MonoBehaviour
         startButton.onClick.AddListener(StartGame);
         quitButton.onClick.AddListener(QuitGame);
 
-        StartCoroutine(InitialSequence());
+        Cursor.lockState = CursorLockMode.None;
+
+        StartCoroutine(StartMenu());
     }
 
     private void QuitGame()
@@ -30,19 +42,72 @@ public class MainMenuManager : MonoBehaviour
 
     private void StartGame()
     {
-        Debug.Log("Start game");
+        startedGame = true;
     }
 
-    private IEnumerator InitialSequence()
+    private IEnumerator StartMenu()
     {
         cutscene.SetActive(true);
+        foreach (GameObject obj in panelsToHideInBeginning)
+        {
+            obj.SetActive(false);
+        }
+
+        pd.playableAsset = openingLoop;
         pd.Play();
 
-        //yield return new WaitUntil(() => pd. == );
+        yield return new WaitUntil(() => startedGame);
+
+        foreach (GameObject obj in panelsToHideInBeginning)
+        {
+            obj.SetActive(true);
+        }
+
+        StartCoroutine(fadeButtonsAndTitle(2.5f));
+        double prevTime = pd.time;
+        pd.playableAsset = openingCutscene;
+        pd.extrapolationMode = DirectorWrapMode.None;
+        pd.RebuildGraph();
+        pd.time = prevTime;
+        pd.Resume();
+
+        yield return new WaitUntil(() => pd.state != PlayState.Playing);
 
         yield return new WaitForSeconds(3);
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "event:/Music/Tutorial", 1, -1, 1);
 
-        SceneManager.LoadScene("TutorialScene", LoadSceneMode.Single);
+        SceneManager.LoadScene("Tutorial", LoadSceneMode.Single);
+    }
+
+    private IEnumerator fadeButtonsAndTitle(float duration)
+    {
+        startButton.enabled = false;
+        settingsButton.enabled = false;
+        quitButton.enabled = false;
+
+        float timer = 0;
+        while (timer < duration)
+        {
+            for (int i = 0; i < textsToFade.Count; i++)
+            {
+                var text = textsToFade[i];
+                var startColor = colorsToFade[i];
+                var targetColor = colorsToFade[i];
+                targetColor.a = 0;
+
+                text.color = Color.Lerp(startColor, targetColor, timer / duration);
+            }
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        for (int i = 0; i < textsToFade.Count; i++)
+        {
+            var text = textsToFade[i];
+            var targetColor = colorsToFade[i];
+            targetColor.a = 0;
+
+            text.color = targetColor;
+        }
     }
 }

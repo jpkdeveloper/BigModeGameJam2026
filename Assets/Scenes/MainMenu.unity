@@ -309,7 +309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -502,6 +502,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 326647168}
+  - component: {fileID: 326647169}
   m_Layer: 5
   m_Name: Panel2
   m_TagString: Untagged
@@ -529,6 +530,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &326647169
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326647167}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &366882984
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,6 +1284,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 744315590}
   m_CullTransparentMesh: 1
+--- !u!1 &771772621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 771772623}
+  - component: {fileID: 771772622}
+  m_Layer: 0
+  m_Name: NonPersistentManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &771772622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771772621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 884f13c6f1dc2454ca988bb33c50e89e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
+  startButton: {fileID: 562997070}
+  settingsButton: {fileID: 1232315501}
+  quitButton: {fileID: 744315592}
+  textsToFade:
+  - {fileID: 562997071}
+  - {fileID: 1232315502}
+  - {fileID: 744315593}
+  - {fileID: 249085447}
+  colorsToFade:
+  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
+  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
+  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
+  - {r: 0.16470589, g: 0.7254902, b: 0.14901961, a: 1}
+  panelsToHideInBeginning:
+  - {fileID: 326647167}
+  - {fileID: 86998285}
+  - {fileID: 2013364408}
+  - {fileID: 1429579610}
+  pd: {fileID: 1353444074}
+  cutscene: {fileID: 1353444072}
+  openingLoop: {fileID: 11400000, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
+  openingCutscene: {fileID: 11400000, guid: 6774865839b99d846afeb61b5b69de29, type: 2}
+--- !u!4 &771772623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771772621}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1018.4284, y: 602.90295, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &791902981
 GameObject:
   m_ObjectHideFlags: 0
@@ -2306,7 +2395,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 6774865839b99d846afeb61b5b69de29, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 1
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -2349,14 +2438,10 @@ PlayableDirector:
     value: {fileID: 959270271}
   - key: {fileID: 8184078270949589581, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
     value: {fileID: 289198822}
-  - key: {fileID: -2695414361848952825, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
-    value: {fileID: 1844577951}
   - key: {fileID: -2113466262870002914, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
     value: {fileID: 1749488499}
   - key: {fileID: -7344863048247189893, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
     value: {fileID: 1569432674}
-  - key: {fileID: -2449994504106681823, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
-    value: {fileID: 7825532180468861360}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &1429579610
@@ -2368,6 +2453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1429579611}
+  - component: {fileID: 1429579612}
   m_Layer: 5
   m_Name: Panel5
   m_TagString: Untagged
@@ -2401,6 +2487,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &1429579612
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429579610}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1569432670
 GameObject:
   m_ObjectHideFlags: 0
@@ -2452,7 +2560,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.31132078, g: 0.31132078, b: 0.31132078, a: 0.7058824}
+  m_Color: {r: 0.3113208, g: 0.3113208, b: 0.3113208, a: 0.7058824}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3238,6 +3346,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2013364409}
+  - component: {fileID: 2013364410}
   m_Layer: 5
   m_Name: Panel4
   m_TagString: Untagged
@@ -3265,6 +3374,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!95 &2013364410
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013364408}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!224 &1604062613761371571
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3321,9 +3452,9 @@ RectTransform:
   - {fileID: 562997069}
   - {fileID: 1232315500}
   - {fileID: 744315591}
+  - {fileID: 249085446}
   - {fileID: 1604062613761371571}
   - {fileID: 6193652498251765721}
-  - {fileID: 249085446}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3494,7 +3625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3597,5 +3728,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1044302343}
   - {fileID: 1239861567}
+  - {fileID: 771772623}
   - {fileID: 5109463824842572845}
   - {fileID: 88260304}

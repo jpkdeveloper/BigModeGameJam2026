@@ -45,6 +45,8 @@ public class ForestStageManager : MonoBehaviour
         playerEntity = player.GetComponent<Entity>();
         playerController = player.GetComponent<PlayerController>();
 
+        Cursor.lockState = CursorLockMode.Locked;
+
         // Initial spawning
         EntitySpawner.Instance.RandomSpawn("prop", initialSpawnAmount, playerEntity.size);
         EntitySpawner.Instance.RandomSpawn("environment", environmentSpawnAmount, playerEntity.size);
