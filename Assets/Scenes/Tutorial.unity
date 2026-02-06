@@ -2896,10 +2896,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9065245294687721486, guid: 5dac86191d264e0439f3b1bda7914f72, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3480,25 +3476,9 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 431971760}
-    - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: enableChase
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: enableBehavior
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3660619112524695503, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_Name
       value: Adventurer
-      objectReference: {fileID: 0}
-    - target: {fileID: 5515412924697252145, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: knockOutDuration.x
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 5515412924697252145, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: knockOutDuration.y
-      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_LocalPosition.x
