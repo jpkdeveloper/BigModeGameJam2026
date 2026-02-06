@@ -463,20 +463,6 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "34d030ad47ef4866acc08912c82e0591"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "4bea5036ba5d42958de3d3790c891f51"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
                     "m_Id": "3b5f04ce85be4bf4a5f78d4d282707fd"
                 },
                 "m_SlotId": 0
@@ -2213,7 +2199,7 @@
     "m_ObjectId": "23ac7bad8f8d43e7aa82d153e46d167a",
     "m_Title": "Glitter",
     "m_Position": {
-        "x": -2633.60009765625,
+        "x": -2633.599853515625,
         "y": 2110.39990234375
     }
 }
