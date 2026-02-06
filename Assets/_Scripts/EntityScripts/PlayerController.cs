@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject trailObj;
     [SerializeField] private Transform slimeCenter;
     [SerializeField] private BoingEffector constantBoing;
+    [SerializeField] private GameObject sunglasses;
 
     [Header("Other Components")]
     [SerializeField] private Transform cam;
@@ -48,13 +49,21 @@ public class PlayerController : MonoBehaviour
             movementController.speed = trailMoveSpeed;
             movementController.acceleration = trailMoveAccel;
             if (consumeSizeForTrail) slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
-            if (!trailObj.activeSelf && movementController.IsGrounded()) trailObj.SetActive(true);
+            if (!trailObj.activeSelf && movementController.IsGrounded())
+            {
+                trailObj.SetActive(true);
+                sunglasses.SetActive(true);
+            }
         }
         else
         {
             movementController.speed = moveSpeed;
             movementController.acceleration = moveAccel;
-            if (trailObj.activeSelf) trailObj.SetActive(false);
+            if (trailObj.activeSelf)
+            {
+                trailObj.SetActive(false);
+                sunglasses.SetActive(false);
+            }
         }
 
         UpdateConstantBoingEffectorRadiusWithSize();

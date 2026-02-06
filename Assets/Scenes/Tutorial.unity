@@ -709,7 +709,6 @@ GameObject:
   - component: {fileID: 54699859}
   - component: {fileID: 54699863}
   - component: {fileID: 54699862}
-  - component: {fileID: 54699861}
   - component: {fileID: 54699860}
   m_Layer: 6
   m_Name: SM_Rocks_05 (3)
@@ -755,27 +754,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &54699861
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 54699858}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &54699862
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2210,7 +2188,6 @@ GameObject:
   - component: {fileID: 712406850}
   - component: {fileID: 712406854}
   - component: {fileID: 712406853}
-  - component: {fileID: 712406852}
   - component: {fileID: 712406851}
   m_Layer: 6
   m_Name: SM_Rocks_05 (2)
@@ -2256,27 +2233,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &712406852
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 712406849}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &712406853
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2345,7 +2301,6 @@ GameObject:
   - component: {fileID: 719687570}
   - component: {fileID: 719687574}
   - component: {fileID: 719687573}
-  - component: {fileID: 719687572}
   - component: {fileID: 719687571}
   m_Layer: 6
   m_Name: SM_Rocks_05 (12)
@@ -2391,27 +2346,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &719687572
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 719687569}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &719687573
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2480,7 +2414,6 @@ GameObject:
   - component: {fileID: 802894600}
   - component: {fileID: 802894604}
   - component: {fileID: 802894603}
-  - component: {fileID: 802894602}
   - component: {fileID: 802894601}
   m_Layer: 6
   m_Name: SM_Rocks_05 (9)
@@ -2526,27 +2459,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &802894602
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802894599}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &802894603
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2873,7 +2785,6 @@ GameObject:
   - component: {fileID: 1008218024}
   - component: {fileID: 1008218028}
   - component: {fileID: 1008218027}
-  - component: {fileID: 1008218026}
   - component: {fileID: 1008218025}
   m_Layer: 6
   m_Name: SM_Rocks_05 (11)
@@ -2919,27 +2830,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1008218026
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1008218023}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1008218027
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3333,7 +3223,6 @@ GameObject:
   - component: {fileID: 1232589184}
   - component: {fileID: 1232589188}
   - component: {fileID: 1232589187}
-  - component: {fileID: 1232589186}
   - component: {fileID: 1232589185}
   m_Layer: 6
   m_Name: SM_Rocks_05 (6)
@@ -3379,27 +3268,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1232589186
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1232589183}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1232589187
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3996,7 +3864,6 @@ GameObject:
   - component: {fileID: 1481700267}
   - component: {fileID: 1481700271}
   - component: {fileID: 1481700270}
-  - component: {fileID: 1481700269}
   - component: {fileID: 1481700268}
   m_Layer: 6
   m_Name: SM_Rocks_05 (8)
@@ -4042,27 +3909,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1481700269
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1481700266}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1481700270
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4238,7 +4084,6 @@ GameObject:
   - component: {fileID: 1622291303}
   - component: {fileID: 1622291307}
   - component: {fileID: 1622291306}
-  - component: {fileID: 1622291305}
   - component: {fileID: 1622291304}
   m_Layer: 6
   m_Name: SM_Rocks_05 (1)
@@ -4284,27 +4129,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1622291305
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1622291302}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1622291306
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4373,7 +4197,6 @@ GameObject:
   - component: {fileID: 1629417125}
   - component: {fileID: 1629417129}
   - component: {fileID: 1629417128}
-  - component: {fileID: 1629417127}
   - component: {fileID: 1629417126}
   m_Layer: 6
   m_Name: SM_Rocks_05 (7)
@@ -4419,27 +4242,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1629417127
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1629417124}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1629417128
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5233,7 +5035,6 @@ GameObject:
   - component: {fileID: 1970794295}
   - component: {fileID: 1970794299}
   - component: {fileID: 1970794298}
-  - component: {fileID: 1970794297}
   - component: {fileID: 1970794296}
   m_Layer: 6
   m_Name: SM_Rocks_05 (4)
@@ -5279,27 +5080,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &1970794297
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1970794294}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &1970794298
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5674,7 +5454,6 @@ GameObject:
   - component: {fileID: 2053311407}
   - component: {fileID: 2053311411}
   - component: {fileID: 2053311410}
-  - component: {fileID: 2053311409}
   - component: {fileID: 2053311408}
   m_Layer: 6
   m_Name: SM_Rocks_05 (10)
@@ -5720,27 +5499,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &2053311409
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2053311406}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &2053311410
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5809,7 +5567,6 @@ GameObject:
   - component: {fileID: 2067290614}
   - component: {fileID: 2067290618}
   - component: {fileID: 2067290617}
-  - component: {fileID: 2067290616}
   - component: {fileID: 2067290615}
   m_Layer: 6
   m_Name: SM_Rocks_05 (5)
@@ -5855,27 +5612,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7525893453784000200, guid: feca77a69003e5e44b60b633092f9d00, type: 3}
---- !u!65 &2067290616
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2067290613}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!23 &2067290617
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6177,27 +5913,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &2509561567096920122
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8033965349991085044}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.8591629, y: 1.015262, z: 0.8635833}
-  m_Center: {x: -0.02451618, y: 0.48150402, z: -0.0007595867}
 --- !u!4 &2762482886755075468
 Transform:
   m_ObjectHideFlags: 0
@@ -6401,7 +6116,6 @@ GameObject:
   - component: {fileID: 6700876692315227754}
   - component: {fileID: 7997696466035799474}
   - component: {fileID: 7081840133403897061}
-  - component: {fileID: 2509561567096920122}
   - component: {fileID: 8033965349991085045}
   m_Layer: 6
   m_Name: SM_Rocks_05
