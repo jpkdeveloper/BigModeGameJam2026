@@ -30,13 +30,15 @@ public class CreatureSpawner : Spawner
                 Vector3 potentialSpawn = spawnPoint;
                 potentialSpawn.y = 0;
 
+                Debug.Log("playerPos: " + playerPos + " | spawnpos: " + potentialSpawn + " | dist: " + Vector3.Distance(playerPos, potentialSpawn));
+
                 if (Vector3.Distance(playerPos, potentialSpawn) >= minSpawnDistanceFromPlayer) foundSpawn = true;
             }
 
             currIteration += 1;
         }
 
-        return (foundSpawn, spawnPoint);
+        return (foundSpawn, spawnPoint + Vector3.up * 3);
     }
 
     public override float DetermineSpawnedEntitySize(Entity spawnedEntity, float playerSize)

@@ -4588,7 +4588,7 @@ GameObject:
   - component: {fileID: 749723039}
   - component: {fileID: 749723038}
   m_Layer: 5
-  m_Name: Poster3
+  m_Name: Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6527,8 +6527,8 @@ MonoBehaviour:
   adventurerSize: 5
   guildBoardPlayable: {fileID: 470418371}
   guildBoard: {fileID: 470418369}
-  poster2: {fileID: 0}
-  poster3: {fileID: 749723036}
+  poster2: {fileID: 982953385}
+  poster3: {fileID: 343132251}
 --- !u!114 &1000214606
 MonoBehaviour:
   m_ObjectHideFlags: 0
