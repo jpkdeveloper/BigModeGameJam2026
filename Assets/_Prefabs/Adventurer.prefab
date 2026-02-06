@@ -2095,7 +2095,7 @@ MonoBehaviour:
   attackRange: 1
   attackCooldown: 3
   ChangeDirectionCooldown: 8
-  startleRange: 10
+  startleRange: 13
 --- !u!114 &1970686292027235402
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -93,8 +93,6 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
         yield return UIHelpers.Instance.StartBlackScreen(4);
 
-        yield return new WaitForSeconds(3);
-
         SceneManager.LoadScene("Forest", LoadSceneMode.Single);
     }
 }
