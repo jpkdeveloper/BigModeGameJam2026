@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class ForestStageManager : MonoBehaviour
 {
@@ -166,6 +167,6 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(2);
 
-        // TODO: go back to main menu
+        SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
 }
