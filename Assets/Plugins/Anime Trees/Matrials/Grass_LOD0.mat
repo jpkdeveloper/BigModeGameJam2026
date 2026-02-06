@@ -60,26 +60,29 @@ Material:
     - _Cull: 0
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _Metalic: 0.041
-    - _Noise: 5.56
+    - _Gradient_1: 1
+    - _Gradient_2: 1
+    - _Intensity: 1.15
+    - _Metalic: 0
+    - _Noise: 2
     - _NoiseMultiplier: 0.229
     - _OutlineThickness: -1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Smoothness: 0.085
+    - _Smoothness: 0
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WindSpeed: 1.2
-    - _WindStrength: 0.206
+    - _WindSpeed: 1
+    - _WindStrength: 0.2
     - _WorkflowMode: 1
     - _ZTest: 4
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
     - _BottomColor: {r: 0.31, g: 0.58, b: 0.04, a: 0}
-    - _TopColor: {r: 0.69, g: 0.74, b: 0.12, a: 0}
+    - _TopColor: {r: 0.71128154, g: 0.9547169, b: 0, a: 0}
     - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
