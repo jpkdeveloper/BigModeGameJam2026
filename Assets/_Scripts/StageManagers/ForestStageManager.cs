@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class ForestStageManager : MonoBehaviour
 {
@@ -19,11 +21,17 @@ public class ForestStageManager : MonoBehaviour
     [SerializeField] private GameObject player;
     [SerializeField] private float adventurerSize;
 
+    [Header("Cutscenes")]
+    [SerializeField] private PlayableDirector guildBoardPlayable;
+    [SerializeField] private GameObject guildBoard;
+
     private Entity playerEntity;
     private PlayerController playerController;
 
     private float propSpawnTimer = 0;
     private float hostileSpawnTimer = 25;
+
+    private bool hasEatenAdventurerBefore = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,10 +69,45 @@ public class ForestStageManager : MonoBehaviour
         }
 
         if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail) playerController.consumeSizeForTrail = false;
+
+        if (!hasEatenAdventurerBefore && playerController.ateAdventurer)
+        {
+            StartCoroutine(StartMidStage());
+            hasEatenAdventurerBefore = true;
+        }
     }
 
     public bool CheckPlayerCanEatAdventurer()
     {
         return playerEntity.size * playerEntity.absorbableSizeMultiplier >= adventurerSize;
+    }
+
+    private IEnumerator StartMidStage()
+    {
+        yield return UIHelpers.Instance.StartBlackScreen(5);
+
+        InputManager.Instance.DisablePlayerActionMap();
+
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(true);
+
+        yield return UIHelpers.Instance.EndBlackScreen(5);
+        guildBoardPlayable.Play();
+
+        yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
+        yield return UIHelpers.Instance.StartBlackScreen(4);
+
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(false);
+        InputManager.Instance.EnablePlayerActionMap();
+        UIHelpers.Instance.EndBlackScreen(5);
+
+        // TODO: Other parameters adjustments for stage 1.5
+        targetNumHostiles = 30;
+        hostileSpawnCooldown = 5;
+        hostileSpawnAmount = 2;
+        hostileSpawnTimer = 0;
     }
 }

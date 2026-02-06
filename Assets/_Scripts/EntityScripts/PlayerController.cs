@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
 {
     public bool consumeSizeForTrail = true;
     public bool canDie = true;
+    public bool ateAdventurer = false;
 
     [Header("Player Components")]
     [SerializeField] private RbMovementController movementController;
@@ -74,6 +75,11 @@ public class PlayerController : MonoBehaviour
             {
                 otherEntity.Absorbed(slimeCenter);
                 slimeEntity.Grow(otherEntity.size, otherEntity.baseGrowthBonus);
+
+                if (other.tag == "Adventurer")
+                {
+                    ateAdventurer = true;
+                }
                 return;
             }
         }

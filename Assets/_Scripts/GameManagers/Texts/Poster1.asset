@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Poster1
   m_EditorClassIdentifier: Assembly-CSharp::TextNode
   text: Lost to a slime? Pathetic.
-  textDuration: 2
+  textDuration: 3
   infiniteDuration: 0
   incomingEffect: 0
   textEffect: 0

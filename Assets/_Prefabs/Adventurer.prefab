@@ -1949,7 +1949,7 @@ GameObject:
   - component: {fileID: 1970686292027235402}
   m_Layer: 16
   m_Name: Adventurer
-  m_TagString: Untagged
+  m_TagString: Adventurer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
