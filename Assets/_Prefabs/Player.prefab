@@ -278,6 +278,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   consumeSizeForTrail: 1
   canDie: 1
+  ateAdventurer: 0
   movementController: {fileID: 3189063930356453006}
   slimeEntity: {fileID: 3944936274772643243}
   rb: {fileID: 5090353228103484689}
@@ -308,7 +309,7 @@ MonoBehaviour:
   spawner: 
   size: 1
   minSize: 1
-  maxSize: 10
+  maxSize: 25
   absorbableSizeMultiplier: 0.75
   baseGrowthBonus: 0.1
   baseScale: {x: 1, y: 1, z: 1}

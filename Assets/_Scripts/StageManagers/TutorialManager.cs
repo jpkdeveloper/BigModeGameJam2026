@@ -53,7 +53,7 @@ public class TutorialManager : MonoBehaviour
     {
         if (spawnTimer > 0) spawnTimer -= Time.deltaTime;
 
-        if (spawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size * playerEntity.absorbableSizeMultiplier) < spawnIfLessThanNumConsumableEntitiesCount)
+        if (spawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size - playerEntity.absorbableSizeDifference) < spawnIfLessThanNumConsumableEntitiesCount)
         {
             EntitySpawner.Instance.RandomSpawn("prop",burstSpawnCount, 0.6f);
             spawnTimer = spawnCooldown;

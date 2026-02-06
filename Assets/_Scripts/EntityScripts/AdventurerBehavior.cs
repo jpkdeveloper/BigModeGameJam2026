@@ -84,7 +84,7 @@ public class AdventurerBehavior : MonoBehaviour
 
         randomMovementDirTimer += Time.deltaTime;
 
-        if (playerEntity != null && playerEntity.size * playerEntity.absorbableSizeMultiplier >= adventurerEntity.size) shouldFlee = true;
+        if (playerEntity != null && playerEntity.size - playerEntity.absorbableSizeDifference >= adventurerEntity.size) shouldFlee = true;
     }
 
     void FixedUpdate()

@@ -12,7 +12,7 @@ public class Entity : MonoBehaviour
     public float size;
     public float minSize = 1;
     public float maxSize = 10;
-    public float absorbableSizeMultiplier = 0.8f;
+    public float absorbableSizeDifference = 0.25f;
     public float baseGrowthBonus = 0.1f;
     [SerializeField] private Vector3 baseScale = Vector3.one;
     [SerializeField] private bool updateObjectScale = false;
@@ -66,7 +66,7 @@ public class Entity : MonoBehaviour
 
     public void Grow(float otherSize, float otherGrowthBonus)
     {
-        float multiplier = Mathf.Max(otherSize / (size * absorbableSizeMultiplier), 0.1f);
+        float multiplier = Mathf.Max(otherSize / (size - absorbableSizeDifference), 0.1f);
         size += otherGrowthBonus * multiplier;
         size = Mathf.Min(size, maxSize);
 
@@ -79,7 +79,7 @@ public class Entity : MonoBehaviour
     
     public bool CanAbsorb(float otherSize)
     {
-        return size * absorbableSizeMultiplier >= otherSize;
+        return size - absorbableSizeDifference >= otherSize;
     }
 
     public bool IsAboveMinSize()
