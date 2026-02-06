@@ -59,6 +59,11 @@ public class Spawner : MonoBehaviour
         return targetSize;
     }
 
+    public virtual void SetAdditionalValuesToSpawn(GameObject spawnedObj)
+    {
+
+    }
+
     public virtual void RandomSpawn(int count, float playerSize)
     {
         for (int i = 0; i < count; i++)
@@ -95,6 +100,8 @@ public class Spawner : MonoBehaviour
             spawnedObj.transform.position = spawnPoint;
             float randomYAngle = Random.Range(0, 360f);
             spawnedObj.transform.rotation = Quaternion.Euler(0, randomYAngle, 0);
+
+            SetAdditionalValuesToSpawn(spawnedObj);
 
             // Increment spawn counter
             if (currentSpawns.ContainsKey(spawnedEntity.entityName))

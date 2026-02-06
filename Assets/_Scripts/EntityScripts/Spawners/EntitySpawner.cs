@@ -81,6 +81,19 @@ public class EntitySpawner : MonoBehaviour
         return total;
     }
 
+    public int GetTotalEntitiesInScene(string spawner)
+    {
+        int total = 0;
+        foreach (Spawner sp in spawners)
+        {
+            if (sp.spawnerType.Equals(spawner))
+            {
+                total += sp.GetTotalEntitiesInScene();
+            }
+        }
+        return total;
+    }
+
     public int GetNumSmallerSpawnedObjects(float size)
     {
         int total = 0;

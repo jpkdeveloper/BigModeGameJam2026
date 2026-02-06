@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2aeb7af5aa26e874ebb7bd41900e0f31, type: 3}
+  m_Name: Poster1
+  m_EditorClassIdentifier: Assembly-CSharp::TextNode
+  text: Lost to a slime? Pathetic.
+  textDuration: 2
+  infiniteDuration: 0
+  incomingEffect: 0
+  textEffect: 0
+  outgoingEffect: 0
+  fadeInDuration: 2
+  fadeOutDuration: 2
+  sequentualAppearancePause: 0.05
+  shakeCurve: 1
+  shakeAngleMultiplier: 1
+  shakePause: 0.1
+  delayBeforeEffect: 0
+  textEffectDuration: 2
+  textSfxEventName: 
+  playTextSfx: 0

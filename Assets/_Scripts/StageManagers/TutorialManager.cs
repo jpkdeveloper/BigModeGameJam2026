@@ -1,4 +1,9 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -7,21 +12,28 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private int burstSpawnCount = 5;
     [SerializeField] private int initalSpawnCount = 20;
     [SerializeField] private GameObject player;
+    [SerializeField] private AdventurerBehavior enemy;
+    private Creature enemyCreature;
     private Entity playerEntity;
     private PlayerController playerController;
 
-    [Header("Triggers")]
     [SerializeField] private Trigger enemyTrigger;
+    [SerializeField] private PlayableDirector guildBoardPlayable;
+    [SerializeField] private GameObject guildBoard;
 
     private float spawnTimer = 0;
+
+    private bool finishedTutorial = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerEntity = player.GetComponent<Entity>();
         playerController = player.GetComponent<PlayerController>();
+        enemyCreature = enemy.GetComponent<Creature>();
 
         enemyTrigger.OnTrigger += StartEnemyMove;
+        enemyCreature.OnSlip += FinishedTutorial;
 
         EntitySpawner.Instance.RandomSpawn("prop", initalSpawnCount, 0.6f);
 
@@ -29,6 +41,11 @@ public class TutorialManager : MonoBehaviour
         playerEntity.maxSize = 3;
         // Disable player death for tutorial
         playerController.canDie = false;
+
+        // Enable player controls and fade from black screen
+        InputManager.Instance.EnablePlayerActionMap();
+
+        UIHelpers.Instance.EndBlackScreen(5, false);
     }
 
     // Update is called once per frame
@@ -45,6 +62,37 @@ public class TutorialManager : MonoBehaviour
 
     private void StartEnemyMove()
     {
-        // TODO: enable enemy to move
+        enemy.enableBehavior = true;
+    }
+
+    private void FinishedTutorial()
+    {
+        if (finishedTutorial) return;
+
+        finishedTutorial = true;
+
+        StartCoroutine(EndTutorial());
+    }
+
+    private IEnumerator EndTutorial()
+    {
+        enemy.enableBehavior = false;
+        yield return new WaitForSeconds(5);
+
+        yield return UIHelpers.Instance.StartBlackScreen(5);
+        InputManager.Instance.DisablePlayerActionMap();
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(true);
+
+        yield return UIHelpers.Instance.EndBlackScreen(5);
+        guildBoardPlayable.Play();
+
+        yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
+        yield return UIHelpers.Instance.StartBlackScreen(4);
+
+        yield return new WaitForSeconds(3);
+
+        SceneManager.LoadScene("Forest", LoadSceneMode.Single);
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 public class AdventurerBehavior : MonoBehaviour
 {
     public Transform target;
-    public bool enableChase = true;
+    public bool enableBehavior = true;
 
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Collider col;
@@ -93,7 +93,7 @@ public class AdventurerBehavior : MonoBehaviour
 
         anim.SetFloat("Speed", rb.linearVelocity.magnitude / rbMovementController.speed);
 
-        ChaseTarget();
+        DoBehavior();
     }
 
 
@@ -116,9 +116,9 @@ public class AdventurerBehavior : MonoBehaviour
         inRagDollState = isRagdoll;
     }
 
-    private void ChaseTarget()
+    private void DoBehavior()
     {
-        if (!enableChase || !isRecovered) return;
+        if (!enableBehavior || !isRecovered) return;
 
         float targetDist = target.GetComponent<Entity>().size + col.bounds.extents.z + attackRange;
 

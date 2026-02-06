@@ -1194,7 +1194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f15e303d002b4d469c578ead1ba158d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spin
-  spinSpeed: 5
+  spinSpeed: 6
 --- !u!1 &2076920690652889563
 GameObject:
   m_ObjectHideFlags: 0
@@ -2033,7 +2033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c4ebacc106121543a87bc4721ee8b9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Creature
-  knockOutDuration: {x: 5, y: 20}
+  knockOutDuration: {x: 20, y: 30}
   dazeFx: {fileID: 4068415817187071539}
 --- !u!114 &4953519268158852851
 MonoBehaviour:
@@ -2072,7 +2072,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdventurerBehavior
   target: {fileID: 0}
-  enableChase: 1
+  enableBehavior: 1
   rb: {fileID: 5524165307209174039}
   col: {fileID: 7759980783727733742}
   rbMovementController: {fileID: 4953519268158852851}
@@ -2092,7 +2092,7 @@ MonoBehaviour:
   attackRange: 1
   attackCooldown: 3
   ChangeDirectionCooldown: 8
-  startleRange: 8
+  startleRange: 10
 --- !u!114 &1970686292027235402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2780,7 +2780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f15e303d002b4d469c578ead1ba158d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spin
-  spinSpeed: 5
+  spinSpeed: 6
 --- !u!1 &5312253674236589255
 GameObject:
   m_ObjectHideFlags: 0

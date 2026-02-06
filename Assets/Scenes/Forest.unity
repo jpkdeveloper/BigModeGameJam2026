@@ -2242,7 +2242,7 @@ PrefabInstance:
       objectReference: {fileID: 33651529}
     - target: {fileID: 3944936274772643243, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5856,6 +5856,8 @@ GameObject:
   - component: {fileID: 1000214603}
   - component: {fileID: 1000214607}
   - component: {fileID: 1000214606}
+  - component: {fileID: 1000214609}
+  - component: {fileID: 1000214608}
   m_Layer: 0
   m_Name: NonPersistentGameManagers
   m_TagString: Untagged
@@ -5878,6 +5880,8 @@ MonoBehaviour:
   spawners:
   - {fileID: 1000214607}
   - {fileID: 1000214606}
+  - {fileID: 1000214609}
+  - {fileID: 1000214608}
 --- !u!4 &1000214604
 Transform:
   m_ObjectHideFlags: 0
@@ -5907,10 +5911,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ForestStageManager
   enableEntitySpawning: 1
   initialSpawnAmount: 50
-  spawnCooldown: 2
+  propSpawnCooldown: 5
   spawnIfLessThanNumConsumableEntitiesCount: 20
   burstSpawnCount: 5
   environmentSpawnAmount: 100
+  targetNumHostiles: 5
+  hostileSpawnCooldown: 30
+  hostileSpawnAmount: 1
   player: {fileID: 64600938}
   adventurerSize: 5
 --- !u!114 &1000214606
@@ -5956,6 +5963,52 @@ MonoBehaviour:
   - {fileID: 7755449976615102406, guid: b7464f3cae8377a4ea023b6d26c3689a, type: 3}
   maxSpawnCount: 64000000
   spawnChance: 01000000
+--- !u!114 &1000214608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000214602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f96f61c025ae24aa9da783623aeba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HostilesSpawner
+  spawnerType: hostiles
+  spawnableAreas:
+  - {fileID: 1182952012}
+  spawnableEntities:
+  - {fileID: 3660619112524695503, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
+  maxSpawnCount: 1e000000
+  spawnChance: 01000000
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  player: {fileID: 431971760}
+  minSpawnDistanceFromPlayer: 70
+--- !u!114 &1000214609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000214602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69151f01823e54e4ca10fbf18388613c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreatureSpawner
+  spawnerType: creature
+  spawnableAreas: []
+  spawnableEntities: []
+  maxSpawnCount: 
+  spawnChance: 
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  player: {fileID: 431971760}
+  minSpawnDistanceFromPlayer: 50
 --- !u!1 &1020845449
 GameObject:
   m_ObjectHideFlags: 0
@@ -13009,67 +13062,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1001 &2186600365279397423
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1678899235971533364, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 431971760}
-    - target: {fileID: 3660619112524695503, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_Name
-      value: Adventurer
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -23.046
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 12.92
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 15.252424
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
 --- !u!33 &2400769711881998018
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -13521,7 +13513,6 @@ SceneRoots:
   - {fileID: 431971758}
   - {fileID: 353084651}
   - {fileID: 1298206413}
-  - {fileID: 2186600365279397423}
   - {fileID: 126907956942504103}
   - {fileID: 701151427}
   - {fileID: 1922113553}
