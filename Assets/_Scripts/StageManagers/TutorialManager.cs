@@ -7,6 +7,7 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private int burstSpawnCount = 5;
     [SerializeField] private int initalSpawnCount = 20;
     [SerializeField] private GameObject player;
+    [SerializeField] private AdventurerBehavior enemy;
     private Entity playerEntity;
     private PlayerController playerController;
 
@@ -45,6 +46,6 @@ public class TutorialManager : MonoBehaviour
 
     private void StartEnemyMove()
     {
-        // TODO: enable enemy to move
+        enemy.enableBehavior = true;
     }
 }
