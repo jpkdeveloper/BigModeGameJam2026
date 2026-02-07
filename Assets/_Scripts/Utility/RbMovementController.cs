@@ -126,9 +126,16 @@ public class RbMovementController : MonoBehaviour
     public void Jump()
     {
         if (!groundCheck.isGrounded) return;
-        AudioManager.Instance.PlayOneShotAttached("event:/SFX/Jump", gameObject, volume: 0.6f);
+
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
         rb.AddForce(Vector3.up * jumpForce * rb.mass, ForceMode.Impulse);
+    }
+
+    public void JumpWithDirection(Vector3 dir)
+    {
+        if (!groundCheck.isGrounded) return;
+
+        rb.AddForce((Vector3.up * 3 + dir.normalized).normalized * jumpForce * rb.mass, ForceMode.Impulse);
     }
 
     public void ResetPosition(Vector3 pos)
