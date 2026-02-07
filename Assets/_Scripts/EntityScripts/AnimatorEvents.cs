@@ -51,4 +51,9 @@ public class AnimatorEvents : MonoBehaviour
     {
         DisableWeaponAction?.Invoke();
     }
+
+    public void PlayFootstepSound()
+    {
+        AudioManager.Instance.PlayOneShot("event:/SFX/adven_movement", transform.position, 2);
+    }
 }

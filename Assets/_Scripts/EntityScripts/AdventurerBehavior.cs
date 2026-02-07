@@ -116,6 +116,12 @@ public class AdventurerBehavior : MonoBehaviour
         }
 
         inRagDollState = isRagdoll;
+
+        if (isRagdoll)
+        {
+            // Audio
+            AudioManager.Instance.PlayOneShot("event:/SFX/adven_slip", transform.position);
+        }
     }
 
     private void DoBehavior()
@@ -201,6 +207,9 @@ public class AdventurerBehavior : MonoBehaviour
 
         isAttacking = true;
         anim.SetTrigger("Attack");
+
+        // Audio
+        AudioManager.Instance.PlayOneShot("event:/SFX/adven_swing", transform.position);
     }
 
     private void DoneAttack()
@@ -214,6 +223,9 @@ public class AdventurerBehavior : MonoBehaviour
 
         isStartled = true;
         anim.SetTrigger("Startled");
+
+        // Audio
+        AudioManager.Instance.PlayOneShot("event:/SFX/adven_spotted", transform.position, 10);
     }
 
     private void DoneStartled()
@@ -270,6 +282,9 @@ public class AdventurerBehavior : MonoBehaviour
 
         DoneAttack();
         DoneStartled();
+
+        // Audio
+        AudioManager.Instance.PlayOneShot("event:/SFX/adven_death", transform.position);
     }
 
     private void DisableAllColliders()
