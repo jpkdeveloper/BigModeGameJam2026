@@ -107,7 +107,8 @@ MonoBehaviour:
   minSize: 10
   maxSize: 12
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.3
+  baseGrowthBonus: 0.5
+  minGrowthBonus: 0.1
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 8160331151814604828}
   baseScale: {x: 1, y: 1, z: 1}

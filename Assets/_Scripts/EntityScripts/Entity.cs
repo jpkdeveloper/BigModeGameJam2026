@@ -14,6 +14,7 @@ public class Entity : MonoBehaviour
     public float maxSize = 10;
     public float absorbableSizeDifference = 0.25f;
     public float baseGrowthBonus = 0.1f;
+    public float minGrowthBonus = 0.05f;
     public float sizeToScaleMultiplier = 1;
     [SerializeField] private Transform objectPivot;
     [SerializeField] private Vector3 baseScale = Vector3.one;
@@ -78,7 +79,7 @@ public class Entity : MonoBehaviour
     public void Grow(float otherSize, float otherGrowthBonus)
     {
         float multiplier = Mathf.Max(otherSize / (size - absorbableSizeDifference), 0.1f);
-        size += otherGrowthBonus * multiplier;
+        size += Mathf.Max(minGrowthBonus, otherGrowthBonus * multiplier);
         size = Mathf.Min(size, maxSize);
 
         if (growBoingCoroutine != null)

@@ -31,7 +31,12 @@ public class FrogBehavior : MonoBehaviour
     {
         frogEntity.OnAbsorbed += Dead;
 
-        if (Random.Range(0, 2) == 0) glasses.SetActive(true); else glasses.SetActive(false);
+        if (Random.Range(0, 2) == 0)
+        {
+            glasses.SetActive(true);
+            frogEntity.baseGrowthBonus += 0.1f;
+        }
+        else glasses.SetActive(false);
         nextIdleActionTimer = Random.Range(5, 12);
     }
 
@@ -71,7 +76,6 @@ public class FrogBehavior : MonoBehaviour
         if (nextIdleActionTimer <= 0)
         {
             isInIdle = true;
-            anim.SetTrigger("PlayIdleAction");
             nextIdleActionTimer = Random.Range(8, 12);
             inIdleActionTimer = Random.Range(1, 4);
         }

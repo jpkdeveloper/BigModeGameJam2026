@@ -142,8 +142,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 1.3
+  m_Radius: 0.55
+  m_Height: 1.35
   m_Direction: 1
   m_Center: {x: 0, y: 0.65, z: 0}
 --- !u!54 &2059136178139619821
@@ -191,7 +191,8 @@ MonoBehaviour:
   minSize: 1
   maxSize: 2
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.3
+  baseGrowthBonus: 0.4
+  minGrowthBonus: 0.2
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 735989888565869014}
   baseScale: {x: 1, y: 1, z: 1}
@@ -384,15 +385,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b7f6c3a60fdfe394c95f472f04163bfe, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b7f6c3a60fdfe394c95f472f04163bfe, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b7f6c3a60fdfe394c95f472f04163bfe, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b7f6c3a60fdfe394c95f472f04163bfe, type: 3}
       propertyPath: m_LocalPosition.x

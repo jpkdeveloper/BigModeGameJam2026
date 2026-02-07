@@ -422,7 +422,8 @@ MonoBehaviour:
   minSize: 3
   maxSize: 4
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.3
+  baseGrowthBonus: 0.5
+  minGrowthBonus: 0.2
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 5576091002799039111}
   baseScale: {x: 1, y: 1, z: 1}
@@ -435,6 +436,8 @@ MonoBehaviour:
   - {fileID: 5037306651747449737}
   - {fileID: 4253691678621226141}
   - {fileID: 2071600562711597696}
+  mainModel: {fileID: 0}
+  dissolveModel: {fileID: 0}
   boingDuration: 0.25
   boingSizeAddition: 0.2
 --- !u!114 &837712629461483384
@@ -500,6 +503,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   ChangeDirectionCooldown: 5
+  inIdleDuration: 2.2
   isInIdle: 0
 --- !u!1 &1485592697603349290
 GameObject:

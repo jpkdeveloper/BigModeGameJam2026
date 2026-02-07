@@ -213,7 +213,8 @@ MonoBehaviour:
   minSize: 12
   maxSize: 15
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.3
+  baseGrowthBonus: 0.5
+  minGrowthBonus: 0.1
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 7253700489110705915}
   baseScale: {x: 1, y: 1, z: 1}
@@ -223,5 +224,7 @@ MonoBehaviour:
   destroyCountdown: 2
   dissolveFX:
   - {fileID: 7488614375131292612}
+  mainModel: {fileID: 0}
+  dissolveModel: {fileID: 0}
   boingDuration: 0.25
   boingSizeAddition: 0.2

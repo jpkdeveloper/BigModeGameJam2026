@@ -76,6 +76,7 @@ public class ForestStageManager : MonoBehaviour
 
         if (propSpawnTimer > 0) propSpawnTimer -= Time.deltaTime;
         if (hostileSpawnTimer > 0) hostileSpawnTimer -= Time.deltaTime;
+        if (creatureSpawnTimer > 0) creatureSpawnTimer -= Time.deltaTime;
 
         if (enableEntitySpawning && propSpawnTimer <= 0 && EntitySpawner.Instance.GetNumSmallerSpawnedObjects(playerEntity.size - playerEntity.absorbableSizeDifference) < spawnIfLessThanNumConsumableEntitiesCount)
         {
@@ -90,7 +91,7 @@ public class ForestStageManager : MonoBehaviour
             hostileSpawnTimer = hostileSpawnCooldown;
         }
 
-        if (enableEntitySpawning && creatureSpawnTimer <= 0 && EntitySpawner.Instance.GetTotalEntitiesInScene("creatures") < targetNumCreatures)
+        if (enableEntitySpawning && creatureSpawnTimer <= 0 && EntitySpawner.Instance.GetTotalEntitiesInScene("creature") < targetNumCreatures)
         {
             Debug.Log("Spawning creatures");
             EntitySpawner.Instance.RandomSpawn("creature", creatureSpawnAmount, playerEntity.size);
@@ -161,11 +162,12 @@ public class ForestStageManager : MonoBehaviour
         InputManager.Instance.EnablePlayerActionMap();
         UIHelpers.Instance.EndBlackScreen(5);
 
-        // TODO: Other parameters adjustments for stage 1.5
+        // Parameters adjustments for stage 1.5
         targetNumHostiles = 30;
-        hostileSpawnCooldown = 5;
+        hostileSpawnCooldown = 2;
         hostileSpawnAmount = 2;
         hostileSpawnTimer = 0;
+        playerController.alwaysEnableTrail = true;
     }
 
     private IEnumerator StartNextStage()

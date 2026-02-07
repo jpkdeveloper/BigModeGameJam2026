@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public bool canDie = true;
     public bool canTakeDamage = true;
     public bool ateAdventurer = false;
+    public bool alwaysEnableTrail = false;
 
     [Header("Player Components")]
     [SerializeField] private RbMovementController movementController;
@@ -48,10 +49,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!IsAlive) return;
 
-        if (InputManager.Instance.GetTrailInput() && slimeEntity.IsAboveMinSize())
+        if (alwaysEnableTrail || (InputManager.Instance.GetTrailInput() && slimeEntity.IsAboveMinSize()))
         {
             movementController.speed = trailMoveSpeed + slimeEntity.size;
-            movementController.acceleration = trailMoveAccel;
+            movementController.acceleration = trailMoveAccel + slimeEntity.size / 2f;
             if (consumeSizeForTrail) slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
             if (!trailObj.activeSelf && movementController.IsGrounded())
             {
@@ -63,7 +64,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             movementController.speed = moveSpeed + slimeEntity.size / 2f;
-            movementController.acceleration = moveAccel;
+            movementController.acceleration = moveAccel + slimeEntity.size;
             if (trailObj.activeSelf)
             {
                 trailObj.SetActive(false);

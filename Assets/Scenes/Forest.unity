@@ -6784,9 +6784,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForestStageManager
   enableEntitySpawning: 1
-  initialSpawnAmount: 50
-  propSpawnCooldown: 5
-  spawnIfLessThanNumConsumableEntitiesCount: 50
+  initialSpawnAmount: 100
+  propSpawnCooldown: 2
+  spawnIfLessThanNumConsumableEntitiesCount: 75
   burstSpawnCount: 5
   environmentSpawnAmount: 150
   targetNumHostiles: 5
@@ -6795,7 +6795,7 @@ MonoBehaviour:
   numEnvLeftForNextStage: 30
   targetNumCreatures: 30
   creatureSpawnCooldown: 5
-  creatureSpawnAmount: 5
+  creatureSpawnAmount: 3
   player: {fileID: 64600938}
   adventurerSize: 5
   guildBoardPlayable: {fileID: 470418371}

@@ -103,10 +103,11 @@ MonoBehaviour:
   entityName: stump
   spawner: 
   size: 1
-  minSize: 1
-  maxSize: 2
+  minSize: 2
+  maxSize: 4
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.1
+  baseGrowthBonus: 0.3
+  minGrowthBonus: 0.1
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 1170561838544183948}
   baseScale: {x: 1, y: 1, z: 1}

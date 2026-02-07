@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6016699213395789908}
-  - component: {fileID: 7888842336843432722}
+  - component: {fileID: 6098382493223012781}
   - component: {fileID: 6317969612405070826}
   - component: {fileID: 5385866706326388333}
   m_Layer: 0
@@ -35,8 +35,8 @@ Transform:
   - {fileID: 4653912371145426509}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &7888842336843432722
-SphereCollider:
+--- !u!65 &6098382493223012781
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -54,8 +54,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0.37, z: 0}
+  m_Size: {x: 1.1317558, y: 1.0500674, z: 1}
+  m_Center: {x: -0.018445969, y: 0.41767287, z: 0}
 --- !u!54 &6317969612405070826
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -99,14 +99,15 @@ MonoBehaviour:
   spawner: 
   size: 0.5
   minSize: 0.5
-  maxSize: 1.5
+  maxSize: 3
   absorbableSizeDifference: 0.25
   baseGrowthBonus: 0.1
+  minGrowthBonus: 0.05
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 560736772381105201}
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 0
-  col: {fileID: 7888842336843432722}
+  col: {fileID: 6098382493223012781}
   rb: {fileID: 0}
   destroyCountdown: 2
   dissolveFX:

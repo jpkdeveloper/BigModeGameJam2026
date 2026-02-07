@@ -60,7 +60,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2304566004496733388}
@@ -245,7 +245,8 @@ MonoBehaviour:
   minSize: 2
   maxSize: 4
   absorbableSizeDifference: 0.25
-  baseGrowthBonus: 0.2
+  baseGrowthBonus: 0.3
+  minGrowthBonus: 0.1
   sizeToScaleMultiplier: 1
   objectPivot: {fileID: 8508717802003111826}
   baseScale: {x: 1, y: 1, z: 1}
@@ -287,7 +288,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8508717802003111826}

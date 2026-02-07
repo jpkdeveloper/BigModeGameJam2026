@@ -30,7 +30,12 @@ public class BoarBehavior : MonoBehaviour
     {
         boarEntity.OnAbsorbed += Dead;
 
-        if (Random.Range(0, 2) == 0) glasses.SetActive(true); else glasses.SetActive(false);
+        if (Random.Range(0, 2) == 0)
+        {
+            glasses.SetActive(true);
+            boarEntity.baseGrowthBonus += 0.1f;
+        }
+        else glasses.SetActive(false);
         nextIdleActionTimer = Random.Range(5, 12);
     }
 
