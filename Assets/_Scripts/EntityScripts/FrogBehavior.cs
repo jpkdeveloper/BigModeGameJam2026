@@ -111,6 +111,9 @@ public class FrogBehavior : MonoBehaviour
             rbMovementController.JumpWithDirection(randomMovementDir);
             anim.SetTrigger("Hop");
             isJumping = true;
+
+            // Audio
+            AudioManager.Instance.PlayOneShot("event:/SFX/frog_jump", transform.position);
         }
     }
 
@@ -127,6 +130,8 @@ public class FrogBehavior : MonoBehaviour
         rb.isKinematic = true;
         anim.enabled = false;
 
+        // Audio
+        AudioManager.Instance.PlayOneShot("event:/SFX/frog_death", transform.position);
         AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, frogInstanceId);
     }
 }

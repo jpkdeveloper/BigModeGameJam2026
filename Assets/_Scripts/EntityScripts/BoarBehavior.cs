@@ -115,6 +115,8 @@ public class BoarBehavior : MonoBehaviour
         rb.isKinematic = true;
         anim.enabled = false;
 
+        // Audio
+        AudioManager.Instance.PlayOneShot("event:/SFX/boar_death", transform.position);
         AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, boarInstanceId);
     }
 }
