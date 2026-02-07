@@ -6518,7 +6518,7 @@ MonoBehaviour:
   propSpawnCooldown: 5
   spawnIfLessThanNumConsumableEntitiesCount: 20
   burstSpawnCount: 5
-  environmentSpawnAmount: 100
+  environmentSpawnAmount: 150
   targetNumHostiles: 5
   hostileSpawnCooldown: 30
   hostileSpawnAmount: 1
@@ -6545,15 +6545,15 @@ MonoBehaviour:
   spawnableAreas:
   - {fileID: 1182952012}
   spawnableEntities:
-  - {fileID: 870299846742797275, guid: 0ec50a9a81791bd4697834aeecd6e5f0, type: 3}
-  - {fileID: 6727163331064765678, guid: 5a5ccaadbb2a7454eaf866c2138f691e, type: 3}
-  - {fileID: 446723968159853917, guid: fc889579f9879804fac83089ff988de4, type: 3}
-  - {fileID: 8514786046281156427, guid: 9b69fd49dedb5fc4b8e3820c4c4e5c1f, type: 3}
-  - {fileID: 7857517546018068671, guid: dba12ea78ab277d4a80ce8d2688ae11f, type: 3}
-  - {fileID: 2914927633556474806, guid: b900e164d138eed4daec819103825a80, type: 3}
-  - {fileID: 6909619511516925684, guid: 5675f975e860ab246afe6d4821ac011e, type: 3}
-  maxSpawnCount: 14000000140000001400000014000000140000001400000014000000
-  spawnChance: 03000000010000000100000001000000010000000100000001000000
+  - {fileID: 7809615603655895072, guid: 847dc2bf141e50545bba4b9562419d67, type: 3}
+  - {fileID: 2626751055560104737, guid: 744f4ab173295434290ff9561f23b94f, type: 3}
+  - {fileID: 5553992059901909901, guid: 0979ea10f8c5c3d419ca20ade14bffcc, type: 3}
+  - {fileID: 1554292847415391411, guid: 7d28530e8f389a14bbfe1202cd47a890, type: 3}
+  - {fileID: 6998523565295084157, guid: 28f669d2b6302a847a2e1ef7f34f1041, type: 3}
+  - {fileID: 3003441765234225897, guid: cf811f9e9b2b15b47be290f6b73a37d2, type: 3}
+  - {fileID: 5558347766634520937, guid: 2c035fdf9fda6b443ab2a162b2dc2358, type: 3}
+  maxSpawnCount: 1e000000140000001400000014000000140000000a00000064000000
+  spawnChance: 03000000010000000100000002000000030000000100000005000000
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
