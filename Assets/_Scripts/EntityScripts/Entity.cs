@@ -126,7 +126,7 @@ public class Entity : MonoBehaviour
 
     private IEnumerator GrowBoing()
     {
-        float boingSize = size + boingSizeAddition;
+        float boingSize = size + Mathf.Lerp(boingSizeAddition, 0.5f, size / 10);
 
         float timer = 0;
         while (timer < boingDuration)
