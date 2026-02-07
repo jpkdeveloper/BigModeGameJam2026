@@ -25,6 +25,8 @@ public class BoarBehavior : MonoBehaviour
     private float nextIdleActionTimer = 0;
     private float inIdleActionTimer = 0;
 
+    private string boarInstanceId = "boar" + System.Guid.NewGuid();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,6 +39,9 @@ public class BoarBehavior : MonoBehaviour
         }
         else glasses.SetActive(false);
         nextIdleActionTimer = Random.Range(5, 12);
+
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/AMB/boar_amb", 10, boarInstanceId);
+        AudioManager.Instance.AttachEventToObject(AudioManager.AudioType.SFX, boarInstanceId, gameObject);
     }
 
     // Update is called once per frame
@@ -109,5 +114,7 @@ public class BoarBehavior : MonoBehaviour
         isDead = true;
         rb.isKinematic = true;
         anim.enabled = false;
+
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, boarInstanceId);
     }
 }

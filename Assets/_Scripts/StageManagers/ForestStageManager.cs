@@ -115,6 +115,9 @@ public class ForestStageManager : MonoBehaviour
             StartCoroutine(StartNextStage());
             stageOver = true;
         }
+
+        // Audio params
+        AudioManager.Instance.SetEventParameter(AudioManager.AudioType.MUSIC, "main_music", "size", Mathf.Min((playerEntity.size - playerEntity.minSize) / 1, 2));
     }
 
     public bool CheckPlayerCanEatAdventurer()
@@ -138,6 +141,11 @@ public class ForestStageManager : MonoBehaviour
     private IEnumerator StartMidStage()
     {
         ResetShadows();
+
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0.3f);
+
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
         InputManager.Instance.DisablePlayerActionMap();
@@ -160,6 +168,11 @@ public class ForestStageManager : MonoBehaviour
 
         guildBoard.SetActive(false);
         InputManager.Instance.EnablePlayerActionMap();
+
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 1);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 1);
+
         UIHelpers.Instance.EndBlackScreen(5);
 
         // Parameters adjustments for stage 1.5
@@ -173,6 +186,11 @@ public class ForestStageManager : MonoBehaviour
     private IEnumerator StartNextStage()
     {
         ResetShadows();
+
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0.3f);
+
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
         InputManager.Instance.DisablePlayerActionMap();
@@ -193,12 +211,20 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
 
+        // Stop Audio
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
+
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
 
     private IEnumerator PlayerDied()
     {
         ResetShadows();
+
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0.3f);
+
         InputManager.Instance.DisablePlayerActionMap();
 
         yield return UIHelpers.Instance.StartBlackScreen(5);
@@ -218,6 +244,9 @@ public class ForestStageManager : MonoBehaviour
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
         yield return new WaitForSeconds(3);
+
+        // Stop Audio
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }

@@ -50,6 +50,9 @@ public class TutorialManager : MonoBehaviour
         InputManager.Instance.EnablePlayerActionMap();
 
         UIHelpers.Instance.EndBlackScreen(5, false);
+
+        // Audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.MUSIC, "event:/MUS/music", 1, "main_music");
     }
 
     // Update is called once per frame
@@ -62,6 +65,9 @@ public class TutorialManager : MonoBehaviour
             EntitySpawner.Instance.RandomSpawn("prop",burstSpawnCount, 0.6f);
             spawnTimer = spawnCooldown;
         }
+
+        // Audio params
+        AudioManager.Instance.SetEventParameter(AudioManager.AudioType.MUSIC, "main_music", "size", Mathf.Min((playerEntity.size - playerEntity.minSize) / 1, 2));
     }
 
     private void StartEnemyMove()
@@ -80,6 +86,10 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator EndTutorial()
     {
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 5, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 5, -1, 0.3f);
+
         enemy.enableBehavior = false;
         yield return new WaitForSeconds(5);
 
@@ -93,6 +103,11 @@ public class TutorialManager : MonoBehaviour
         guildBoardPlayable.Play();
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
+
+        // Fade Audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 1);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 1);
+
         yield return UIHelpers.Instance.StartBlackScreen(4);
 
         SceneManager.LoadScene("Forest", LoadSceneMode.Single);

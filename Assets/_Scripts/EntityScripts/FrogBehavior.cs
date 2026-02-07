@@ -26,6 +26,8 @@ public class FrogBehavior : MonoBehaviour
     private bool isFalling = false;
     private float timerTillNextJump = 0;
 
+    private string frogInstanceId = "frog" + System.Guid.NewGuid();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,6 +40,9 @@ public class FrogBehavior : MonoBehaviour
         }
         else glasses.SetActive(false);
         nextIdleActionTimer = Random.Range(5, 12);
+
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/AMB/frog_amb", 1, frogInstanceId);
+        AudioManager.Instance.AttachEventToObject(AudioManager.AudioType.SFX, frogInstanceId, gameObject);
     }
 
     // Update is called once per frame
@@ -121,5 +126,7 @@ public class FrogBehavior : MonoBehaviour
         isDead = true;
         rb.isKinematic = true;
         anim.enabled = false;
+
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, frogInstanceId);
     }
 }

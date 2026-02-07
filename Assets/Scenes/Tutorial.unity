@@ -709,6 +709,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -6.6557846
       objectReference: {fileID: 0}
+    - target: {fileID: 5119211643378737654, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: attenuationObject
+      value: 
+      objectReference: {fileID: 64600938}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

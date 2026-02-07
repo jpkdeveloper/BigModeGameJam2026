@@ -34,7 +34,11 @@ public class MainMenuManager : MonoBehaviour
 
         StartCoroutine(StartMenu());
 
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.AMBIENCE, "event:/AMB/amb_nature");
+        // Stop all previous audio
+        AudioManager.Instance.StopAllEvents(new List<AudioManager.AudioType> { AudioManager.AudioType.AMBIENCE, AudioManager.AudioType.MUSIC, AudioManager.AudioType.SFX });
+
+        // Start amb
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.AMBIENCE, "event:/AMB/amb_nature", 1, "nature");
     }
 
     private void QuitGame()
