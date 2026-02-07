@@ -6523,6 +6523,9 @@ MonoBehaviour:
   hostileSpawnCooldown: 30
   hostileSpawnAmount: 1
   numEnvLeftForNextStage: 10
+  targetNumCreatures: 20
+  creatureSpawnCooldown: 5
+  creatureSpawnAmount: 5
   player: {fileID: 64600938}
   adventurerSize: 5
   guildBoardPlayable: {fileID: 470418371}
