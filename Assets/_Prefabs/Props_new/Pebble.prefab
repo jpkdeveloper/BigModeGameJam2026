@@ -42,7 +42,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1409373044949133507}
-  m_Material: {fileID: 13400000, guid: 5504486ff6241dd4dad61a84011413ad, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -109,7 +109,10 @@ MonoBehaviour:
   col: {fileID: 7888842336843432722}
   rb: {fileID: 0}
   destroyCountdown: 2
-  dissolveFX: []
+  dissolveFX:
+  - {fileID: 6528849440449447094}
+  mainModel: {fileID: 0}
+  dissolveModel: {fileID: 0}
   boingDuration: 0.25
   boingSizeAddition: 0.2
 --- !u!1 &7405537078007076101
@@ -123,6 +126,7 @@ GameObject:
   - component: {fileID: 4653912371145426509}
   - component: {fileID: 3018461700533662312}
   - component: {fileID: 7218627425910869123}
+  - component: {fileID: 6528849440449447094}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -179,7 +183,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d54fb96cb7d73e14294a400778057ff6, type: 2}
+  - {fileID: 2100000, guid: 4954f9903393b5e49af1fcc9ad006212, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -203,6 +207,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6528849440449447094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7405537078007076101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 2
 --- !u!1 &7732602890247154479
 GameObject:
   m_ObjectHideFlags: 0

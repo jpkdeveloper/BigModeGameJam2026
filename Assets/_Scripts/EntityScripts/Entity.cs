@@ -23,6 +23,9 @@ public class Entity : MonoBehaviour
     [SerializeField] private float destroyCountdown = 2;
     [SerializeField] private List<DissolveProp> dissolveFX;
 
+    [SerializeField] private GameObject mainModel;
+    [SerializeField] private GameObject dissolveModel;
+
     [Header("Grow Boing Attributes")]
     [SerializeField] private float boingDuration = 0.25f;
     [SerializeField] private float boingSizeAddition = 0.2f;
@@ -107,6 +110,11 @@ public class Entity : MonoBehaviour
 
     private IEnumerator CountdownToDestroy(GameObject obj)
     {
+        if (dissolveModel != null)
+        {
+            mainModel.SetActive(false);
+            dissolveModel.SetActive(true);
+        }
         foreach (DissolveProp dissolve in dissolveFX)
         {
             dissolve.Dissolve = true;

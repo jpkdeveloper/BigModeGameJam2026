@@ -6522,7 +6522,7 @@ MonoBehaviour:
   targetNumHostiles: 5
   hostileSpawnCooldown: 30
   hostileSpawnAmount: 1
-  numEnvLeftForNextStage: 10
+  numEnvLeftForNextStage: 25
   targetNumCreatures: 20
   creatureSpawnCooldown: 5
   creatureSpawnAmount: 5
@@ -6577,8 +6577,10 @@ MonoBehaviour:
   - {fileID: 1182952012}
   spawnableEntities:
   - {fileID: 7755449976615102406, guid: b7464f3cae8377a4ea023b6d26c3689a, type: 3}
-  maxSpawnCount: 64000000
-  spawnChance: 01000000
+  - {fileID: 7043115437798930524, guid: 158b690a3629b624bbe803c125439beb, type: 3}
+  - {fileID: 1409373044949133507, guid: b1cd5d4f4e900e241b36f78a395bda12, type: 3}
+  maxSpawnCount: 640000000500000064000000
+  spawnChance: 0a000000010000000a000000
 --- !u!114 &1000214608
 MonoBehaviour:
   m_ObjectHideFlags: 0

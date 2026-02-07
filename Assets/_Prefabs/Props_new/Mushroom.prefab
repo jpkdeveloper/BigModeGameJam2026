@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1401148099672446261}
   - component: {fileID: 8274665081225757492}
   - component: {fileID: 9052763019277949884}
+  - component: {fileID: 3314669827912083908}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -67,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c522ec7c62be0c145bc320ad11705a67, type: 2}
+  - {fileID: 2100000, guid: df323da5107420241bbae36580541ddb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -91,6 +92,20 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3314669827912083908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2292723721169108263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac016295befd724a86cdb086cbb84a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DissolveProp
+  Dissolve: 0
+  dissolveDuration: 2
 --- !u!1 &4751818431564734790
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,6 +220,9 @@ MonoBehaviour:
   col: {fileID: 6294096229384925639}
   rb: {fileID: 0}
   destroyCountdown: 2
-  dissolveFX: []
+  dissolveFX:
+  - {fileID: 3314669827912083908}
+  mainModel: {fileID: 0}
+  dissolveModel: {fileID: 0}
   boingDuration: 0.25
   boingSizeAddition: 0.2
