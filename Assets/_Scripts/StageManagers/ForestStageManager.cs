@@ -31,8 +31,13 @@ public class ForestStageManager : MonoBehaviour
     [Header("Cutscenes")]
     [SerializeField] private PlayableDirector guildBoardPlayable;
     [SerializeField] private GameObject guildBoard;
+    [SerializeField] private PlayDialogueTrigger dialogue;
     [SerializeField] private GameObject poster2;
     [SerializeField] private GameObject poster3;
+    [SerializeField] private GameObject deathPoster;
+    [SerializeField] private TextSequence poster2Seq;
+    [SerializeField] private TextSequence poster3Seq;
+    [SerializeField] private TextSequence emptySeq;
 
     private Entity playerEntity;
     private PlayerController playerController;
@@ -51,6 +56,8 @@ public class ForestStageManager : MonoBehaviour
         playerController = player.GetComponent<PlayerController>();
 
         Cursor.lockState = CursorLockMode.Locked;
+
+        playerController.OnDeath += () => { StartCoroutine(PlayerDied()); };
 
         // Initial spawning
         EntitySpawner.Instance.RandomSpawn("prop", initialSpawnAmount, playerEntity.size);
@@ -135,6 +142,8 @@ public class ForestStageManager : MonoBehaviour
         guildBoard.SetActive(true);
         poster2.SetActive(true);
         poster3.SetActive(false);
+        deathPoster.SetActive(false);
+        dialogue.textSequence = poster2Seq;
 
         yield return UIHelpers.Instance.EndBlackScreen(5);
         guildBoardPlayable.Play();
@@ -166,6 +175,8 @@ public class ForestStageManager : MonoBehaviour
         guildBoard.SetActive(true);
         poster2.SetActive(false);
         poster3.SetActive(true);
+        deathPoster.SetActive(false);
+        dialogue.textSequence = poster3Seq;
 
         yield return UIHelpers.Instance.EndBlackScreen(5);
         guildBoardPlayable.Play();
@@ -180,6 +191,31 @@ public class ForestStageManager : MonoBehaviour
         UIHelpers.Instance.EndBlackScreen(5);
 
         yield return new WaitForSeconds(2);
+
+        SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+    }
+
+    private IEnumerator PlayerDied()
+    {
+        InputManager.Instance.DisablePlayerActionMap();
+
+        yield return UIHelpers.Instance.StartBlackScreen(5);
+
+        yield return new WaitForSeconds(3);
+
+        guildBoard.SetActive(true);
+        poster2.SetActive(false);
+        poster3.SetActive(false);
+        deathPoster.SetActive(true);
+        dialogue.textSequence = emptySeq;
+
+        yield return UIHelpers.Instance.EndBlackScreen(5);
+        guildBoardPlayable.Play();
+
+        yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
+        yield return UIHelpers.Instance.StartBlackScreen(5);
+
+        yield return new WaitForSeconds(3);
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }

@@ -634,8 +634,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 431971759}
     - target: {fileID: 1189738062389304692, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -22.89157
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189738062389304692, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.503529
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189738062389304692, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.6557846
       objectReference: {fileID: 0}
     - target: {fileID: 3447088100268801376, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_Name
@@ -690,14 +698,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4190030359789741348, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -22.89157
+      objectReference: {fileID: 0}
+    - target: {fileID: 4190030359789741348, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.503529
+      objectReference: {fileID: 0}
+    - target: {fileID: 4190030359789741348, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.6557846
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+--- !u!1 &53795541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6240219755975389770, guid: 7a3bca95255c9214d8da78452329319e, type: 3}
+  m_PrefabInstance: {fileID: 53795540}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &54699858
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +1554,10 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 33651529}
+    - target: {fileID: 1917223010568622582, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
+      propertyPath: speedLines
+      value: 
+      objectReference: {fileID: 53795541}
     - target: {fileID: 8617233121740051470, guid: 9274121c26f4efd4fac1068f6e49c740, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.4
@@ -5365,6 +5390,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2009435783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2009435785}
+  - component: {fileID: 2009435784}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2009435784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009435783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: ab09877e2e707104187f6f83e2f62510, type: 2}
+--- !u!4 &2009435785
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2009435783}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 428.53094, y: 166.62157, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2014439650
 GameObject:
   m_ObjectHideFlags: 0
@@ -6335,3 +6409,4 @@ SceneRoots:
   - {fileID: 353084651}
   - {fileID: 1107603143}
   - {fileID: 2008392522}
+  - {fileID: 2009435785}

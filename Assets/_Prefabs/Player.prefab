@@ -287,8 +287,10 @@ MonoBehaviour:
   slimeCenter: {fileID: 4302985960192166182}
   constantBoing: {fileID: 6630985462094903805}
   sunglasses: {fileID: 5618303825179431667}
+  model: {fileID: 8139840477828734865}
   cam: {fileID: 0}
   hitFX: {fileID: 52936732393054627, guid: e1ee7d34126abbb40b9f88b34233ae74, type: 3}
+  deathFX: {fileID: 52936732393054627, guid: 3c80796f9955c7644a540f7788606b3b, type: 3}
   moveSpeed: 5
   trailMoveSpeed: 15
   moveAccel: 30
@@ -323,6 +325,8 @@ MonoBehaviour:
   destroyCountdown: 2
   dissolveFX:
   - {fileID: 0}
+  mainModel: {fileID: 0}
+  dissolveModel: {fileID: 0}
   boingDuration: 0.15
   boingSizeAddition: 0.2
 --- !u!1 &1660745035744871136
@@ -611,6 +615,11 @@ PrefabInstance:
 --- !u!4 &508203310386795957 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2932857168369999590, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+  m_PrefabInstance: {fileID: 3440216000105974611}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8139840477828734865 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6865913485834671298, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
   m_PrefabInstance: {fileID: 3440216000105974611}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8916376730279839019 stripped
