@@ -82,7 +82,7 @@ Material:
     - _ZWriteControl: 0
     m_Colors:
     - _BottomColor: {r: 0.31, g: 0.58, b: 0.04, a: 0}
-    - _TopColor: {r: 0.71128154, g: 0.9547169, b: 0, a: 0}
+    - _TopColor: {r: 0.60952723, g: 0.9529412, b: 0, a: 0}
     - _WindDirection: {r: 1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
