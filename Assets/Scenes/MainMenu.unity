@@ -315,7 +315,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Title Placeholder
+  m_text: Little Slime
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
   m_sharedMaterial: {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
@@ -348,7 +348,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -381,7 +381,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 232.13705, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -882,10 +882,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.34943432, g: 1, b: 0.25943398, a: 1}
-    m_HighlightedColor: {r: 0.31057954, g: 0.8679245, b: 0.23335704, a: 1}
-    m_PressedColor: {r: 0.23362406, g: 0.7075472, b: 0.1702118, a: 1}
-    m_SelectedColor: {r: 0.23529413, g: 0.7058824, b: 0.16862746, a: 1}
+    m_NormalColor: {r: 0.2716368, g: 0.8584906, b: 0.19032574, a: 1}
+    m_HighlightedColor: {r: 0.20147419, g: 0.6792453, b: 0.13777146, a: 1}
+    m_PressedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
+    m_SelectedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -958,7 +958,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1159,10 +1159,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.34943432, g: 1, b: 0.25943398, a: 1}
-    m_HighlightedColor: {r: 0.31057954, g: 0.8679245, b: 0.23335704, a: 1}
-    m_PressedColor: {r: 0.23362406, g: 0.7075472, b: 0.1702118, a: 1}
-    m_SelectedColor: {r: 0.23529413, g: 0.7058824, b: 0.16862746, a: 1}
+    m_NormalColor: {r: 0.2716368, g: 0.8584906, b: 0.19032574, a: 1}
+    m_HighlightedColor: {r: 0.20147419, g: 0.6792453, b: 0.13777146, a: 1}
+    m_PressedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
+    m_SelectedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1237,7 +1237,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1322,9 +1322,9 @@ MonoBehaviour:
   - {fileID: 744315593}
   - {fileID: 249085447}
   colorsToFade:
-  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
-  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
-  - {r: 0.3529412, g: 1, b: 0.25882354, a: 1}
+  - {r: 0.2, g: 0.6784314, b: 0.13725491, a: 1}
+  - {r: 0.27058825, g: 0.85882354, b: 0.19215687, a: 1}
+  - {r: 0.27058825, g: 0.85882354, b: 0.19215687, a: 1}
   - {r: 0.16470589, g: 0.7254902, b: 0.14901961, a: 1}
   panelsToHideInBeginning:
   - {fileID: 326647167}
@@ -2066,10 +2066,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.34943432, g: 1, b: 0.25943398, a: 1}
-    m_HighlightedColor: {r: 0.31057954, g: 0.8679245, b: 0.23335704, a: 1}
-    m_PressedColor: {r: 0.23362406, g: 0.7075472, b: 0.1702118, a: 1}
-    m_SelectedColor: {r: 0.23529413, g: 0.7058824, b: 0.16862746, a: 1}
+    m_NormalColor: {r: 0.2716368, g: 0.8584906, b: 0.19032574, a: 1}
+    m_HighlightedColor: {r: 0.20147419, g: 0.6792453, b: 0.13777146, a: 1}
+    m_PressedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
+    m_SelectedColor: {r: 0.18039216, g: 0.5647059, b: 0.1254902, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2142,7 +2142,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535

@@ -438,8 +438,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: <color=red>[Shift]</color> to leave a slick trail
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
-  m_sharedMaterial: {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
+  m_sharedMaterial: {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -536,7 +536,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  - {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1200,8 +1200,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: <color=red>[WASD]</color> to move.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
-  m_sharedMaterial: {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
+  m_sharedMaterial: {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1298,7 +1298,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  - {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4859,8 +4859,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Walk over smaller items to eat them.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
-  m_sharedMaterial: {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
+  m_sharedMaterial: {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4957,7 +4957,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  - {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
