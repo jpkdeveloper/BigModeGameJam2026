@@ -26,7 +26,6 @@ public class SlimeHit : MonoBehaviour
 
     public void Play(float particleSize)
     {
-        hitVFX.SetFloat("DecalSizeMultiplier", particleSize);
         hitVFX.SetFloat("SlimeSizeMultiplier", particleSize);
 
         hitVFX.SendEvent("OnPlay");

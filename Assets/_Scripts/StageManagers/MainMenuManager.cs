@@ -47,6 +47,9 @@ public class MainMenuManager : MonoBehaviour
 
     private IEnumerator StartMenu()
     {
+        yield return UIHelpers.Instance.StartBlackScreen(0);
+        UIHelpers.Instance.EndBlackScreen(5);
+
         cutscene.SetActive(true);
         foreach (GameObject obj in panelsToHideInBeginning)
         {

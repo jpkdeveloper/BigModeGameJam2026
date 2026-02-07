@@ -1,5 +1,6 @@
 using BoingKit;
 using System;
+using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -18,10 +19,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform slimeCenter;
     [SerializeField] private BoingEffector constantBoing;
     [SerializeField] private GameObject sunglasses;
+    [SerializeField] private GameObject model;
 
     [Header("Other Components")]
     [SerializeField] private Transform cam;
     [SerializeField] private GameObject hitFX;
+    [SerializeField] private GameObject deathFX;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -107,10 +110,7 @@ public class PlayerController : MonoBehaviour
 
         if (slimeEntity.isLastLife() && canDie)
         {
-            IsAlive = false;
-            OnDeath?.Invoke();
-            rb.linearVelocity = Vector3.zero;
-            Debug.Log("Died");
+            Dead();
             return;
         }
 
@@ -142,5 +142,35 @@ public class PlayerController : MonoBehaviour
     private void UpdateConstantBoingEffectorRadiusWithSize()
     {
         constantBoing.Radius = 0.25f * slimeEntity.size;
+    }
+
+    private void Dead()
+    {
+        IsAlive = false;
+        OnDeath?.Invoke();
+        rb.linearVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        slimeEntity.enabled = false;
+        GameObject deathFx = Instantiate(hitFX, slimeCenter.position, Quaternion.identity);
+        deathFx.GetComponent<SlimeHit>().Play(slimeEntity.size);
+
+        StartCoroutine(Flatten(1.5f));
+
+        Debug.Log("Died");
+    }
+
+    private IEnumerator Flatten(float duration)
+    {
+        float timer = 0;
+        while (timer < duration)
+        {
+            transform.localScale = Vector3.Lerp(slimeEntity.size * Vector3.one, new Vector3(1, 0.1f, 1), timer / duration);
+
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        model.SetActive(false);
     }
 }
