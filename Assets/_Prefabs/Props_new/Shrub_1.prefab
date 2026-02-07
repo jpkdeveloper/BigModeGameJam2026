@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 3846757973626644731}
   - component: {fileID: 2913113074666304420}
   - component: {fileID: 6195872649805069211}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shrub_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,9 +102,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Entity
   entityName: shrub1
   spawner: 
-  size: 1.5
-  minSize: 1.5
-  maxSize: 2.5
+  size: 2
+  minSize: 2
+  maxSize: 4
   absorbableSizeDifference: 0.25
   baseGrowthBonus: 0.2
   sizeToScaleMultiplier: 1

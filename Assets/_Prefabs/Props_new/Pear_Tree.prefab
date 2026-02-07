@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 2757412272226009544}
   - component: {fileID: 3036653065941773962}
   - component: {fileID: 4740888931539347096}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pear_Tree
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 1400797702305687446}
   - component: {fileID: 4021945870506064017}
   - component: {fileID: 4017701611310514253}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AppleTree
   m_TagString: Untagged
   m_Icon: {fileID: 0}
