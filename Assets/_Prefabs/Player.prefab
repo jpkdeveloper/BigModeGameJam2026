@@ -292,8 +292,8 @@ MonoBehaviour:
   hitFX: {fileID: 52936732393054627, guid: e1ee7d34126abbb40b9f88b34233ae74, type: 3}
   deathFX: {fileID: 52936732393054627, guid: 3c80796f9955c7644a540f7788606b3b, type: 3}
   speedLines: {fileID: 0}
-  moveSpeed: 5
-  trailMoveSpeed: 15
+  moveSpeed: 4
+  trailMoveSpeed: 14
   moveAccel: 30
   trailMoveAccel: 15
   trailSizeDrainRate: 0.1

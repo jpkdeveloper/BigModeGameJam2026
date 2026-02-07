@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
 
         if (InputManager.Instance.GetTrailInput() && slimeEntity.IsAboveMinSize())
         {
-            movementController.speed = trailMoveSpeed;
+            movementController.speed = trailMoveSpeed + slimeEntity.size;
             movementController.acceleration = trailMoveAccel;
             if (consumeSizeForTrail) slimeEntity.TakeDamage(trailSizeDrainRate * Time.deltaTime);
             if (!trailObj.activeSelf && movementController.IsGrounded())
@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            movementController.speed = moveSpeed;
+            movementController.speed = moveSpeed + slimeEntity.size / 2f;
             movementController.acceleration = moveAccel;
             if (trailObj.activeSelf)
             {
