@@ -3128,6 +3128,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3330131257336474091, guid: 5dac86191d264e0439f3b1bda7914f72, type: 3}
+      propertyPath: sfx
+      value: event:/MUS/poster1_vo
+      objectReference: {fileID: 0}
     - target: {fileID: 3343890448727467840, guid: 5dac86191d264e0439f3b1bda7914f72, type: 3}
       propertyPath: m_IsActive
       value: 0

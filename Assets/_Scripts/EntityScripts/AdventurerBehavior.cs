@@ -225,7 +225,7 @@ public class AdventurerBehavior : MonoBehaviour
         anim.SetTrigger("Startled");
 
         // Audio
-        AudioManager.Instance.PlayOneShot("event:/SFX/adven_spotted", transform.position, 10);
+        AudioManager.Instance.PlayOneShot("event:/SFX/adven_spotted", transform.position, 5);
     }
 
     private void DoneStartled()

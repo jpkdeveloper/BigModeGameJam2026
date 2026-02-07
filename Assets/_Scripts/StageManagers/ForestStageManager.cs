@@ -161,6 +161,7 @@ public class ForestStageManager : MonoBehaviour
         poster3.SetActive(false);
         deathPoster.SetActive(false);
         dialogue.textSequence = poster2Seq;
+        dialogue.sfx = "event:/MUS/poster2_vo";
 
         UIHelpers.Instance.EndBlackScreen(5);
         // Cutscene audio
@@ -212,6 +213,7 @@ public class ForestStageManager : MonoBehaviour
         poster3.SetActive(true);
         deathPoster.SetActive(false);
         dialogue.textSequence = poster3Seq;
+        dialogue.sfx = "";
 
         UIHelpers.Instance.EndBlackScreen(5);
         // Cutscene audio
@@ -251,6 +253,7 @@ public class ForestStageManager : MonoBehaviour
         poster3.SetActive(false);
         deathPoster.SetActive(true);
         dialogue.textSequence = deathSeq;
+        dialogue.sfx = "";
 
         UIHelpers.Instance.EndBlackScreen(5);
         // Cutscene audio
