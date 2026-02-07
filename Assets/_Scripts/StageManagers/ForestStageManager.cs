@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ForestStageManager : MonoBehaviour
 {
@@ -37,7 +39,8 @@ public class ForestStageManager : MonoBehaviour
     [SerializeField] private GameObject deathPoster;
     [SerializeField] private TextSequence poster2Seq;
     [SerializeField] private TextSequence poster3Seq;
-    [SerializeField] private TextSequence emptySeq;
+    [SerializeField] private TextSequence deathSeq;
+    [SerializeField] private List<Image> shadows;
 
     private Entity playerEntity;
     private PlayerController playerController;
@@ -133,6 +136,7 @@ public class ForestStageManager : MonoBehaviour
 
     private IEnumerator StartMidStage()
     {
+        ResetShadows();
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
         InputManager.Instance.DisablePlayerActionMap();
@@ -166,6 +170,7 @@ public class ForestStageManager : MonoBehaviour
 
     private IEnumerator StartNextStage()
     {
+        ResetShadows();
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
         InputManager.Instance.DisablePlayerActionMap();
@@ -186,17 +191,12 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
 
-        guildBoard.SetActive(false);
-        InputManager.Instance.EnablePlayerActionMap();
-        UIHelpers.Instance.EndBlackScreen(5);
-
-        yield return new WaitForSeconds(2);
-
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
 
     private IEnumerator PlayerDied()
     {
+        ResetShadows();
         InputManager.Instance.DisablePlayerActionMap();
 
         yield return UIHelpers.Instance.StartBlackScreen(5);
@@ -207,7 +207,7 @@ public class ForestStageManager : MonoBehaviour
         poster2.SetActive(false);
         poster3.SetActive(false);
         deathPoster.SetActive(true);
-        dialogue.textSequence = emptySeq;
+        dialogue.textSequence = deathSeq;
 
         yield return UIHelpers.Instance.EndBlackScreen(5);
         guildBoardPlayable.Play();
@@ -218,5 +218,13 @@ public class ForestStageManager : MonoBehaviour
         yield return new WaitForSeconds(3);
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+    }
+
+    private void ResetShadows()
+    {
+        foreach (Image shadow in shadows)
+        {
+            shadow.color = new Color(255, 255, 255, 0);
+        }
     }
 }
