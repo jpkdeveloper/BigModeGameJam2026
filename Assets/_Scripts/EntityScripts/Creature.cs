@@ -6,6 +6,8 @@ public class Creature : MonoBehaviour
     public Action OnSlip;
     public Action OnRecover;
 
+    public bool canSlip = true;
+
     [SerializeField] private Vector2 knockOutDuration = new Vector2(5, 20);
     [SerializeField] private GameObject dazeFx;
 
@@ -32,7 +34,7 @@ public class Creature : MonoBehaviour
             Recover();
         }
 
-        if (dazeFx.activeSelf)
+        if (dazeFx && dazeFx.activeSelf)
         {
             dazeFx.transform.up = Vector3.down;
             dazeFx.transform.position = dazeFx.transform.parent.position + Vector3.up;
@@ -41,7 +43,7 @@ public class Creature : MonoBehaviour
 
     public void Slip()
     {
-        if (isKnockedOut) return;
+        if (isKnockedOut || !canSlip) return;
 
         // TODO: trigger slip + knock out animation
         isKnockedOut = true;

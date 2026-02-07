@@ -177,11 +177,14 @@ public class AdventurerBehavior : MonoBehaviour
                 }
 
                 float adjustAngle = 10;
-                RaycastHit hit;
+                int iter = 0;
                 while (Physics.BoxCast(col.bounds.center, col.bounds.extents, chosenDir, Quaternion.identity, 2, largeEnvLayer))
                 {
                     chosenDir = AdjustedDirection(chosenDir, adjustAngle, adjustToRight);
                     adjustAngle = Mathf.Min(360, adjustAngle + 5);
+                    iter += 1;
+
+                    if (iter > 10) break;
                 }
 
                 randomMovementDir = chosenDir; // Keep adjusted direction

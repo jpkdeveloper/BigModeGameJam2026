@@ -20,6 +20,10 @@ public class ForestStageManager : MonoBehaviour
 
     [SerializeField] private int numEnvLeftForNextStage = 20;
 
+    [SerializeField] private float targetNumCreatures = 20;
+    [SerializeField] private float creatureSpawnCooldown = 3;
+    [SerializeField] private int creatureSpawnAmount = 2;
+
     [Header("Other")]
     [SerializeField] private GameObject player;
     [SerializeField] private float adventurerSize;
@@ -35,6 +39,7 @@ public class ForestStageManager : MonoBehaviour
 
     private float propSpawnTimer = 0;
     private float hostileSpawnTimer = 30;
+    private float creatureSpawnTimer = 0;
 
     private bool hasEatenAdventurerBefore = false;
     private bool stageOver = false;
@@ -73,6 +78,13 @@ public class ForestStageManager : MonoBehaviour
             Debug.Log("Spawning hostiles");
             EntitySpawner.Instance.RandomSpawn("hostiles", hostileSpawnAmount, playerEntity.size);
             hostileSpawnTimer = hostileSpawnCooldown;
+        }
+
+        if (enableEntitySpawning && creatureSpawnTimer <= 0 && EntitySpawner.Instance.GetTotalEntitiesInScene("creatures") < targetNumCreatures)
+        {
+            Debug.Log("Spawning creatures");
+            EntitySpawner.Instance.RandomSpawn("creature", creatureSpawnAmount, playerEntity.size);
+            creatureSpawnTimer = creatureSpawnCooldown;
         }
 
         if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail)
