@@ -40,16 +40,22 @@ public class PlayerController : MonoBehaviour
     public bool IsAlive = true;
     public Action OnDeath;
 
+    private int numConsecutivePickup = 0;
+    private float consecutivePickupTimer = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/SFX/slime_movement", 0.3f, "slime_move");
+        AudioManager.Instance.AttachEventToObject(AudioManager.AudioType.SFX, "slime_move", gameObject);
     }
 
     // Update is called once per frame
     void Update()
     {
         if (!IsAlive) return;
+
+        if (consecutivePickupTimer > 0) consecutivePickupTimer -= Time.deltaTime;
 
         if (alwaysEnableTrail || (InputManager.Instance.GetTrailInput() && slimeEntity.IsAboveMinSize()))
         {
@@ -62,6 +68,8 @@ public class PlayerController : MonoBehaviour
                 sunglasses.SetActive(true);
                 speedLines.SetActive(true);
             }
+
+            AudioManager.Instance.SetEventParameter(AudioManager.AudioType.SFX, "slime_move", "trail", 1);
         }
         else
         {
@@ -73,7 +81,12 @@ public class PlayerController : MonoBehaviour
                 sunglasses.SetActive(false);
                 speedLines.SetActive(false);
             }
+
+            AudioManager.Instance.SetEventParameter(AudioManager.AudioType.SFX, "slime_move", "trail", 0);
         }
+
+        AudioManager.Instance.SetEventPause(AudioManager.AudioType.SFX, "slime_move", !(rb.linearVelocity.magnitude > 0.1f && movementController.IsGrounded()));
+        AudioManager.Instance.SetEventVolume(AudioManager.AudioType.SFX, "slime_move", Mathf.Min(0.3f, rb.linearVelocity.magnitude / 8));
 
         UpdateConstantBoingEffectorRadiusWithSize();
     }
@@ -95,6 +108,12 @@ public class PlayerController : MonoBehaviour
                 starTrail.SendEvent("OnPlay");
                 otherEntity.Absorbed(slimeCenter);
                 slimeEntity.Grow(otherEntity.size, otherEntity.baseGrowthBonus);
+
+                // Audio stuff
+                if (consecutivePickupTimer <= 0) numConsecutivePickup = 0;
+                AudioManager.Instance.PlayOneShotWithParameter("event:/SFX/pickup", "consecutive", Mathf.Min(6, numConsecutivePickup), transform.position);
+                numConsecutivePickup += 1;
+                consecutivePickupTimer = 1;
 
                 if (other.tag == "Adventurer")
                 {

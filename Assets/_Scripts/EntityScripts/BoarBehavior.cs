@@ -40,7 +40,7 @@ public class BoarBehavior : MonoBehaviour
         else glasses.SetActive(false);
         nextIdleActionTimer = Random.Range(5, 12);
 
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/AMB/boar_amb", 10, boarInstanceId);
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/AMB/boar_amb", 2, boarInstanceId);
         AudioManager.Instance.AttachEventToObject(AudioManager.AudioType.SFX, boarInstanceId, gameObject);
     }
 
