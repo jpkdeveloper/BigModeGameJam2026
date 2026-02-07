@@ -2796,9 +2796,11 @@ MonoBehaviour:
   spawnableAreas:
   - {fileID: 1182952012}
   spawnableEntities:
-  - {fileID: 7755449976615102406, guid: b7464f3cae8377a4ea023b6d26c3689a, type: 3}
-  maxSpawnCount: 14000000
-  spawnChance: 01000000
+  - {fileID: 3066269471111953679, guid: e39cfe24ae85f4444917e0db688adf56, type: 3}
+  - {fileID: 590557649608885470, guid: 48bdd7bfcf62ca8408b3905136e7e92c, type: 3}
+  - {fileID: 1409373044949133507, guid: b1cd5d4f4e900e241b36f78a395bda12, type: 3}
+  maxSpawnCount: 140000001400000014000000
+  spawnChance: 010000000100000001000000
 --- !u!1 &1008218023
 GameObject:
   m_ObjectHideFlags: 0
@@ -3839,6 +3841,14 @@ PrefabInstance:
     - target: {fileID: 3660619112524695503, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_Name
       value: Adventurer
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515412924697252145, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
+      propertyPath: knockOutDuration.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5515412924697252145, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
+      propertyPath: knockOutDuration.y
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8675408363312093804, guid: 211af3e42131ce9438e9286900fb3a83, type: 3}
       propertyPath: m_LocalPosition.x

@@ -7,6 +7,7 @@ public class SlimeHit : MonoBehaviour
     private VisualEffect hitVFX;
 
     public SlimeArea SlimeAreaPrefab;
+    public bool spawnSlimeArea = true;
 
     [SerializeField] private float slimeTrailDuration = 3f;
     [SerializeField] private AnimationCurve slimeRadiusOverTime;
@@ -29,7 +30,7 @@ public class SlimeHit : MonoBehaviour
         hitVFX.SetFloat("SlimeSizeMultiplier", particleSize);
 
         hitVFX.SendEvent("OnPlay");
-        SpawnSlimeArea();
+        if (spawnSlimeArea) SpawnSlimeArea();
 
         Destroy(gameObject, 5f);
     }
