@@ -39,6 +39,7 @@ public class MainMenuManager : MonoBehaviour
 
         // Start amb
         AudioManager.Instance.StartEvent(AudioManager.AudioType.AMBIENCE, "event:/AMB/amb_nature", 1, "nature");
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.MUSIC, "event:/MUS/menu_music", 1, "menu_music");
     }
 
     private void QuitGame()
@@ -67,6 +68,9 @@ public class MainMenuManager : MonoBehaviour
 
         yield return new WaitUntil(() => startedGame);
 
+        // Fade music param
+        AudioManager.Instance.FadeEventParam(AudioManager.AudioType.MUSIC, "menu_music", "start", 10, 0, 1);
+
         foreach (GameObject obj in panelsToHideInBeginning)
         {
             obj.SetActive(true);
@@ -82,7 +86,13 @@ public class MainMenuManager : MonoBehaviour
 
         yield return new WaitUntil(() => pd.state != PlayState.Playing);
 
+        // Fade and stop menu music
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "menu_music", 3, -1, 0);
+
         yield return new WaitForSeconds(3);
+
+        // Stop menu music
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "menu_music");
 
         SceneManager.LoadScene("Tutorial", LoadSceneMode.Single);
     }
