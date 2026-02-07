@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform cam;
     [SerializeField] private GameObject hitFX;
     [SerializeField] private GameObject deathFX;
+    [SerializeField] private GameObject speedLines;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -56,6 +57,7 @@ public class PlayerController : MonoBehaviour
             {
                 trailObj.SetActive(true);
                 sunglasses.SetActive(true);
+                speedLines.SetActive(true);
             }
         }
         else
@@ -66,6 +68,7 @@ public class PlayerController : MonoBehaviour
             {
                 trailObj.SetActive(false);
                 sunglasses.SetActive(false);
+                speedLines.SetActive(false);
             }
         }
 
