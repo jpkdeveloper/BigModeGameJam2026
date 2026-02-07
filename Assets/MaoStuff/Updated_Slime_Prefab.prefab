@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 46220885917470309}
   - component: {fileID: 3845894646406440150}
-  m_Layer: 28
+  m_Layer: 29
   m_Name: Outlines
   m_TagString: Untagged
   m_Icon: {fileID: 0}

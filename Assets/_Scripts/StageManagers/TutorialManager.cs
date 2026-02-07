@@ -35,6 +35,8 @@ public class TutorialManager : MonoBehaviour
         enemyTrigger.OnTrigger += StartEnemyMove;
         enemyCreature.OnSlip += FinishedTutorial;
 
+        Cursor.lockState = CursorLockMode.Locked;
+
         EntitySpawner.Instance.RandomSpawn("prop", initalSpawnCount, 0.6f);
 
         // Limit player max size for tutorial
@@ -92,8 +94,6 @@ public class TutorialManager : MonoBehaviour
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
         yield return UIHelpers.Instance.StartBlackScreen(4);
-
-        yield return new WaitForSeconds(3);
 
         SceneManager.LoadScene("Forest", LoadSceneMode.Single);
     }

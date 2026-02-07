@@ -14,6 +14,7 @@ public class AdventurerBehavior : MonoBehaviour
     [SerializeField] private Entity adventurerEntity;
     [SerializeField] private Animator anim;
     [SerializeField] private AnimatorEvents animEvents;
+    [SerializeField] private LayerMask largeEnvLayer;
     
     private Entity playerEntity;
 
@@ -42,6 +43,7 @@ public class AdventurerBehavior : MonoBehaviour
     private float attackTimer = 0;
 
     private Vector3 randomMovementDir = Vector3.zero;
+    private bool adjustToRight = true;
     private float randomMovementDirTimer = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -136,6 +138,8 @@ public class AdventurerBehavior : MonoBehaviour
             // Simulate attack root motion
             Vector3 targetVel = new Vector3(animEvents.animDeltaPosition.x * 100, rb.linearVelocity.y, animEvents.animDeltaPosition.z * 100);
             rbMovementController.Accelerate(targetVel);
+
+            randomMovementDirTimer = ChangeDirectionCooldown + 1;    // reset random movement dir next time
         }
         else {
             float fleeDist = target.GetComponent<Entity>().size + startleRange;
@@ -155,26 +159,35 @@ public class AdventurerBehavior : MonoBehaviour
                 attackTimer = attackCooldown;
             }
             else {
+                // Default dir is chasing player
+                Vector3 chosenDir = dir;
                 if (isFleeing || attackTimer > 0)
                 {
-                    // If is fleeing or cannot attack, run in random direction
+                    // If is fleeing or cannot attack, run in random direction.
                     if (randomMovementDir == Vector3.zero || randomMovementDirTimer > ChangeDirectionCooldown)
                     {
                         float angle = Random.Range(-90, 90);
                         Quaternion angleRotation = Quaternion.AngleAxis(angle, Vector3.up);
-                        Vector3 randomDir = angleRotation * -dir;
 
                         randomMovementDir = angleRotation * -dir;
                         randomMovementDirTimer = 0;
+                        adjustToRight = !adjustToRight;
                     }
-                    rbMovementController.MoveWithRotation(randomMovementDir.normalized, Quaternion.LookRotation(randomMovementDir), false);
+                    chosenDir = randomMovementDir;
                 }
-                else
-                {
-                    // Otherwise, chase player
-                    rbMovementController.MoveWithRotation(dir.normalized, Quaternion.LookRotation(dir), false);
 
+                float adjustAngle = 10;
+                RaycastHit hit;
+                while (Physics.BoxCast(col.bounds.center, col.bounds.extents, chosenDir, Quaternion.identity, 2, largeEnvLayer))
+                {
+                    chosenDir = AdjustedDirection(chosenDir, adjustAngle, adjustToRight);
+                    adjustAngle = Mathf.Min(360, adjustAngle + 5);
                 }
+
+                randomMovementDir = chosenDir; // Keep adjusted direction
+
+                rbMovementController.MoveWithRotation(chosenDir.normalized, Quaternion.LookRotation(chosenDir), false);
+
             }
         }
     }
@@ -204,6 +217,12 @@ public class AdventurerBehavior : MonoBehaviour
     {
         isStartled = false;
         isFleeing = true;
+    }
+
+    private Vector3 AdjustedDirection(Vector3 currDir, float adjustAngle = 20, bool turnRight=true)
+    {
+        Quaternion angleRotation = Quaternion.AngleAxis(adjustAngle, Vector3.up);
+        return angleRotation * currDir;
     }
 
     private IEnumerator StartRagdollAfterDelay(float delay)

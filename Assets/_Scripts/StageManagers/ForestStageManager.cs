@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class ForestStageManager : MonoBehaviour
 {
@@ -33,7 +34,7 @@ public class ForestStageManager : MonoBehaviour
     private PlayerController playerController;
 
     private float propSpawnTimer = 0;
-    private float hostileSpawnTimer = 25;
+    private float hostileSpawnTimer = 30;
 
     private bool hasEatenAdventurerBefore = false;
     private bool stageOver = false;
@@ -44,14 +45,13 @@ public class ForestStageManager : MonoBehaviour
         playerEntity = player.GetComponent<Entity>();
         playerController = player.GetComponent<PlayerController>();
 
+        Cursor.lockState = CursorLockMode.Locked;
+
         // Initial spawning
         EntitySpawner.Instance.RandomSpawn("prop", initialSpawnAmount, playerEntity.size);
         EntitySpawner.Instance.RandomSpawn("environment", environmentSpawnAmount, playerEntity.size);
 
-        // Enable player controls and fade from black screen
-        InputManager.Instance.EnablePlayerActionMap();
-
-        UIHelpers.Instance.EndBlackScreen(5, false);
+        StartCoroutine(StartStage());
     }
 
     // Update is called once per frame
@@ -75,7 +75,11 @@ public class ForestStageManager : MonoBehaviour
             hostileSpawnTimer = hostileSpawnCooldown;
         }
 
-        if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail) playerController.consumeSizeForTrail = false;
+        if (CheckPlayerCanEatAdventurer() && playerController.consumeSizeForTrail)
+        {
+            playerController.consumeSizeForTrail = false;
+            playerController.canTakeDamage = false;
+        }
 
         if (!hasEatenAdventurerBefore && playerController.ateAdventurer)
         {
@@ -93,6 +97,19 @@ public class ForestStageManager : MonoBehaviour
     public bool CheckPlayerCanEatAdventurer()
     {
         return playerEntity.size - playerEntity.absorbableSizeDifference >= adventurerSize;
+    }
+
+    private IEnumerator StartStage()
+    {
+        InputManager.Instance.DisablePlayerActionMap();
+
+        UIHelpers.Instance.StartBlackScreen(0);
+        yield return new WaitForSeconds(3);
+
+        // Enable player controls and fade from black screen
+        InputManager.Instance.EnablePlayerActionMap();
+
+        UIHelpers.Instance.EndBlackScreen(5, false);
     }
 
     private IEnumerator StartMidStage()
@@ -152,6 +169,6 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(2);
 
-        // TODO: go back to main menu
+        SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
 }
