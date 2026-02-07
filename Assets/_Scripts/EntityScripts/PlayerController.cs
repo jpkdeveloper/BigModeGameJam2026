@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class PlayerController : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject hitFX;
     [SerializeField] private GameObject deathFX;
     [SerializeField] private GameObject speedLines;
+    [SerializeField] private VisualEffect starTrail;
 
     [Header("Movement Attributes")]
     [SerializeField] private float moveSpeed;
@@ -90,6 +92,7 @@ public class PlayerController : MonoBehaviour
         {
             if (slimeEntity.CanAbsorb(otherEntity.size))
             {
+                starTrail.SendEvent("OnPlay");
                 otherEntity.Absorbed(slimeCenter);
                 slimeEntity.Grow(otherEntity.size, otherEntity.baseGrowthBonus);
 
