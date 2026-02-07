@@ -33,6 +33,8 @@ public class MainMenuManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
 
         StartCoroutine(StartMenu());
+
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.AMBIENCE, "event:/AMB/amb_nature");
     }
 
     private void QuitGame()

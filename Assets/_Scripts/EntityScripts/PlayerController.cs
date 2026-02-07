@@ -110,10 +110,13 @@ public class PlayerController : MonoBehaviour
         if (!IsAlive || !canTakeDamage) return;
 
         Vector3 damagerDir = damagerPos - transform.position;
+        Vector3 splatterPos = slimeCenter.position + damagerDir.normalized * slimeEntity.size;
 
-        GameObject hitSplatterFX = Instantiate(hitFX, slimeCenter.position + damagerDir.normalized * slimeEntity.size, Quaternion.identity);
+        GameObject hitSplatterFX = Instantiate(hitFX, splatterPos, Quaternion.identity);
         hitSplatterFX.transform.localScale = Vector3.one * slimeEntity.size;
         hitSplatterFX.GetComponent<SlimeHit>().Play(slimeEntity.size);
+
+        AudioManager.Instance.PlayOneShot("event:/SFX/slime_hit", splatterPos);
 
         if (slimeEntity.isLastLife() && canDie)
         {

@@ -136,7 +136,7 @@ public class SettingsManager : MonoBehaviour
         sensXText.text = GameSettings.sensX.ToString();
 
         // Slider sound
-        //AudioManager.Instance.PlayOneShot("event:/SFX/UIHover");
+        //AudioManager.Instance.PlayOneShot("event:/SFX/ui");
     }
 
     public void UpdateSensY()
@@ -145,7 +145,7 @@ public class SettingsManager : MonoBehaviour
         sensYText.text = GameSettings.sensY.ToString();
 
         // Slider sound
-        //AudioManager.Instance.PlayOneShot("event:/SFX/UIHover");
+        //AudioManager.Instance.PlayOneShot("event:/SFX/ui");
     }
 
     public void UpdateMasterVolume()
@@ -156,7 +156,7 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.SetMasterVolume(GameSettings.masterVolume / 100f);
 
         // Slider sound
-        //AudioManager.Instance.PlayOneShot("event:/SFX/UIHover");
+        //AudioManager.Instance.PlayOneShot("event:/SFX/ui");
     }
 
     public void UpdateMusicVolume()
@@ -167,7 +167,7 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.setMusicVolume(GameSettings.musicVolume / 100f);
 
         // Slider sound
-        //AudioManager.Instance.PlayOneShot("event:/SFX/UIHover");
+        //AudioManager.Instance.PlayOneShot("event:/SFX/ui");
     }
 
     public void UpdateSFXVolume()
@@ -178,7 +178,7 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.setSFXVolume(GameSettings.sfxVolume / 100f);
 
         // Slider sound
-        //AudioManager.Instance.PlayOneShot("event:/SFX/UIHover");
+        //AudioManager.Instance.PlayOneShot("event:/SFX/ui");
     }
 
     public void UpdateAmbienceVolume()

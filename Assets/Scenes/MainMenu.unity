@@ -835,6 +835,7 @@ GameObject:
   - component: {fileID: 562997072}
   - component: {fileID: 562997071}
   - component: {fileID: 562997070}
+  - component: {fileID: 562997073}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -1005,6 +1006,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562997068}
   m_CullTransparentMesh: 1
+--- !u!114 &562997073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562997068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1153529922470c144805d5eedf6c3aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPointerSFX
+  enablePointerEnter: 1
+  enablePointerUp: 0
+  enablePointerClick: 1
+  sfxVolume: 0.6
+  enterSfx: event:/SFX/ui
+  upSfx: event:/SFX/ui
+  clickSfx: event:/SFX/ui
 --- !u!1 &611190784
 GameObject:
   m_ObjectHideFlags: 0
@@ -1112,6 +1132,7 @@ GameObject:
   - component: {fileID: 744315594}
   - component: {fileID: 744315593}
   - component: {fileID: 744315592}
+  - component: {fileID: 744315595}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1284,6 +1305,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 744315590}
   m_CullTransparentMesh: 1
+--- !u!114 &744315595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744315590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1153529922470c144805d5eedf6c3aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPointerSFX
+  enablePointerEnter: 1
+  enablePointerUp: 0
+  enablePointerClick: 1
+  sfxVolume: 0.6
+  enterSfx: event:/SFX/ui
+  upSfx: event:/SFX/ui
+  clickSfx: event:/SFX/ui
 --- !u!1 &771772621
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,6 +2059,7 @@ GameObject:
   - component: {fileID: 1232315503}
   - component: {fileID: 1232315502}
   - component: {fileID: 1232315501}
+  - component: {fileID: 1232315504}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -2189,6 +2230,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1232315499}
   m_CullTransparentMesh: 1
+--- !u!114 &1232315504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232315499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1153529922470c144805d5eedf6c3aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIPointerSFX
+  enablePointerEnter: 1
+  enablePointerUp: 0
+  enablePointerClick: 1
+  sfxVolume: 0.6
+  enterSfx: event:/SFX/ui
+  upSfx: event:/SFX/ui
+  clickSfx: event:/SFX/ui
 --- !u!1001 &1239861567
 PrefabInstance:
   m_ObjectHideFlags: 0
