@@ -314,6 +314,8 @@ MonoBehaviour:
   maxSize: 25
   absorbableSizeDifference: 0.25
   baseGrowthBonus: 0.1
+  sizeToScaleMultiplier: 1
+  objectPivot: {fileID: 0}
   baseScale: {x: 1, y: 1, z: 1}
   updateObjectScale: 1
   col: {fileID: 6644223549584659579}
@@ -524,6 +526,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8617233121740051470}
     m_Modifications:
+    - target: {fileID: 5281698750979391287, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
+      propertyPath: m_Layer
+      value: 29
+      objectReference: {fileID: 0}
     - target: {fileID: 6053769583742750328, guid: 39ef99c0d81cc8d44b55e89ee7acc416, type: 3}
       propertyPath: m_LocalScale.x
       value: 5
