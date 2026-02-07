@@ -6429,7 +6429,7 @@ MonoBehaviour:
   m_text: Adventurers gone missing in Slick Forest
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
-  m_sharedMaterial: {fileID: -8114255752578206705, guid: 57d9eab1b3812064b98af4f8fb63287b, type: 2}
+  m_sharedMaterial: {fileID: -8114255752578206705, guid: ac6ffa4c6d5fbbb418415162bb575565, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15376,6 +15376,10 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 4374271407971239555, guid: 5dac86191d264e0439f3b1bda7914f72, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5251839777917682201, guid: c4a6535f29aee4e4385166141fc99dec, type: 2}
     - target: {fileID: 4374271407971239555, guid: 5dac86191d264e0439f3b1bda7914f72, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1

@@ -67,6 +67,10 @@ public class ForestStageManager : MonoBehaviour
         EntitySpawner.Instance.RandomSpawn("environment", environmentSpawnAmount, playerEntity.size);
 
         StartCoroutine(StartStage());
+
+        // Audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.MUSIC, "event:/MUS/music", 1, "main_music");
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 5, 0, 1);
     }
 
     // Update is called once per frame
@@ -143,8 +147,8 @@ public class ForestStageManager : MonoBehaviour
         ResetShadows();
 
         // Fade Audio
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0.3f);
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0);
 
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
@@ -158,7 +162,11 @@ public class ForestStageManager : MonoBehaviour
         deathPoster.SetActive(false);
         dialogue.textSequence = poster2Seq;
 
-        yield return UIHelpers.Instance.EndBlackScreen(5);
+        UIHelpers.Instance.EndBlackScreen(5);
+        // Cutscene audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster2", releaseImmediately: true);
+        yield return new WaitForSeconds(5);
+
         guildBoardPlayable.Play();
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
@@ -169,11 +177,13 @@ public class ForestStageManager : MonoBehaviour
         guildBoard.SetActive(false);
         InputManager.Instance.EnablePlayerActionMap();
 
+        UIHelpers.Instance.EndBlackScreen(5);
+
         // Fade Audio
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 1);
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 1);
-
-        UIHelpers.Instance.EndBlackScreen(5);
+        // Stop cutscene audio
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster2");
 
         // Parameters adjustments for stage 1.5
         targetNumHostiles = 30;
@@ -188,8 +198,8 @@ public class ForestStageManager : MonoBehaviour
         ResetShadows();
 
         // Fade Audio
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0.3f);
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0.3f);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 0);
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 0);
 
         yield return UIHelpers.Instance.StartBlackScreen(5);
 
@@ -203,7 +213,11 @@ public class ForestStageManager : MonoBehaviour
         deathPoster.SetActive(false);
         dialogue.textSequence = poster3Seq;
 
-        yield return UIHelpers.Instance.EndBlackScreen(5);
+        UIHelpers.Instance.EndBlackScreen(5);
+        // Cutscene audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3", releaseImmediately: true);
+        yield return new WaitForSeconds(5);
+
         guildBoardPlayable.Play();
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
@@ -213,6 +227,7 @@ public class ForestStageManager : MonoBehaviour
 
         // Stop Audio
         AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3");
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
@@ -237,7 +252,11 @@ public class ForestStageManager : MonoBehaviour
         deathPoster.SetActive(true);
         dialogue.textSequence = deathSeq;
 
-        yield return UIHelpers.Instance.EndBlackScreen(5);
+        UIHelpers.Instance.EndBlackScreen(5);
+        // Cutscene audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3", releaseImmediately: true);
+        yield return new WaitForSeconds(5);
+
         guildBoardPlayable.Play();
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
@@ -247,6 +266,7 @@ public class ForestStageManager : MonoBehaviour
 
         // Stop Audio
         AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3");
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }

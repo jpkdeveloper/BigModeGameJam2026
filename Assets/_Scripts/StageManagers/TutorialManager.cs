@@ -50,9 +50,6 @@ public class TutorialManager : MonoBehaviour
         InputManager.Instance.EnablePlayerActionMap();
 
         UIHelpers.Instance.EndBlackScreen(5, false);
-
-        // Audio
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.MUSIC, "event:/MUS/music", 1, "main_music");
     }
 
     // Update is called once per frame
@@ -87,7 +84,6 @@ public class TutorialManager : MonoBehaviour
     private IEnumerator EndTutorial()
     {
         // Fade Audio
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 5, -1, 0.3f);
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 5, -1, 0.3f);
 
         enemy.enableBehavior = false;
@@ -99,16 +95,22 @@ public class TutorialManager : MonoBehaviour
 
         guildBoard.SetActive(true);
 
-        yield return UIHelpers.Instance.EndBlackScreen(5);
+        UIHelpers.Instance.EndBlackScreen(5);
+        // Cutscene audio
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster1", releaseImmediately: true);
+        yield return new WaitForSeconds(5);
+
         guildBoardPlayable.Play();
 
         yield return new WaitUntil(() => guildBoardPlayable.state != PlayState.Playing);
 
         // Fade Audio
-        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 1);
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 1);
 
         yield return UIHelpers.Instance.StartBlackScreen(4);
+
+        // Stop cutscene audio
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster1");
 
         SceneManager.LoadScene("Forest", LoadSceneMode.Single);
     }
