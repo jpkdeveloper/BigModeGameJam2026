@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/SFX/slime_movement", 0.3f, "slime_move");
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/SFX/slime_movement", 0.5f, "slime_move");
         AudioManager.Instance.AttachEventToObject(AudioManager.AudioType.SFX, "slime_move", gameObject);
     }
 
@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
                 speedLines.SetActive(true);
             }
 
-            AudioManager.Instance.SetEventParameter(AudioManager.AudioType.SFX, "slime_move", "trail", 1);
+            AudioManager.Instance.SetEventParameter(AudioManager.AudioType.SFX, "slime_move", "trail", (slimeEntity.size - slimeEntity.minSize < 0.2f) ? 1 : 0.2f);
         }
         else
         {
