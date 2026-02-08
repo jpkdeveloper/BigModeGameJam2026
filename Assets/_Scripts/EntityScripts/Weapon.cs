@@ -20,7 +20,10 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (creature.IsKnockedOut() && col.enabled)
+        {
+            DisableCollider();
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -36,11 +39,13 @@ public class Weapon : MonoBehaviour
     {
         col.enabled = true;
         boingEffector.SetActive(true);
+        Debug.Log("weapon enabling");
     }
 
     public void DisableCollider()
     {
         col.enabled = false;
         boingEffector.SetActive(false);
+        Debug.Log("weapon disabling");
     }
 }

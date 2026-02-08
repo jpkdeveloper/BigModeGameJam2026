@@ -58,6 +58,7 @@ public class AudioManager : MonoBehaviour
     public Dictionary<string, FMOD.Studio.EventInstance> activeMusic = new();
     public Dictionary<string, FMOD.Studio.EventInstance> activeSFX = new();
     public Dictionary<string, FMOD.Studio.EventInstance> activeAmb = new();
+    public Dictionary<string, FMOD.Studio.EventInstance> activeCutscene = new();
 
     private List<Dictionary<string, FMOD.Studio.EventInstance>> allActiveSounds;
 
@@ -188,6 +189,8 @@ public class AudioManager : MonoBehaviour
                 return activeMusic;
             case AudioType.AMBIENCE:
                 return activeAmb;
+            case AudioType.CUTSCENE:
+                return activeCutscene;
             default:
                 return activeSFX;
         }

@@ -109,6 +109,11 @@ public class TutorialManager : MonoBehaviour
 
         yield return UIHelpers.Instance.StartBlackScreen(4);
 
+        // Fade cutscene audio
+        AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.SFX, "event:/MUS/poster1", 3, -1, 0);
+
+        yield return new WaitForSeconds(3);
+
         // Stop cutscene audio
         AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster1");
 
