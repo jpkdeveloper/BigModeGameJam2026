@@ -113,9 +113,9 @@ TextureImporter:
       name: bounty poster_0
       rect:
         serializedVersion: 2
-        x: 168
-        y: 347
-        width: 433
+        x: 1
+        y: 17
+        width: 423
         height: 521
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
