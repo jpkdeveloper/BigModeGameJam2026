@@ -58,26 +58,26 @@ Material:
     m_Ints: []
     m_Floats:
     - Normal_Blend: 0.5
-    - _AO: 0.679
+    - _AO: 0.329
     - _BaseAlpha: 1
     - _DecalAngleFadeSupported: 1
     - _DecalMeshBiasType: 0
     - _DecalMeshDepthBias: 0
     - _DecalMeshViewBias: 0
     - _DrawOrder: 1
-    - _GlitterDampening: 10
+    - _GlitterDampening: 5
     - _GlitterIntensity: 5
     - _GlitterSpeed: 0.03
-    - _Metalic: 0.4
-    - _NormalAlpha: 0.827
-    - _NormalSpeed: 0.005
-    - _Smoothness: 0.85
+    - _Metalic: 0.29
+    - _NormalAlpha: 1
+    - _NormalSpeed: 0.05
+    - _Smoothness: 0.46
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _GlitterColor: {r: 0.032331664, g: 0.90188676, b: 0.6319764, a: 1}
     - _GlitterTiling: {r: 5, g: 5, b: 0, a: 0}
     - _NormalSpeed: {r: 0.05, g: 0.05, b: 0, a: 0}
-    - _NormalTiling: {r: 0.05, g: 0.05, b: 0, a: 0}
+    - _NormalTiling: {r: 0.25, g: 0.25, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1832433810493235729
