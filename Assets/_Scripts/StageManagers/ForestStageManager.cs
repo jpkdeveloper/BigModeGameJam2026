@@ -164,8 +164,13 @@ public class ForestStageManager : MonoBehaviour
         dialogue.sfx = "event:/MUS/poster2_vo";
 
         UIHelpers.Instance.EndBlackScreen(5);
+
+        // Pause sfx
+        AudioManager.Instance.allowPlayOneShots = false;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, true);
+
         // Cutscene audio
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster2", releaseImmediately: true);
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster2", releaseImmediately: true);
         yield return new WaitForSeconds(5);
 
         guildBoardPlayable.Play();
@@ -180,11 +185,14 @@ public class ForestStageManager : MonoBehaviour
 
         UIHelpers.Instance.EndBlackScreen(5);
 
+        // Enable sfx again
+        AudioManager.Instance.allowPlayOneShots = true;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, false);
         // Fade Audio
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.MUSIC, "main_music", 3, -1, 1);
         AudioManager.Instance.FadeEventVolume(AudioManager.AudioType.AMBIENCE, "nature", 3, -1, 1);
         // Stop cutscene audio
-        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster2");
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster2");
 
         // Parameters adjustments for stage 1.5
         targetNumHostiles = 30;
@@ -216,8 +224,13 @@ public class ForestStageManager : MonoBehaviour
         dialogue.sfx = "";
 
         UIHelpers.Instance.EndBlackScreen(5);
+
+        // Pause sfx
+        AudioManager.Instance.allowPlayOneShots = false;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, true);
+
         // Cutscene audio
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3", releaseImmediately: true);
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster3", releaseImmediately: true);
         yield return new WaitForSeconds(5);
 
         guildBoardPlayable.Play();
@@ -227,9 +240,12 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
 
+        // Enable sfx again
+        AudioManager.Instance.allowPlayOneShots = true;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, false);
         // Stop Audio
         AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
-        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3");
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster3");
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }
@@ -256,8 +272,13 @@ public class ForestStageManager : MonoBehaviour
         dialogue.sfx = "";
 
         UIHelpers.Instance.EndBlackScreen(5);
+
+        // Pause sfx
+        AudioManager.Instance.allowPlayOneShots = false;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, true);
+
         // Cutscene audio
-        AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3", releaseImmediately: true);
+        AudioManager.Instance.StartEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster3", releaseImmediately: true);
         yield return new WaitForSeconds(5);
 
         guildBoardPlayable.Play();
@@ -267,9 +288,12 @@ public class ForestStageManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
 
+        // Enable sfx again
+        AudioManager.Instance.allowPlayOneShots = true;
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, false);
         // Stop Audio
         AudioManager.Instance.StopEvent(AudioManager.AudioType.MUSIC, "main_music");
-        AudioManager.Instance.StopEvent(AudioManager.AudioType.SFX, "event:/MUS/poster3");
+        AudioManager.Instance.StopEvent(AudioManager.AudioType.CUTSCENE, "event:/MUS/poster3");
 
         SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
     }

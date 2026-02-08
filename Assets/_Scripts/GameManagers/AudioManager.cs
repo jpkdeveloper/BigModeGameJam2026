@@ -46,6 +46,15 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    public bool allowPlayOneShots = true;
+    public Dictionary<AudioManager.AudioType, bool> isEventsPaused = new Dictionary<AudioManager.AudioType, bool>()
+    {
+        { AudioType.SFX, false },
+        { AudioType.MUSIC, false },
+        { AudioType.AMBIENCE, false },
+        { AudioType.CUTSCENE, false }
+    };
+
     public Dictionary<string, FMOD.Studio.EventInstance> activeMusic = new();
     public Dictionary<string, FMOD.Studio.EventInstance> activeSFX = new();
     public Dictionary<string, FMOD.Studio.EventInstance> activeAmb = new();
@@ -57,6 +66,7 @@ public class AudioManager : MonoBehaviour
         MUSIC,
         SFX,
         AMBIENCE,
+        CUTSCENE
     }
 
     private void OnDestroy()
@@ -89,6 +99,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShot(string path, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         instance.start();
@@ -97,6 +109,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShot(string path, Vector3 position, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         instance.set3DAttributes(RuntimeUtils.To3DAttributes(position));
@@ -106,6 +120,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShotAttached(string path, GameObject obj, bool isMovingObj = false, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         FMODUnity.RuntimeManager.AttachInstanceToGameObject(instance, obj, isMovingObj);
@@ -115,6 +131,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShotAttached(string path, GameObject obj, Rigidbody rb, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         FMODUnity.RuntimeManager.AttachInstanceToGameObject(instance, obj, rb);
@@ -124,6 +142,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShotWithParameter(string path, string parameter, int index, Vector3 position, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         instance.setParameterByName(parameter, index);
@@ -134,6 +154,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShotAttachedWithParameter(string path, string parameter, int index, GameObject obj, bool isMovingObj = false, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         instance.setParameterByName(parameter, index);
@@ -144,6 +166,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayOneShotAttachedWithParameter(string path, string parameter, int index, GameObject obj, Rigidbody rb, float volume = 1)
     {
+        if (!allowPlayOneShots) return;
+
         var instance = FMODUnity.RuntimeManager.CreateInstance(path);
         instance.setVolume(volume);
         instance.setParameterByName(parameter, index);
@@ -353,6 +377,8 @@ public class AudioManager : MonoBehaviour
         {
             kwp.Value.setPaused(isPaused);
         }
+
+        isEventsPaused[type] = isPaused;
     }
 
     public void SetAllEventPause(List<AudioType> types, bool isPaused)
@@ -365,6 +391,8 @@ public class AudioManager : MonoBehaviour
             {
                 kwp.Value.setPaused(isPaused);
             }
+
+            isEventsPaused[type] = isPaused;
         }
     }
 

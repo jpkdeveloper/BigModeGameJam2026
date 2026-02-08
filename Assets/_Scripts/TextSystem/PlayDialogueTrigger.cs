@@ -12,7 +12,7 @@ public class PlayDialogueTrigger : MonoBehaviour
 
         if (!string.IsNullOrEmpty(sfx))
         {
-            AudioManager.Instance.StartEvent(AudioManager.AudioType.SFX, sfx, releaseImmediately: true);
+            AudioManager.Instance.StartEvent(AudioManager.AudioType.CUTSCENE, sfx, releaseImmediately: true);
         }
     }
 }

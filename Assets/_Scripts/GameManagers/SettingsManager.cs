@@ -40,6 +40,8 @@ public class SettingsManager : MonoBehaviour
     private bool isSettingsOpen;
     private bool wasPlayerInputEnabled = true;
     private bool wasCursorLocked = true;
+    private bool prevSfxWasPaused = false;
+    private bool prevCutsceneWasPaused = false;
 
     private void OpenSettings()
     {
@@ -224,12 +226,17 @@ public class SettingsManager : MonoBehaviour
     private void Pause()
     {
         Time.timeScale = 0;
+        prevSfxWasPaused = AudioManager.Instance.isEventsPaused[AudioManager.AudioType.SFX];
         AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, true);
+
+        prevCutsceneWasPaused = AudioManager.Instance.isEventsPaused[AudioManager.AudioType.CUTSCENE];
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.CUTSCENE, true);
     }
 
     private void UnPause()
     {
         Time.timeScale = 1;
-        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, false);
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.SFX, prevSfxWasPaused);
+        AudioManager.Instance.SetAllEventPause(AudioManager.AudioType.CUTSCENE, prevCutsceneWasPaused);
     }
 }
