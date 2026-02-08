@@ -70,6 +70,7 @@ public class FrogBehavior : MonoBehaviour
             isJumping = false;
             anim.SetTrigger("Landed");
             timerTillNextJump = 0.5f;
+            AudioManager.Instance.PlayOneShot("event:/SFX/adven_movement", transform.position, 1.5f);
         }
     }
 
@@ -113,7 +114,7 @@ public class FrogBehavior : MonoBehaviour
             isJumping = true;
 
             // Audio
-            AudioManager.Instance.PlayOneShot("event:/SFX/frog_jump", transform.position);
+            AudioManager.Instance.PlayOneShot("event:/SFX/frog_jump", transform.position, 1.5f);
         }
     }
 

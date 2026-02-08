@@ -20,7 +20,7 @@ public class GroundCheck : MonoBehaviour
 
     public LayerMask raycastLayers;
 
-    const float OriginOffset = .001f;
+    public float OriginOffset = .001f;
     Vector3 RaycastOrigin => transform.position + Vector3.up * OriginOffset;
     float RaycastDistance => distanceThreshold + OriginOffset;
 
