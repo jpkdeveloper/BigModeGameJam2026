@@ -8,7 +8,7 @@ public class PlayDialogueTrigger : MonoBehaviour
 
     public void PlayDialogue()
     {
-        textDisplayer.StartDisplayingText(textSequence, true);
+        if (textSequence != null) textDisplayer.StartDisplayingText(textSequence, true);
 
         if (!string.IsNullOrEmpty(sfx))
         {

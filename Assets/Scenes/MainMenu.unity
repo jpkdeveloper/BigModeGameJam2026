@@ -2414,6 +2414,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1353444073}
   - component: {fileID: 1353444074}
+  - component: {fileID: 1353444076}
+  - component: {fileID: 1353444075}
   m_Layer: 5
   m_Name: Cutscene
   m_TagString: Untagged
@@ -2502,10 +2504,55 @@ PlayableDirector:
     value: {fileID: 1749488499}
   - key: {fileID: -7344863048247189893, guid: bc6c32ed5ae09fe41ab0fc6d20a8f783, type: 2}
     value: {fileID: 1569432674}
-  - key: {fileID: 5515588970003893098, guid: 6774865839b99d846afeb61b5b69de29, type: 2}
-    value: {fileID: 1353444072}
+  - key: {fileID: 3435529392225443559, guid: 6774865839b99d846afeb61b5b69de29, type: 2}
+    value: {fileID: 1353444075}
   m_ExposedReferences:
     m_References: []
+--- !u!114 &1353444075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353444072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalReceiver
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 2de08aa90ddf95540b5db0bbb143bd46, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1353444076}
+          m_TargetAssemblyTypeName: PlayDialogueTrigger, Assembly-CSharp
+          m_MethodName: PlayDialogue
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &1353444076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353444072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7133dba455aea7844af395f7e4cbf346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayDialogueTrigger
+  textDisplayer: {fileID: 0}
+  textSequence: {fileID: 0}
+  sfx: event:/SFX/opening_sfx
 --- !u!1 &1429579610
 GameObject:
   m_ObjectHideFlags: 0
